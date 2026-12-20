@@ -54,7 +54,7 @@ function fillDemo() {
       <AppIcon name="circle-alert" :size="18" />{{ serverError }}
     </p>
 
-    <FormField v-slot="{ id, invalid, describedby }" :id="`${idPrefix}-email`" :label="t('auth.email')" :error="errors.email" hide-label required>
+    <FormField :id="`${idPrefix}-email`" v-slot="{ id, invalid, describedby }" :label="t('auth.email')" :error="errors.email" hide-label required>
       <AppInput
         :id="id"
         v-model="values.email"
@@ -73,7 +73,7 @@ function fillDemo() {
       </AppInput>
     </FormField>
 
-    <FormField v-slot="{ id, invalid, describedby }" :id="`${idPrefix}-password`" :label="t('auth.password')" :error="errors.password" hide-label required>
+    <FormField :id="`${idPrefix}-password`" v-slot="{ id, invalid, describedby }" :label="t('auth.password')" :error="errors.password" hide-label required>
       <PasswordInput
         :id="id"
         v-model="values.password"

@@ -58,7 +58,7 @@ useHead({
             {{ c }}
           </button>
         </div>
-        <FormField v-slot="{ id }" id="faq-search" :label="t('info.faqSearch')" hide-label class="faq__search">
+        <FormField id="faq-search" v-slot="{ id }" :label="t('info.faqSearch')" hide-label class="faq__search">
           <AppInput :id="id" v-model="search" type="search" :placeholder="t('info.faqSearch')">
             <template #prefix>
               <AppIcon name="search" :size="18" />

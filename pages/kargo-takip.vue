@@ -66,7 +66,7 @@ usePageSeo({
         {{ t('tracking.description') }}
       </p>
       <form class="tracking__form" novalidate @submit.prevent="track">
-        <FormField v-slot="{ id, invalid, describedby }" id="tracking-no" :label="t('tracking.title')" :error="errors.trackingNo" hide-label>
+        <FormField id="tracking-no" v-slot="{ id, invalid, describedby }" :label="t('tracking.title')" :error="errors.trackingNo" hide-label>
           <AppInput :id="id" v-model="values.trackingNo" :placeholder="t('tracking.placeholder')" autocomplete="off" spellcheck="false" :invalid="invalid" :aria-describedby="describedby" @blur="touch('trackingNo')" />
         </FormField>
         <AppButton type="submit" variant="primary" :loading="submitting">

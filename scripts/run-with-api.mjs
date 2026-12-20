@@ -41,10 +41,10 @@ function stopApi() {
 }
 
 if (await apiIsUp()) {
-  console.log(`[run-with-api] API zaten çalışıyor (${healthUrl})`)
+  console.info(`[run-with-api] API zaten çalışıyor (${healthUrl})`)
 }
 else {
-  console.log('[run-with-api] Katalog API başlatılıyor...')
+  console.info('[run-with-api] Katalog API başlatılıyor...')
   // tsx yükleyicisiyle doğrudan node çalıştırılır (kabuk yok → Windows'ta da süreç düzgün kapanır)
   api = spawn(process.execPath, ['--import', 'tsx', 'server-api/src/index.ts'], {
     stdio: ['ignore', 'inherit', 'inherit'],
@@ -64,7 +64,7 @@ else {
     stopApi()
     process.exit(1)
   }
-  console.log(`[run-with-api] API hazır: ${healthUrl}`)
+  console.info(`[run-with-api] API hazır: ${healthUrl}`)
 }
 
 // `npm run` yerel node_modules/.bin klasörünü PATH'e ekler; Windows'ta .cmd betikleri için kabuk gerekir

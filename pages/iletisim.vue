@@ -93,19 +93,19 @@ usePageSeo({
         <AppIcon name="circle-check" :size="18" />{{ t('info.sent') }}
       </p>
       <form class="contact__form" novalidate @submit.prevent="submit">
-        <FormField v-slot="{ id, invalid, describedby }" id="ct-name" :label="t('info.fullName')" :error="errors.fullName" required>
+        <FormField id="ct-name" v-slot="{ id, invalid, describedby }" :label="t('info.fullName')" :error="errors.fullName" required>
           <AppInput :id="id" v-model="values.fullName" autocomplete="name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('fullName')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="ct-email" :label="t('auth.email')" :error="errors.email" required>
+        <FormField id="ct-email" v-slot="{ id, invalid, describedby }" :label="t('auth.email')" :error="errors.email" required>
           <AppInput :id="id" v-model="values.email" type="email" autocomplete="email" :invalid="invalid" :aria-describedby="describedby" @blur="touch('email')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="ct-subject" :label="t('info.subject')" :error="errors.subject" required>
+        <FormField id="ct-subject" v-slot="{ id, invalid, describedby }" :label="t('info.subject')" :error="errors.subject" required>
           <AppSelect :id="id" v-model="values.subject" :options="subjectOptions" :placeholder="t('common.select')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('subject')" />
         </FormField>
-        <FormField v-slot="{ id }" id="ct-order" :label="`${t('info.orderNo')} (${t('common.optional')})`">
+        <FormField id="ct-order" v-slot="{ id }" :label="`${t('info.orderNo')} (${t('common.optional')})`">
           <AppInput :id="id" v-model="values.orderNo" placeholder="TS..." />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="ct-message" :label="t('info.message')" :error="errors.message" :hint="t('info.messageHint')" required class="contact__full">
+        <FormField id="ct-message" v-slot="{ id, invalid, describedby }" :label="t('info.message')" :error="errors.message" :hint="t('info.messageHint')" required class="contact__full">
           <AppTextarea :id="id" v-model="values.message" :rows="6" :maxlength="1000" :invalid="invalid" :aria-describedby="describedby" @blur="touch('message')" />
         </FormField>
         <div class="contact__full">

@@ -83,31 +83,31 @@ async function submit() {
 <template>
   <ModalShell v-model:open="open" size="lg" :title="address ? t('address.modalEdit') : t('address.modalAdd')">
     <form class="address-form" novalidate @submit.prevent="submit">
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-title" :label="t('address.title')" :error="errors.title" required class="address-form__full">
+      <FormField id="ad-title" v-slot="{ id, invalid, describedby }" :label="t('address.title')" :error="errors.title" required class="address-form__full">
         <AppInput :id="id" v-model="values.title" maxlength="30" :invalid="invalid" :aria-describedby="describedby" data-autofocus @blur="touch('title')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-first" :label="t('address.firstName')" :error="errors.firstName" required>
+      <FormField id="ad-first" v-slot="{ id, invalid, describedby }" :label="t('address.firstName')" :error="errors.firstName" required>
         <AppInput :id="id" v-model="values.firstName" autocomplete="given-name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('firstName')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-last" :label="t('address.lastName')" :error="errors.lastName" required>
+      <FormField id="ad-last" v-slot="{ id, invalid, describedby }" :label="t('address.lastName')" :error="errors.lastName" required>
         <AppInput :id="id" v-model="values.lastName" autocomplete="family-name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('lastName')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-phone" :label="t('address.phone')" :error="errors.phone" required>
+      <FormField id="ad-phone" v-slot="{ id, invalid, describedby }" :label="t('address.phone')" :error="errors.phone" required>
         <AppInput :id="id" v-model="values.phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="5XX XXX XX XX" :invalid="invalid" :aria-describedby="describedby" @blur="touch('phone')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-city" :label="t('address.city')" :error="errors.city" required>
+      <FormField id="ad-city" v-slot="{ id, invalid, describedby }" :label="t('address.city')" :error="errors.city" required>
         <AppSelect :id="id" v-model="values.city" :options="cityOptions" :placeholder="t('common.select')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('city')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-district" :label="t('address.district')" :error="errors.district" required>
+      <FormField id="ad-district" v-slot="{ id, invalid, describedby }" :label="t('address.district')" :error="errors.district" required>
         <AppInput :id="id" v-model="values.district" :invalid="invalid" :aria-describedby="describedby" @blur="touch('district')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-neigh" :label="t('address.neighborhood')" :error="errors.neighborhood" required>
+      <FormField id="ad-neigh" v-slot="{ id, invalid, describedby }" :label="t('address.neighborhood')" :error="errors.neighborhood" required>
         <AppInput :id="id" v-model="values.neighborhood" :invalid="invalid" :aria-describedby="describedby" @blur="touch('neighborhood')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-line" :label="t('address.line')" :error="errors.line" required class="address-form__full">
+      <FormField id="ad-line" v-slot="{ id, invalid, describedby }" :label="t('address.line')" :error="errors.line" required class="address-form__full">
         <AppTextarea :id="id" v-model="values.line" :rows="3" :maxlength="200" :invalid="invalid" :aria-describedby="describedby" @blur="touch('line')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="ad-postal" :label="`${t('address.postalCode')} (${t('common.optional')})`" :error="errors.postalCode">
+      <FormField id="ad-postal" v-slot="{ id, invalid, describedby }" :label="`${t('address.postalCode')} (${t('common.optional')})`" :error="errors.postalCode">
         <AppInput :id="id" v-model="values.postalCode" inputmode="numeric" maxlength="5" autocomplete="postal-code" :invalid="invalid" :aria-describedby="describedby" @blur="touch('postalCode')" />
       </FormField>
       <div class="address-form__default">

@@ -78,7 +78,7 @@ export function useFormValidation<T extends Record<string, FieldValue>>(initial:
         return false
       }
     }
-    delete errors[name]
+    errors[name] = undefined
     return true
   }
 
@@ -105,8 +105,8 @@ export function useFormValidation<T extends Record<string, FieldValue>>(initial:
 
   function reset(next: Partial<T> = {}) {
     Object.assign(values, initial, next)
-    for (const key of Object.keys(errors)) delete errors[key]
-    for (const key of Object.keys(touched)) delete touched[key]
+    for (const key of Object.keys(errors)) errors[key] = undefined
+    for (const key of Object.keys(touched)) touched[key] = undefined
   }
 
   function setError(name: Field, error: FieldError) {

@@ -108,13 +108,13 @@ usePageSeo({
             </AppRadio>
           </div>
         </fieldset>
-        <FormField v-slot="{ id, invalid, describedby }" id="gift-recipient" :label="t('giftCard.recipient')" :error="errors.recipient" required>
+        <FormField id="gift-recipient" v-slot="{ id, invalid, describedby }" :label="t('giftCard.recipient')" :error="errors.recipient" required>
           <AppInput :id="id" v-model="values.recipient" :maxlength="30" :disabled="Boolean(code)" :invalid="invalid" :aria-describedby="describedby" @blur="touch('recipient')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="gift-sender" :label="t('giftCard.sender')" :error="errors.sender" required>
+        <FormField id="gift-sender" v-slot="{ id, invalid, describedby }" :label="t('giftCard.sender')" :error="errors.sender" required>
           <AppInput :id="id" v-model="values.sender" :maxlength="30" :disabled="Boolean(code)" :invalid="invalid" :aria-describedby="describedby" @blur="touch('sender')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="gift-message" :label="`${t('giftCard.message')} (${t('common.optional')})`" :error="errors.message">
+        <FormField id="gift-message" v-slot="{ id, invalid, describedby }" :label="`${t('giftCard.message')} (${t('common.optional')})`" :error="errors.message">
           <AppTextarea :id="id" v-model="values.message" :rows="3" :maxlength="120" :invalid="invalid" :aria-describedby="describedby" @blur="touch('message')" />
         </FormField>
         <AppButton v-if="!code" type="submit" variant="primary" size="lg" block :loading="submitting">

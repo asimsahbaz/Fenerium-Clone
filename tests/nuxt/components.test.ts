@@ -24,7 +24,7 @@ const summary: ProductSummary = {
   cartDiscountRate: 0,
   image: '/images/products/ornek-forma-p1-1.svg',
   hoverImage: null,
-  badges: [{ type: 'discount', label: '%25 İndirim' }],
+  badges: [{ type: 'cart-discount', label: 'Sepette %20' }],
   rating: 4.5,
   reviewCount: 12,
   color: { code: 'lacivert', name: 'Lacivert', hex: '#1d3075' },

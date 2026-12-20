@@ -108,10 +108,10 @@ async function submit() {
         <AppRating v-model="values.rating" interactive :size="28" :label="t('reviews.rating')" :star-label="(n) => t('reviews.stars', { n })" />
         <span v-if="errors.rating" class="reviews__error" role="alert">{{ t(errors.rating.key) }}</span>
       </div>
-      <FormField v-slot="{ id, invalid, describedby }" id="rv-title" :label="t('reviews.titleLabel')" :error="errors.title" required>
+      <FormField id="rv-title" v-slot="{ id, invalid, describedby }" :label="t('reviews.titleLabel')" :error="errors.title" required>
         <AppInput :id="id" v-model="values.title" maxlength="60" :invalid="invalid" :aria-describedby="describedby" @blur="touch('title')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="rv-comment" :label="t('reviews.comment')" :error="errors.comment" required>
+      <FormField id="rv-comment" v-slot="{ id, invalid, describedby }" :label="t('reviews.comment')" :error="errors.comment" required>
         <AppTextarea :id="id" v-model="values.comment" :maxlength="500" :invalid="invalid" :aria-describedby="describedby" @blur="touch('comment')" />
       </FormField>
       <div class="reviews__form-actions">

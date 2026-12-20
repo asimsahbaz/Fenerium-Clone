@@ -77,36 +77,36 @@ async function submit() {
       <AppIcon name="circle-alert" :size="18" />{{ serverError }}
     </p>
     <div class="register__grid">
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-first" :label="t('auth.firstName')" :error="errors.firstName" required>
+      <FormField id="reg-first" v-slot="{ id, invalid, describedby }" :label="t('auth.firstName')" :error="errors.firstName" required>
         <AppInput :id="id" v-model="values.firstName" autocomplete="given-name" :invalid="invalid" :aria-describedby="describedby" data-autofocus @blur="touch('firstName')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-last" :label="t('auth.lastName')" :error="errors.lastName" required>
+      <FormField id="reg-last" v-slot="{ id, invalid, describedby }" :label="t('auth.lastName')" :error="errors.lastName" required>
         <AppInput :id="id" v-model="values.lastName" autocomplete="family-name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('lastName')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-email" :label="t('auth.email')" :error="errors.email" required>
+      <FormField id="reg-email" v-slot="{ id, invalid, describedby }" :label="t('auth.email')" :error="errors.email" required>
         <AppInput :id="id" v-model="values.email" type="email" autocomplete="email" :invalid="invalid" :aria-describedby="describedby" @blur="touch('email')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-phone" :label="t('auth.phone')" :error="errors.phone" required>
+      <FormField id="reg-phone" v-slot="{ id, invalid, describedby }" :label="t('auth.phone')" :error="errors.phone" required>
         <AppInput :id="id" v-model="values.phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="5XX XXX XX XX" :invalid="invalid" :aria-describedby="describedby" @blur="touch('phone')">
           <template #prefix>
             <span class="register__cc">+90</span>
           </template>
         </AppInput>
       </FormField>
-      <FormField v-slot="{ id }" id="reg-gender" :label="`${t('auth.gender')} (${t('common.optional')})`">
+      <FormField id="reg-gender" v-slot="{ id }" :label="`${t('auth.gender')} (${t('common.optional')})`">
         <AppSelect :id="id" v-model="values.gender" :options="genderOptions" :placeholder="t('common.select')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-birth" :label="`${t('auth.birthDate')} (${t('common.optional')})`" :error="errors.birthDate">
+      <FormField id="reg-birth" v-slot="{ id, invalid, describedby }" :label="`${t('auth.birthDate')} (${t('common.optional')})`" :error="errors.birthDate">
         <AppInput :id="id" v-model="values.birthDate" type="date" autocomplete="bday" :invalid="invalid" :aria-describedby="describedby" @blur="touch('birthDate')" />
       </FormField>
-      <FormField v-slot="{ id }" id="reg-branch" :label="`${t('auth.branch')} (${t('common.optional')})`">
+      <FormField id="reg-branch" v-slot="{ id }" :label="`${t('auth.branch')} (${t('common.optional')})`">
         <AppSelect :id="id" v-model="values.branch" :options="branchOptions" :placeholder="t('common.select')" />
       </FormField>
       <div class="register__spacer" aria-hidden="true" />
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-password" :label="t('auth.password')" :error="errors.password" :hint="t('validation.password')" required>
+      <FormField id="reg-password" v-slot="{ id, invalid, describedby }" :label="t('auth.password')" :error="errors.password" :hint="t('validation.password')" required>
         <PasswordInput :id="id" v-model="values.password" autocomplete="new-password" :invalid="invalid" :aria-describedby="describedby" @blur="touch('password')" />
       </FormField>
-      <FormField v-slot="{ id, invalid, describedby }" id="reg-password2" :label="t('auth.passwordRepeat')" :error="errors.passwordRepeat" required>
+      <FormField id="reg-password2" v-slot="{ id, invalid, describedby }" :label="t('auth.passwordRepeat')" :error="errors.passwordRepeat" required>
         <PasswordInput :id="id" v-model="values.passwordRepeat" autocomplete="new-password" :invalid="invalid" :aria-describedby="describedby" @blur="touch('passwordRepeat')" />
       </FormField>
     </div>

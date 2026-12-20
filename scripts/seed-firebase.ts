@@ -10,11 +10,10 @@
  * durum ilerletme yönetim işlemidir (konsol / Admin SDK).
  */
 import { existsSync } from 'node:fs'
-import { initializeApp } from 'firebase/app'
+import { FirebaseError, initializeApp } from 'firebase/app'
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signOut, updateProfile } from 'firebase/auth'
 import type { User } from 'firebase/auth'
 import { connectFirestoreEmulator, doc, getFirestore, writeBatch } from 'firebase/firestore'
-import { FirebaseError } from 'firebase/app'
 import { demoAddresses, demoOrders, demoProfile, demoReviews } from '../services/seed'
 
 if (existsSync('.env')) process.loadEnvFile('.env')
@@ -73,11 +72,11 @@ async function getOrCreateUser(): Promise<{ user: User, created: boolean }> {
 }
 
 async function main() {
-  console.log(`→ Hedef: ${useEmulator ? 'Firebase emülatörü' : `Firebase projesi "${config.projectId}"`}`)
+  console.info(`→ Hedef: ${useEmulator ? 'Firebase emülatörü' : `Firebase projesi "${config.projectId}"`}`)
   const { user, created } = await getOrCreateUser()
   await updateProfile(user, { displayName: `${firstName} ${lastName}` })
   const uid = user.uid
-  console.log(`✔ Test kullanıcısı ${created ? 'oluşturuldu' : 'zaten vardı, giriş yapıldı'}: ${email} (uid: ${uid})`)
+  console.info(`✔ Test kullanıcısı ${created ? 'oluşturuldu' : 'zaten vardı, giriş yapıldı'}: ${email} (uid: ${uid})`)
 
   const batch = writeBatch(db)
   const now = new Date().toISOString()
@@ -108,7 +107,7 @@ async function main() {
   batch.set(doc(db, 'carts', uid), { userId: uid, items: [], updatedAt: now })
 
   await batch.commit()
-  console.log('✔ users, addresses (2), orders (2), reviews (2), favorites ve carts belgeleri yazıldı.')
+  console.info('✔ users, addresses (2), orders (2), reviews (2), favorites ve carts belgeleri yazıldı.')
   await signOut(auth)
 }
 

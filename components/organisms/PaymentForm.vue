@@ -80,10 +80,10 @@ function onSubmit() {
 
     <template v-if="method === 'card'">
       <div class="payment__grid">
-        <FormField v-slot="{ id, invalid, describedby }" id="pay-holder" :label="t('checkout.cardHolder')" :error="errors.holder" required class="payment__full">
+        <FormField id="pay-holder" v-slot="{ id, invalid, describedby }" :label="t('checkout.cardHolder')" :error="errors.holder" required class="payment__full">
           <AppInput :id="id" v-model="values.holder" autocomplete="off" :invalid="invalid" :aria-describedby="describedby" @blur="touch('holder')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="pay-number" :label="t('checkout.cardNumber')" :error="errors.number" required class="payment__full">
+        <FormField id="pay-number" v-slot="{ id, invalid, describedby }" :label="t('checkout.cardNumber')" :error="errors.number" required class="payment__full">
           <AppInput :id="id" v-model="values.number" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" :invalid="invalid" :aria-describedby="describedby" @blur="touch('number')">
             <template #suffix>
               <span v-if="brand" class="payment__brand">{{ brand.toUpperCase() }}</span>
@@ -91,10 +91,10 @@ function onSubmit() {
             </template>
           </AppInput>
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="pay-expiry" :label="t('checkout.expiry')" :error="errors.expiry" required>
+        <FormField id="pay-expiry" v-slot="{ id, invalid, describedby }" :label="t('checkout.expiry')" :error="errors.expiry" required>
           <AppInput :id="id" v-model="values.expiry" inputmode="numeric" autocomplete="off" placeholder="AA/YY" :invalid="invalid" :aria-describedby="describedby" @blur="touch('expiry')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="pay-cvv" :label="t('checkout.cvv')" :error="errors.cvv" required>
+        <FormField id="pay-cvv" v-slot="{ id, invalid, describedby }" :label="t('checkout.cvv')" :error="errors.cvv" required>
           <AppInput :id="id" v-model="values.cvv" type="password" inputmode="numeric" autocomplete="off" placeholder="•••" :invalid="invalid" :aria-describedby="describedby" @blur="touch('cvv')" />
         </FormField>
       </div>

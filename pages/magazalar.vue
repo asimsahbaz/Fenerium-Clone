@@ -51,10 +51,10 @@ usePageSeo({
     <ErrorState v-if="error" :message="t('errorPage.apiDown')" :retrying="status === 'pending'" @retry="refresh()" />
     <template v-else>
       <div class="stores-page__filters">
-        <FormField v-slot="{ id }" id="store-city" :label="t('stores.selectCity')" hide-label>
+        <FormField id="store-city" v-slot="{ id }" :label="t('stores.selectCity')" hide-label>
           <AppSelect :id="id" v-model="city" :options="cityOptions" :placeholder="t('stores.allCities')" />
         </FormField>
-        <FormField v-slot="{ id }" id="store-search" :label="t('stores.search')" hide-label>
+        <FormField id="store-search" v-slot="{ id }" :label="t('stores.search')" hide-label>
           <AppInput :id="id" v-model="search" type="search" :placeholder="t('stores.search')">
             <template #prefix>
               <AppIcon name="search" :size="18" />

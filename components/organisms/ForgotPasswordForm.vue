@@ -38,7 +38,7 @@ async function submit() {
       <p v-if="serverError" class="forgot__error" role="alert">
         {{ serverError }}
       </p>
-      <FormField v-slot="{ id, invalid, describedby }" id="forgot-email" :label="t('auth.email')" :error="errors.email" required>
+      <FormField id="forgot-email" v-slot="{ id, invalid, describedby }" :label="t('auth.email')" :error="errors.email" required>
         <AppInput :id="id" v-model="values.email" type="email" autocomplete="email" :invalid="invalid" :aria-describedby="describedby" size="lg" data-autofocus @blur="touch('email')" />
       </FormField>
       <AppButton type="submit" variant="primary" size="lg" block :loading="submitting">

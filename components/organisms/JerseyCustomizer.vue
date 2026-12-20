@@ -111,23 +111,23 @@ function submit() {
         {{ t('customizer.subtitle') }}
       </p>
       <div class="customizer__row">
-        <FormField v-slot="{ id }" id="cz-branch" :label="t('customizer.branch')">
+        <FormField id="cz-branch" v-slot="{ id }" :label="t('customizer.branch')">
           <AppSelect :id="id" v-model="branchModel" :options="branchOptions" />
         </FormField>
       </div>
       <div class="customizer__row">
-        <FormField v-slot="{ id }" id="cz-jersey" :label="t('customizer.jersey')">
+        <FormField id="cz-jersey" v-slot="{ id }" :label="t('customizer.jersey')">
           <AppSelect :id="id" v-model="slug" :options="jerseyOptions" :placeholder="status === 'pending' ? t('common.loading') : t('customizer.selectJersey')" :disabled="!jerseyOptions.length" />
         </FormField>
       </div>
       <div class="customizer__row customizer__row--split">
-        <FormField v-slot="{ id }" id="cz-size" :label="t('customizer.size')" :error="triedSubmit && !size ? { key: 'product.selectSize' } : null">
+        <FormField id="cz-size" v-slot="{ id }" :label="t('customizer.size')" :error="triedSubmit && !size ? { key: 'product.selectSize' } : null">
           <AppSelect :id="id" v-model="size" :options="sizeOptions" :placeholder="t('customizer.selectSize')" :disabled="loadingProduct || !product" :invalid="triedSubmit && !size" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="cz-number" :label="t('customizer.numberName')" :error="errors.number">
+        <FormField id="cz-number" v-slot="{ id, invalid, describedby }" :label="t('customizer.numberName')" :error="errors.number">
           <AppInput :id="id" v-model="values.number" inputmode="numeric" maxlength="2" :placeholder="t('customizer.numberPlaceholder')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('number')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="cz-name" :label="t('product.name')" :error="errors.name" hide-label>
+        <FormField id="cz-name" v-slot="{ id, invalid, describedby }" :label="t('product.name')" :error="errors.name" hide-label>
           <AppInput :id="id" v-model="values.name" maxlength="12" :placeholder="t('customizer.namePlaceholder')" :invalid="invalid" :aria-describedby="describedby" autocapitalize="characters" @blur="touch('name')" />
         </FormField>
       </div>

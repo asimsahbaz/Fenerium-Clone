@@ -57,25 +57,25 @@ async function submit() {
 
 <template>
   <form class="profile-form" novalidate @submit.prevent="submit">
-    <FormField v-slot="{ id, invalid, describedby }" id="pf-first" :label="t('auth.firstName')" :error="errors.firstName" required>
+    <FormField id="pf-first" v-slot="{ id, invalid, describedby }" :label="t('auth.firstName')" :error="errors.firstName" required>
       <AppInput :id="id" v-model="values.firstName" autocomplete="given-name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('firstName')" />
     </FormField>
-    <FormField v-slot="{ id, invalid, describedby }" id="pf-last" :label="t('auth.lastName')" :error="errors.lastName" required>
+    <FormField id="pf-last" v-slot="{ id, invalid, describedby }" :label="t('auth.lastName')" :error="errors.lastName" required>
       <AppInput :id="id" v-model="values.lastName" autocomplete="family-name" :invalid="invalid" :aria-describedby="describedby" @blur="touch('lastName')" />
     </FormField>
-    <FormField v-slot="{ id }" id="pf-email" :label="t('auth.email')" :hint="t('account.profile.emailReadonly')">
+    <FormField id="pf-email" v-slot="{ id }" :label="t('auth.email')" :hint="t('account.profile.emailReadonly')">
       <AppInput :id="id" :model-value="auth.user?.email ?? ''" type="email" readonly disabled />
     </FormField>
-    <FormField v-slot="{ id, invalid, describedby }" id="pf-phone" :label="t('auth.phone')" :error="errors.phone">
+    <FormField id="pf-phone" v-slot="{ id, invalid, describedby }" :label="t('auth.phone')" :error="errors.phone">
       <AppInput :id="id" v-model="values.phone" type="tel" inputmode="tel" :invalid="invalid" :aria-describedby="describedby" @blur="touch('phone')" />
     </FormField>
-    <FormField v-slot="{ id, invalid, describedby }" id="pf-birth" :label="t('auth.birthDate')" :error="errors.birthDate">
+    <FormField id="pf-birth" v-slot="{ id, invalid, describedby }" :label="t('auth.birthDate')" :error="errors.birthDate">
       <AppInput :id="id" v-model="values.birthDate" type="date" :invalid="invalid" :aria-describedby="describedby" @blur="touch('birthDate')" />
     </FormField>
-    <FormField v-slot="{ id }" id="pf-gender" :label="t('auth.gender')">
+    <FormField id="pf-gender" v-slot="{ id }" :label="t('auth.gender')">
       <AppSelect :id="id" v-model="values.gender" :options="genderOptions" :placeholder="t('common.select')" />
     </FormField>
-    <FormField v-slot="{ id }" id="pf-branch" :label="t('auth.branch')">
+    <FormField id="pf-branch" v-slot="{ id }" :label="t('auth.branch')">
       <AppSelect :id="id" v-model="values.branch" :options="branchOptions" :placeholder="t('common.select')" />
     </FormField>
     <div class="profile-form__switch">

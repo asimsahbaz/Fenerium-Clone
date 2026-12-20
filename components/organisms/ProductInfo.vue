@@ -146,10 +146,10 @@ onBeforeUnmount(() => observer?.disconnect())
         </li>
       </ul>
       <div class="info__custom-fields">
-        <FormField v-slot="{ id, invalid, describedby }" id="pd-number" :label="t('product.number')" :error="errors.number" hide-label>
+        <FormField id="pd-number" v-slot="{ id, invalid, describedby }" :label="t('product.number')" :error="errors.number" hide-label>
           <AppInput :id="id" v-model="values.number" inputmode="numeric" maxlength="2" :placeholder="t('product.number')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('number')" />
         </FormField>
-        <FormField v-slot="{ id, invalid, describedby }" id="pd-name" :label="t('product.name')" :error="errors.name" hide-label>
+        <FormField id="pd-name" v-slot="{ id, invalid, describedby }" :label="t('product.name')" :error="errors.name" hide-label>
           <AppInput :id="id" v-model="values.name" maxlength="12" :placeholder="t('product.name')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('name')" />
         </FormField>
       </div>
