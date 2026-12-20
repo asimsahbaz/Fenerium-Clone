@@ -52,7 +52,7 @@ async function load() {
 
 watch([open, debounced, gender], ([isOpen]) => {
   if (isOpen) load()
-})
+}, { immediate: true })
 
 function submit(q: string) {
   if (!q) return

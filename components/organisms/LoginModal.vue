@@ -14,7 +14,7 @@ const open = computed({
 
 watch(open, (isOpen) => {
   if (isOpen) view.value = ui.loginTab
-})
+}, { immediate: true })
 
 const kicker = computed(() => (view.value === 'register' ? t('auth.registerTitle') : t('auth.loginTitle')))
 </script>

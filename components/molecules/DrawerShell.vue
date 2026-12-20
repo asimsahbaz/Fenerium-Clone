@@ -24,7 +24,7 @@ useOverlay(open, panel, close)
 
 <template>
   <Teleport to="body">
-    <Transition :name="`drawer-${side}`">
+    <Transition :name="`drawer-${side}`" appear>
       <div v-if="open" class="drawer" :class="`drawer--${side}`" @mousedown.self="close">
         <aside ref="panel" class="drawer__panel" :style="{ width }" role="dialog" aria-modal="true" :aria-labelledby="titleId">
           <header class="drawer__header">
