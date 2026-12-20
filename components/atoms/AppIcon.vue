@@ -35,7 +35,8 @@ const node = computed(() => ICONS[props.name])
 </template>
 
 <style scoped>
-.icon {
+/* :where() → düşük özgüllük: üst bileşen display/boyut ayarlarını sırası ne olursa olsun ezebilir */
+:where(.icon) {
   flex-shrink: 0;
   display: inline-block;
   vertical-align: middle;

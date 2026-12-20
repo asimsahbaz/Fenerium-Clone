@@ -32,15 +32,19 @@ withDefaults(defineProps<{
 </template>
 
 <style scoped>
-.image {
-  position: relative;
+/*
+ * Kök kurallar :where() ile düşük özgüllükte tutulur: üst bileşenin bu öğeye verdiği sınıflar
+ * (ör. ürün kartındaki hover görseli, küçük resim genişlikleri) CSS dosyalarının yüklenme sırasından
+ * bağımsız olarak her zaman kazanır. Kök öğeye position verilmez.
+ */
+:where(.image) {
   display: block;
   width: 100%;
   overflow: hidden;
   background: var(--image-bg);
 }
 
-.image--rounded { border-radius: var(--radius-sm); }
+:where(.image--rounded) { border-radius: var(--radius-sm); }
 
 .image__img {
   width: 100%;

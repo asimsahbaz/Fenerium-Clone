@@ -78,7 +78,7 @@ const badge = computed(() => props.product.badges[0] ?? null)
 .product-card--bordered { border: 1px solid var(--border-soft); }
 .product-card__media { position: relative; }
 .product-card__image-link { display: block; position: relative; }
-.product-card__image--hover { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s; }
+.product-card__media .product-card__image--hover { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s; }
 
 @media (hover: hover) {
   .product-card:hover .product-card__image--hover { opacity: 1; }
