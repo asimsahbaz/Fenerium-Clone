@@ -1,0 +1,4 @@
+# Tribün Store — eğitim amaçlı arayüz klonu (Web Programlama dersi).
+# Gerçek bir mağaza değildir; arama motorlarına kapalıdır.
+User-agent: *
+Disallow: /
