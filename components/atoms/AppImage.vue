@@ -24,7 +24,7 @@ withDefaults(defineProps<{
       :height="height"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"
-      decoding="async"
+      :decoding="priority ? undefined : 'async'"
       class="image__img"
       :style="{ objectFit: fit }"
     >

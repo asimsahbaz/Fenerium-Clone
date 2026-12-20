@@ -2,11 +2,17 @@
 /** Organism: Ürün ızgarası — favori ve hızlı önizleme bağlantıları store üzerinden; yükleme iskeleti */
 import type { ProductSummary } from '~/types'
 
-withDefaults(defineProps<{ products: ProductSummary[], loading?: boolean, columns?: 3 | 4, skeletonCount?: number }>(), {
+const props = withDefaults(defineProps<{ products: ProductSummary[], loading?: boolean, columns?: 3 | 4, skeletonCount?: number }>(), {
   loading: false,
   columns: 3,
   skeletonCount: 6,
 })
+
+// İlk ürün görseli genellikle LCP öğesidir: erken indirilsin
+const lcpImage = computed(() => props.products[0]?.image ?? null)
+useHead(() => ({
+  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high' }] : [],
+}))
 
 const ui = useUiStore()
 const favorites = useFavoritesStore()

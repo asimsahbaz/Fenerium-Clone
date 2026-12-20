@@ -8,6 +8,12 @@ import type { Banner } from '~/types'
 const props = defineProps<{ banners: Banner[] }>()
 const { t, price } = useLocale()
 
+// LCP görseli (ilk slaytın görseli) HTML ayrıştırılırken hemen istensin
+const lcpImage = computed(() => props.banners[0]?.image ?? null)
+useHead(() => ({
+  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high' }] : [],
+}))
+
 const active = ref(0)
 const paused = ref(false)
 const count = computed(() => props.banners.length)
@@ -82,8 +88,8 @@ function onTouchEnd(e: TouchEvent) {
             width="520"
             height="720"
             class="hero__image"
-            :loading="i === 0 ? 'eager' : 'lazy'"
-            :fetchpriority="i === 0 ? 'high' : undefined"
+            loading="eager"
+            :fetchpriority="i === 0 ? 'high' : 'low'"
           >
           <ul v-if="banner.prices.length" class="hero__prices">
             <li v-for="p in banner.prices" :key="p.sublabel">

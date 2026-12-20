@@ -63,7 +63,8 @@ onMounted(update)
   gap: var(--gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  /* İç boşluk kadar snap payı: ilk yüklemede tarayıcı kendiliğinden kaydırma (re-snap) yapmasın (LCP ölçümü bozulur) */
+  scroll-padding-inline: 8px;
   margin: -8px;
   padding: 8px;
 }

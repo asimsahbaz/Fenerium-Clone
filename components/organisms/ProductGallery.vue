@@ -8,6 +8,11 @@ import type { ProductImage } from '~/types'
 const props = defineProps<{ images: ProductImage[], name: string }>()
 const { t } = useLocale()
 
+// Ana ürün görseli (LCP) erken indirilsin
+useHead(() => ({
+  link: props.images[0] ? [{ rel: 'preload', as: 'image', href: props.images[0].src, fetchpriority: 'high' }] : [],
+}))
+
 const active = ref(0)
 const zoomOpen = ref(false)
 const track = ref<HTMLElement | null>(null)
