@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{ products: ProductSummary[], loading?: b
 // İlk ürün görseli genellikle LCP öğesidir: erken indirilsin
 const lcpImage = computed(() => props.products[0]?.image ?? null)
 useHead(() => ({
-  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high' }] : [],
+  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high', tagPriority: 'critical' }] : [],
 }))
 
 const ui = useUiStore()

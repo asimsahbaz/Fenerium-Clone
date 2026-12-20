@@ -10,7 +10,7 @@ const { t } = useLocale()
 
 // Ana ürün görseli (LCP) erken indirilsin
 useHead(() => ({
-  link: props.images[0] ? [{ rel: 'preload', as: 'image', href: props.images[0].src, fetchpriority: 'high' }] : [],
+  link: props.images[0] ? [{ rel: 'preload', as: 'image', href: props.images[0].src, fetchpriority: 'high', tagPriority: 'critical' }] : [],
 }))
 
 const active = ref(0)

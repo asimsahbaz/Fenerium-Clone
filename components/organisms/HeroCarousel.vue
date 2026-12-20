@@ -11,7 +11,7 @@ const { t, price } = useLocale()
 // LCP görseli (ilk slaytın görseli) HTML ayrıştırılırken hemen istensin
 const lcpImage = computed(() => props.banners[0]?.image ?? null)
 useHead(() => ({
-  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high' }] : [],
+  link: lcpImage.value ? [{ rel: 'preload', as: 'image', href: lcpImage.value, fetchpriority: 'high', tagPriority: 'critical' }] : [],
 }))
 
 const active = ref(0)
