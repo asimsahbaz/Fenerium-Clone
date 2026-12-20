@@ -87,9 +87,23 @@ export interface FilterContext {
   category?: Category
 }
 
+type AttributeDimension = 'brand' | 'gender' | 'color' | 'size' | 'price'
+
+/** Öznitelik filtreleri (marka, cinsiyet, renk, beden, fiyat). `except` verilen boyut atlanır (facet hesabı için). */
+export function matchesAttributes(p: Product, q: ProductQuery, except: AttributeDimension | null = null): boolean {
+  if (except !== 'brand' && q.brand && !q.brand.includes(p.brandSlug)) return false
+  if (except !== 'gender' && q.gender && !q.gender.includes(p.gender)) return false
+  if (except !== 'color' && q.color && !q.color.includes(p.color.code)) return false
+  if (except !== 'size' && q.size && !p.sizes.some(s => s.stock > 0 && q.size?.includes(s.size))) return false
+  if (except !== 'price' && q.minPrice !== undefined && p.price < q.minPrice) return false
+  if (except !== 'price' && q.maxPrice !== undefined && p.price > q.maxPrice) return false
+  return true
+}
+
 /**
  * Bağlam filtreleri (kategori, arama, kampanya, etiket...) ile öznitelik filtreleri (marka, beden, renk, fiyat)
- * ayrı uygulanır: facet'ler bağlam kümesi üzerinden hesaplanır, böylece seçilebilir seçenekler kaybolmaz.
+ * ayrı uygulanır: facet'ler "kendi boyutu hariç tüm filtreler" ile hesaplanır (disjunctive faceting),
+ * böylece seçilebilir seçenekler kaybolmaz ve sayılar doğru kalır.
  */
 export function filterProducts(products: Product[], q: ProductQuery, ctx: FilterContext): { context: Product[], filtered: Product[] } {
   const context = products.filter((p) => {
@@ -103,17 +117,7 @@ export function filterProducts(products: Product[], q: ProductQuery, ctx: Filter
     if (q.q && searchScore(p, q.q, ctx.categories) === 0) return false
     return true
   })
-
-  const filtered = context.filter((p) => {
-    if (q.brand && !q.brand.includes(p.brandSlug)) return false
-    if (q.gender && !q.gender.includes(p.gender)) return false
-    if (q.color && !q.color.includes(p.color.code)) return false
-    if (q.size && !p.sizes.some(s => s.stock > 0 && q.size?.includes(s.size))) return false
-    if (q.minPrice !== undefined && p.price < q.minPrice) return false
-    if (q.maxPrice !== undefined && p.price > q.maxPrice) return false
-    return true
-  })
-
+  const filtered = context.filter(p => matchesAttributes(p, q))
   return { context, filtered }
 }
 
@@ -164,23 +168,31 @@ function countBy<T>(items: T[], key: (item: T) => string | string[]): Map<string
   return map
 }
 
-export function buildFacets(products: Product[], categories: Category[], brands: Brand[], current?: Category): ProductFacets {
-  const brandCounts = countBy(products, p => p.brandSlug)
-  const genderCounts = countBy(products, p => p.gender)
-  const sizeCounts = countBy(products, p => p.sizes.filter(s => s.stock > 0).map(s => s.size))
-  const colorCounts = countBy(products, p => p.color.code)
+export function buildFacets(context: Product[], q: ProductQuery, categories: Category[], brands: Brand[], current?: Category): ProductFacets {
+  const without = (dim: AttributeDimension | null) => context.filter(p => matchesAttributes(p, q, dim))
+  const forBrands = without('brand')
+  const forGenders = without('gender')
+  const forSizes = without('size')
+  const forColors = without('color')
+  const forPrice = without('price')
+  const all = without(null)
+
+  const brandCounts = countBy(forBrands, p => p.brandSlug)
+  const genderCounts = countBy(forGenders, p => p.gender)
+  const sizeCounts = countBy(forSizes, p => p.sizes.filter(s => s.stock > 0).map(s => s.size))
+  const colorCounts = countBy(forColors, p => p.color.code)
 
   const childCategories = categories.filter(c => (current ? c.parentSlug === current.slug : c.parentSlug === null))
   const categoryFacets: FacetOption[] = childCategories
-    .map(c => ({ value: c.path, label: c.name, count: products.filter(p => isInCategory(p, c)).length }))
+    .map(c => ({ value: c.path, label: c.name, count: all.filter(p => isInCategory(p, c)).length }))
     .filter(f => f.count > 0)
 
   const colorFacets: FacetOption[] = [...colorCounts.entries()].map(([code, count]) => {
-    const sample = products.find(p => p.color.code === code)
+    const sample = forColors.find(p => p.color.code === code)
     return { value: code, label: sample?.color.name ?? code, count, hex: sample?.color.hex }
   })
 
-  const prices = products.map(p => p.price)
+  const prices = forPrice.map(p => p.price)
   return {
     categories: categoryFacets,
     brands: brands

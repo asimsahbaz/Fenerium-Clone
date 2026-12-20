@@ -53,7 +53,7 @@ export function runProductQuery(q: ProductQuery): ProductListResult {
   return {
     items: page.items.map(toSummary),
     pagination: page.pagination,
-    facets: buildFacets(context, db.categories, db.brands, category),
+    facets: buildFacets(context, q, db.categories, db.brands, category),
   }
 }
 

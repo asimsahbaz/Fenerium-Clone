@@ -29,6 +29,11 @@ export class ApiRequestError extends Error {
     this.code = body?.error.code ?? (status === 0 ? 'NETWORK_ERROR' : 'INTERNAL_ERROR')
     this.details = body?.error.details
   }
+
+  /** Nuxt createError/useAsyncData ile uyum için */
+  get statusCode(): number {
+    return this.status || 503
+  }
 }
 
 function isApiFailure(value: unknown): value is ApiFailure {
