@@ -7,7 +7,8 @@ export interface Toast {
   message?: string
   /** ms — 0 ise otomatik kapanmaz */
   duration: number
-  action?: { label: string, to: string }
+  /** Bağlantı (to) veya geri çağırma (handler) içeren eylem düğmesi, ör. "Sepete Git", "Geri Al" */
+  action?: { label: string, to?: string, handler?: () => void }
 }
 
 export type ToastInput = Omit<Toast, 'id' | 'duration'> & { duration?: number }

@@ -19,6 +19,8 @@ export interface CartItem {
   price: number
   oldPrice: number | null
   cartDiscountRate: number
+  /** Sepet kurallarını (ör. 3 al 2 öde) uygulamak için ürünün kampanyaları */
+  campaignSlugs: string[]
   size: string | null
   colorName: string
   quantity: number
