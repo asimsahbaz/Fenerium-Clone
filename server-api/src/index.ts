@@ -12,7 +12,8 @@ catch {
   // .env yoksa varsayılanlar kullanılır
 }
 
-const port = Number(process.env.API_PORT ?? 3001)
+// API_PORT (.env) yoksa barındırma servisinin verdiği PORT kullanılır (ör. Render)
+const port = Number(process.env.API_PORT ?? process.env.PORT ?? 3001)
 const corsOrigins = (process.env.API_CORS_ORIGINS ?? 'http://localhost:3000,http://127.0.0.1:3000')
   .split(',')
   .map(s => s.trim())
