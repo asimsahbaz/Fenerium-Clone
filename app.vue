@@ -13,15 +13,5 @@ useHead({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
-  <!-- Global pencereler: yalnızca istemcide (kapalı başladıkları için SSR çıktısı gerekmez) -->
-  <ClientOnly>
-    <MobileMenu />
-    <MiniCart />
-    <SearchOverlay />
-    <LoginModal />
-    <QuickViewModal />
-    <SizeGuideModal />
-    <ToastContainer />
-    <CookieBanner />
-  </ClientOnly>
+  <GlobalOverlays />
 </template>
