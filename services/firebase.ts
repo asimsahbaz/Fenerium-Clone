@@ -9,7 +9,7 @@
  * servis tarafından `types/` altındaki tiplerle yazıldığı ve firestore.rules alanları doğruladığı için
  * okuma sınırında `as` ile tiplenir.
  */
-import { getApp, getApps, initializeApp } from 'firebase/app'
+import { FirebaseError, getApp, getApps, initializeApp } from 'firebase/app'
 import type { FirebaseOptions } from 'firebase/app'
 import {
   browserLocalPersistence,
@@ -216,10 +216,17 @@ export class FirestoreDataService implements UserDataService {
 
   getOrder(uid: string, id: string) {
     return guard(async () => {
-      const snap = await getDoc(doc(this.db, 'orders', id))
-      if (!snap.exists()) return null
-      const order = { ...snap.data(), id: snap.id } as Order
-      return order.userId === uid ? order : null
+      try {
+        const snap = await getDoc(doc(this.db, 'orders', id))
+        if (!snap.exists()) return null
+        const order = { ...snap.data(), id: snap.id } as Order
+        return order.userId === uid ? order : null
+      }
+      catch (error) {
+        // Başka kullanıcıya ait sipariş: kurallar okumayı reddeder → "bulunamadı" olarak ele alınır
+        if (error instanceof FirebaseError && error.code === 'permission-denied') return null
+        throw error
+      }
     })
   }
 
