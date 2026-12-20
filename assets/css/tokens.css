@@ -1,0 +1,118 @@
+/*
+ * Tasarım token'ları.
+ * Değerler hedef sitenin hesaplanmış stillerinden ölçülmüştür (bkz. docs/TASARIM-NOTLARI.md):
+ *   lacivert #1d3075 / #24326d, sarı #ffed00, rozet mavisi #366ce0, açık zemin #f3f5fc,
+ *   footer #fbfbfb, gövde fontu Rubik, vitrin fontu Bebas Neue, köşe yarıçapı 4px.
+ */
+:root {
+  /* Marka paleti */
+  --c-navy: #1d3075;
+  --c-navy-700: #24326d;
+  --c-navy-900: #142257;
+  --c-yellow: #ffed00;
+  --c-yellow-soft: #fcec4f;
+  --c-blue: #366ce0;
+  --c-blue-50: #f3f5fc;
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-gray-50: #fbfbfb;
+  --c-gray-100: #f4f5f7;
+  --c-gray-200: #e9ebf0;
+  --c-gray-300: #d9d9d9;
+  --c-gray-400: #9f9f9f;
+  --c-gray-500: #7a7d8c;
+  --c-gray-600: #5f5f60;
+  --c-gray-700: #383838;
+  --c-success: #12805c;
+  --c-danger: #d22f27;
+  --c-warning: #b86e00;
+
+  /* Anlamsal (temaya göre değişen) değişkenler */
+  --bg: var(--c-white);
+  --surface: var(--c-white);
+  --surface-2: var(--c-blue-50);
+  --surface-3: var(--c-gray-50);
+  --surface-muted: var(--c-gray-100);
+  --text: var(--c-black);
+  --text-2: var(--c-gray-700);
+  --text-muted: var(--c-gray-600);
+  --text-subtle: var(--c-gray-400);
+  --border: var(--c-gray-300);
+  --border-soft: var(--c-gray-200);
+  --border-strong: var(--c-navy-700);
+  --brand: var(--c-navy);
+  --brand-contrast: var(--c-white);
+  --brand-text: var(--c-navy);
+  --accent: var(--c-yellow);
+  --accent-contrast: var(--c-navy);
+  --price: var(--c-navy-700);
+  --badge: var(--c-blue);
+  --success: var(--c-success);
+  --danger: var(--c-danger);
+  --warning: var(--c-warning);
+  --overlay: rgb(9 16 44 / 55%);
+  --image-bg: #eef0f5;
+  --skeleton: #eceef3;
+  --skeleton-shine: #f6f7fa;
+
+  /* Tipografi */
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bebas Neue', 'Rubik', 'Arial Narrow', sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+
+  /* Ölçüler */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --container: 1320px;
+  --gutter: 16px;
+  --shadow-sm: 0 1px 2px rgb(16 24 64 / 8%);
+  --shadow-md: 0 6px 20px rgb(16 24 64 / 12%);
+  --shadow-lg: 0 18px 48px rgb(16 24 64 / 20%);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --z-header: 50;
+  --z-dropdown: 60;
+  --z-sticky: 40;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+  color-scheme: light;
+}
+
+/* Karanlık tema (bonus) — html.dark sınıfı useTheme() ile eklenir */
+html.dark {
+  --bg: #0a1030;
+  --surface: #10183c;
+  --surface-2: #17214d;
+  --surface-3: #0d1536;
+  --surface-muted: #141d45;
+  --text: #eef1fb;
+  --text-2: #d6dcf0;
+  --text-muted: #a9b2d2;
+  --text-subtle: #8189ad;
+  --border: #2a3566;
+  --border-soft: #1f2954;
+  --border-strong: #8ea2ea;
+  --brand: #2340a3;
+  --brand-contrast: #ffffff;
+  --brand-text: #b3c2ff;
+  --price: #e8ecff;
+  --badge: #3f74e8;
+  --success: #3ec48e;
+  --danger: #ff7b72;
+  --warning: #f2b35b;
+  --overlay: rgb(3 6 20 / 70%);
+  --image-bg: #e6e9f2;
+  --skeleton: #1a2452;
+  --skeleton-shine: #222d5e;
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 50%);
+  color-scheme: dark;
+}
