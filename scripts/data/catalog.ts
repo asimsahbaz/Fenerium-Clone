@@ -15,6 +15,7 @@ import type {
   ShippingOption,
   StoreLocation,
 } from '../../types'
+import { projectTR } from '../../utils/geo'
 
 export const COLORS: Record<string, ColorOption> = {
   cubuklu: { code: 'cubuklu', name: 'Sarı-Lacivert Çubuklu', hex: '#FFED00' },
@@ -288,17 +289,23 @@ export const PLAYERS: Player[] = [
   { id: 'p7', name: 'Selin Ateş', number: 7, position: 'Pasör', branch: 'voleybol', image: '/images/players/7.svg' },
 ]
 
+/** Mağaza konumları gerçek il koordinatlarından şematik haritaya izdüşürülür (utils/geo.ts) */
+const map = (lon: number, lat: number) => {
+  const p = projectTR(lon, lat)
+  return { mapX: p.x, mapY: p.y }
+}
+
 export const STORES: StoreLocation[] = [
-  { id: 's1', name: 'Tribün Store Kadıköy', city: 'İstanbul', district: 'Kadıköy', address: 'Örnek Cad. No: 12', phone: '0850 000 00 01', hours: '10:00 - 22:00', type: 'magaza', mapX: 34, mapY: 28 },
-  { id: 's2', name: 'Tribün Store Stadyum', city: 'İstanbul', district: 'Kadıköy', address: 'Stadyum Sok. No: 1 (Kapı 3)', phone: '0850 000 00 02', hours: 'Maç günleri 09:00 - 23:00', type: 'stadyum', mapX: 35, mapY: 30 },
-  { id: 's3', name: 'Tribün Store Ataşehir AVM', city: 'İstanbul', district: 'Ataşehir', address: 'Deneme AVM, Kat 2', phone: '0850 000 00 03', hours: '10:00 - 22:00', type: 'avm', mapX: 36, mapY: 27 },
-  { id: 's4', name: 'Tribün Store Ankara', city: 'Ankara', district: 'Çankaya', address: 'Temsili Bulvarı No: 45', phone: '0850 000 00 04', hours: '10:00 - 21:00', type: 'magaza', mapX: 47, mapY: 42 },
-  { id: 's5', name: 'Tribün Store İzmir', city: 'İzmir', district: 'Konak', address: 'Kordon Örnek Sok. No: 8', phone: '0850 000 00 05', hours: '10:00 - 21:00', type: 'magaza', mapX: 18, mapY: 52 },
-  { id: 's6', name: 'Tribün Store Bursa AVM', city: 'Bursa', district: 'Nilüfer', address: 'Örnek AVM, Kat 1', phone: '0850 000 00 06', hours: '10:00 - 22:00', type: 'avm', mapX: 30, mapY: 36 },
-  { id: 's7', name: 'Tribün Store Antalya', city: 'Antalya', district: 'Muratpaşa', address: 'Sahil Örnek Cad. No: 21', phone: '0850 000 00 07', hours: '10:00 - 22:00', type: 'magaza', mapX: 37, mapY: 72 },
-  { id: 's8', name: 'Tribün Store Trabzon', city: 'Trabzon', district: 'Ortahisar', address: 'Meydan Örnek Sok. No: 3', phone: '0850 000 00 08', hours: '10:00 - 21:00', type: 'magaza', mapX: 78, mapY: 24 },
-  { id: 's9', name: 'Tribün Store Eskişehir AVM', city: 'Eskişehir', district: 'Tepebaşı', address: 'Deneme AVM, Kat 0', phone: '0850 000 00 09', hours: '10:00 - 22:00', type: 'avm', mapX: 38, mapY: 41 },
-  { id: 's10', name: 'Tribün Store Adana', city: 'Adana', district: 'Seyhan', address: 'Örnek Bulvarı No: 77', phone: '0850 000 00 10', hours: '10:00 - 21:00', type: 'magaza', mapX: 58, mapY: 68 },
+  { id: 's1', name: 'Tribün Store Kadıköy', city: 'İstanbul', district: 'Kadıköy', address: 'Örnek Cad. No: 12', phone: '0850 000 00 01', hours: '10:00 - 22:00', type: 'magaza', ...map(29.03, 40.99) },
+  { id: 's2', name: 'Tribün Store Stadyum', city: 'İstanbul', district: 'Kadıköy', address: 'Stadyum Sok. No: 1 (Kapı 3)', phone: '0850 000 00 02', hours: 'Maç günleri 09:00 - 23:00', type: 'stadyum', ...map(29.05, 40.98) },
+  { id: 's3', name: 'Tribün Store Ataşehir AVM', city: 'İstanbul', district: 'Ataşehir', address: 'Deneme AVM, Kat 2', phone: '0850 000 00 03', hours: '10:00 - 22:00', type: 'avm', ...map(29.12, 40.99) },
+  { id: 's4', name: 'Tribün Store Ankara', city: 'Ankara', district: 'Çankaya', address: 'Temsili Bulvarı No: 45', phone: '0850 000 00 04', hours: '10:00 - 21:00', type: 'magaza', ...map(32.86, 39.93) },
+  { id: 's5', name: 'Tribün Store İzmir', city: 'İzmir', district: 'Konak', address: 'Kordon Örnek Sok. No: 8', phone: '0850 000 00 05', hours: '10:00 - 21:00', type: 'magaza', ...map(27.14, 38.42) },
+  { id: 's6', name: 'Tribün Store Bursa AVM', city: 'Bursa', district: 'Nilüfer', address: 'Örnek AVM, Kat 1', phone: '0850 000 00 06', hours: '10:00 - 22:00', type: 'avm', ...map(28.95, 40.21) },
+  { id: 's7', name: 'Tribün Store Antalya', city: 'Antalya', district: 'Muratpaşa', address: 'Sahil Örnek Cad. No: 21', phone: '0850 000 00 07', hours: '10:00 - 22:00', type: 'magaza', ...map(30.71, 36.89) },
+  { id: 's8', name: 'Tribün Store Trabzon', city: 'Trabzon', district: 'Ortahisar', address: 'Meydan Örnek Sok. No: 3', phone: '0850 000 00 08', hours: '10:00 - 21:00', type: 'magaza', ...map(39.72, 41.0) },
+  { id: 's9', name: 'Tribün Store Eskişehir AVM', city: 'Eskişehir', district: 'Tepebaşı', address: 'Deneme AVM, Kat 0', phone: '0850 000 00 09', hours: '10:00 - 22:00', type: 'avm', ...map(30.52, 39.78) },
+  { id: 's10', name: 'Tribün Store Adana', city: 'Adana', district: 'Seyhan', address: 'Örnek Bulvarı No: 77', phone: '0850 000 00 10', hours: '10:00 - 21:00', type: 'magaza', ...map(35.32, 37.0) },
 ]
 
 export const FAQ: FaqItem[] = [
