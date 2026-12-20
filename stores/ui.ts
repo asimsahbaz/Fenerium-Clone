@@ -10,6 +10,8 @@ export const useUiStore = defineStore('ui', () => {
   const loginRedirect = ref<string | null>(null)
   const loginTab = ref<'login' | 'register'>('login')
   const theme = ref<ThemeMode>('light')
+  /** Header arama kutusu ile arama paneli arasında paylaşılan metin */
+  const searchDraft = ref('')
   let nextToastId = 1
   const timers = new Map<number, ReturnType<typeof setTimeout>>()
 
@@ -79,6 +81,7 @@ export const useUiStore = defineStore('ui', () => {
     loginRedirect,
     loginTab,
     theme,
+    searchDraft,
     isOverlayOpen,
     pushToast,
     dismissToast,

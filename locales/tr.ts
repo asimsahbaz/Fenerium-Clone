@@ -70,6 +70,8 @@ export const tr = {
     logout: 'Çıkış Yap',
     themeDark: 'Koyu temaya geç',
     themeLight: 'Açık temaya geç',
+    themeToggle: 'Temayı değiştir',
+    languageSwitch: 'Dili değiştir',
     newSeason: 'Yeni Sezon Formaları',
     techBrand: 'Arena Pro',
   },

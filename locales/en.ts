@@ -69,6 +69,8 @@ export const en: Messages = {
     logout: 'Sign Out',
     themeDark: 'Switch to dark theme',
     themeLight: 'Switch to light theme',
+    themeToggle: 'Toggle theme',
+    languageSwitch: 'Change language',
     newSeason: 'New Season Jerseys',
     techBrand: 'Arena Pro',
   },
