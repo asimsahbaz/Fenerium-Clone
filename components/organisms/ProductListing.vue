@@ -109,6 +109,9 @@ function removeTag(tag: ActiveTag) {
         </AppButton>
       </EmptyState>
       <template v-else>
+        <h2 class="sr-only">
+          {{ t('listing.productsHeading') }}
+        </h2>
         <ProductGrid :products="result?.items ?? []" :loading="pending" />
         <Pagination
           v-if="result"

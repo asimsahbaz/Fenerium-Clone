@@ -168,24 +168,24 @@ onBeforeUnmount(() => observer?.disconnect())
     </div>
 
     <div class="info__accordions">
-      <AccordionItem id="acc-desc" :title="t('product.description')" initially-open>
+      <AccordionItem id="acc-desc" level="h2" :title="t('product.description')" initially-open>
         <p>{{ product.description }}</p>
       </AccordionItem>
-      <AccordionItem id="acc-features" :title="t('product.features')" initially-open>
+      <AccordionItem id="acc-features" level="h2" :title="t('product.features')" initially-open>
         <ul class="info__list">
           <li v-for="f in product.features" :key="f">
             {{ f }}
           </li>
         </ul>
       </AccordionItem>
-      <AccordionItem id="acc-care" :title="t('product.care')">
+      <AccordionItem id="acc-care" level="h2" :title="t('product.care')">
         <ul class="info__list">
           <li v-for="c in product.care" :key="c">
             {{ c }}
           </li>
         </ul>
       </AccordionItem>
-      <AccordionItem id="acc-inst" :title="t('product.installments')">
+      <AccordionItem id="acc-inst" level="h2" :title="t('product.installments')">
         <InstallmentTable :total="product.price" />
       </AccordionItem>
     </div>
@@ -244,7 +244,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .info__custom { padding-bottom: 18px; border-bottom: 1px solid var(--border); }
 .info__custom-toggle { padding: 0; border: 0; background: none; }
 .info__custom-title { font-size: var(--fs-md); font-weight: 500; color: var(--brand-text); }
-.info__player-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font-size: var(--fs-md); color: #8fa2d6; }
+.info__player-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font-size: var(--fs-md); color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
 .info__players { display: flex; flex-wrap: wrap; gap: 6px; }
 .info__players button { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface); font-size: var(--fs-sm); }
 .info__players button:hover { border-color: var(--brand-text); }

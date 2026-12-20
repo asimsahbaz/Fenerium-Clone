@@ -80,6 +80,9 @@ usePageSeo({
           <p class="stores-page__count">
             {{ t('stores.count', { n: filtered.length }) }}
           </p>
+          <h2 class="sr-only">
+            {{ t('stores.listTitle') }}
+          </h2>
           <EmptyState v-if="!filtered.length" icon="store" :title="t('stores.empty')" compact />
           <ul v-else class="stores-page__cards">
             <li v-for="s in filtered" :key="s.id">

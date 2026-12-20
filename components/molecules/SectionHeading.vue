@@ -21,7 +21,7 @@ const { t } = useLocale()
       {{ title }}
     </component>
     <div v-if="ghost" class="section-heading__ghost" aria-hidden="true">
-      <span v-for="n in 6" :key="n">{{ title }}</span>
+      <span v-for="n in 6" :key="n" :data-text="title" />
     </div>
     <slot name="actions" />
     <div v-if="arrows" class="section-heading__arrows">
@@ -66,6 +66,9 @@ const { t } = useLocale()
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent);
   mask-image: linear-gradient(90deg, #000 40%, transparent);
 }
+
+/* Dekoratif tekrar metni sözde-öğe ile çizilir: içerik değil, görsel süs */
+.section-heading__ghost span::before { content: attr(data-text); }
 
 .section-heading__arrows { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
 

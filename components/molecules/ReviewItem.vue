@@ -16,9 +16,9 @@ const { t, date } = useLocale()
     <NuxtLink v-if="showProduct" :to="`/urun/${review.productSlug}`" class="review__product">
       {{ review.productName }}
     </NuxtLink>
-    <h4 class="review__title">
+    <h3 class="review__title">
       {{ review.title }}
-    </h4>
+    </h3>
     <p class="review__comment">
       {{ review.comment }}
     </p>

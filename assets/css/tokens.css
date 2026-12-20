@@ -36,7 +36,8 @@
   --text: var(--c-black);
   --text-2: var(--c-gray-700);
   --text-muted: var(--c-gray-600);
-  --text-subtle: var(--c-gray-400);
+  /* Erişilebilirlik: #9f9f9f beyaz üzerinde 2.6:1 idi; WCAG AA için 4.5:1+ (#6f6f6f ≈ 5:1) */
+  --text-subtle: #6f6f6f;
   --border: var(--c-gray-300);
   --border-soft: var(--c-gray-200);
   --border-strong: var(--c-navy-700);

@@ -146,6 +146,7 @@ export const tr = {
     stars: '{n} yıldız',
   },
   listing: {
+    productsHeading: 'Ürün listesi',
     filter: 'Filtrele',
     sort: 'Sırala',
     sortOptions: {
@@ -498,6 +499,7 @@ export const tr = {
     allProducts: '{name} Ürünleri',
   },
   stores: {
+    listTitle: 'Mağaza listesi',
     title: 'Mağazalarımız',
     subtitle: 'Tribün Store mağaza rehberine hoş geldiniz.',
     selectCity: 'Şehir Seçiniz',

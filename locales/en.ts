@@ -145,6 +145,7 @@ export const en: Messages = {
     stars: '{n} stars',
   },
   listing: {
+    productsHeading: 'Product list',
     filter: 'Filter',
     sort: 'Sort',
     sortOptions: {
@@ -497,6 +498,7 @@ export const en: Messages = {
     allProducts: '{name} Products',
   },
   stores: {
+    listTitle: 'Store list',
     title: 'Our Stores',
     subtitle: 'Welcome to the Tribün Store directory.',
     selectCity: 'Select City',

@@ -7,7 +7,7 @@ defineProps<{ collection: Collection }>()
 
 <template>
   <NuxtLink :to="collection.to" class="collection-card">
-    <AppImage :src="collection.image" :alt="collection.title" ratio="600 / 760" :width="600" :height="760" />
+    <AppImage :src="collection.image" alt="" ratio="600 / 760" :width="600" :height="760" />
     <span class="collection-card__title">{{ collection.title }}</span>
   </NuxtLink>
 </template>

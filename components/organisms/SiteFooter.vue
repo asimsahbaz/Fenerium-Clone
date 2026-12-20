@@ -110,7 +110,7 @@ function onSubscribe() {
 .footer__inner { position: relative; padding-block: 32px 40px; }
 .footer__crest { display: flex; justify-content: center; margin-bottom: 40px; }
 .footer__columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-.footer__heading { margin-bottom: 18px; font-size: 15px; font-weight: 500; color: var(--c-gray-400); }
+.footer__heading { margin-bottom: 18px; font-size: 15px; font-weight: 500; color: var(--text-subtle); }
 .footer__links { display: flex; flex-direction: column; gap: 14px; }
 .footer__links a { font-size: 13px; color: var(--text); }
 .footer__links a:hover { color: var(--brand-text); text-decoration: underline; }
@@ -152,7 +152,7 @@ function onSubscribe() {
 .pay { display: grid; place-items: center; height: 24px; font-weight: 900; font-style: italic; font-size: 15px; }
 .pay--visa { color: #1a1f71; letter-spacing: 0.02em; }
 :global(html.dark) .pay--visa { color: #e6e9ff; }
-.pay--troy { color: #1e8a9a; font-style: normal; font-family: var(--font); font-weight: 700; }
+.pay--troy { color: #146672; font-style: normal; font-family: var(--font); font-weight: 700; }
 .pay--mc { display: flex; }
 .pay--mc span { width: 18px; height: 18px; border-radius: 50%; background: #eb001b; }
 .pay--mc span + span { margin-left: -7px; background: #f79e1b; opacity: 0.9; }

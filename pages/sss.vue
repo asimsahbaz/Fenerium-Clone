@@ -68,7 +68,7 @@ useHead({
       </div>
       <EmptyState v-if="!visible.length" icon="search" :title="t('info.faqEmpty')" compact />
       <div v-else class="faq__list">
-        <AccordionItem v-for="(item, i) in visible" :id="`faq-${item.id}`" :key="item.id" :title="item.question" :initially-open="i === 0" variant="flat">
+        <AccordionItem v-for="(item, i) in visible" :id="`faq-${item.id}`" :key="item.id" :title="item.question" :initially-open="i === 0" variant="flat" level="h2">
           <p>{{ item.answer }}</p>
         </AccordionItem>
       </div>
