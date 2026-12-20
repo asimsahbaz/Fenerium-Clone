@@ -30,28 +30,29 @@ usePageSeo({
       </div>
 
       <ProductSlider :title="t('home.bestsellers')" :products="data.bestsellers" priority-first />
-      <ProductSlider :title="t('home.mostFavorited')" :products="data.mostFavorited" />
-      <ProductSlider :title="t('home.newArrivals')" :products="data.newArrivals" />
+      <!-- Ekranın altında kalan bölümler görünür olduklarında hydrate edilir (Nuxt delayed hydration → daha az TBT) -->
+      <LazyProductSlider hydrate-on-visible :title="t('home.mostFavorited')" :products="data.mostFavorited" />
+      <LazyProductSlider hydrate-on-visible :title="t('home.newArrivals')" :products="data.newArrivals" />
 
       <div class="container home__customizer">
-        <JerseyCustomizer />
+        <LazyJerseyCustomizer hydrate-on-visible />
       </div>
 
-      <PromoBanner v-if="data.midBanner" :banner="data.midBanner" class="home__promo" />
+      <LazyPromoBanner v-if="data.midBanner" hydrate-on-visible :banner="data.midBanner" class="home__promo" />
 
-      <CardSlider :title="t('home.collections')" :items="data.collections" :per-view="3">
+      <LazyCardSlider hydrate-on-visible :title="t('home.collections')" :items="data.collections" :per-view="3">
         <template #item="{ item }">
           <CollectionCard :collection="item" />
         </template>
-      </CardSlider>
+      </LazyCardSlider>
 
-      <CardSlider :title="t('home.players')" :items="data.players" :per-view="3" :per-view-mobile="1.4" tone="soft">
+      <LazyCardSlider hydrate-on-visible :title="t('home.players')" :items="data.players" :per-view="3" :per-view-mobile="1.4" tone="soft">
         <template #item="{ item }">
           <PlayerCard :player="item" />
         </template>
-      </CardSlider>
+      </LazyCardSlider>
 
-      <LegendBanner />
+      <LazyLegendBanner hydrate-on-visible />
 
       <section class="container home__brands" :aria-label="t('home.brandsTitle')">
         <ul class="home__brand-list no-scrollbar">

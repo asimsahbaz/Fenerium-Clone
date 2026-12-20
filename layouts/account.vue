@@ -16,7 +16,7 @@ const { t } = useLocale()
         <slot />
       </main>
     </div>
-    <SiteFooter />
+    <LazySiteFooter hydrate-on-visible />
   </div>
 </template>
 

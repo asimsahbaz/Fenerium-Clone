@@ -143,7 +143,7 @@ async function onLogout() {
           </div>
         </div>
     </div>
-    <MegaMenu class="site-header__nav" />
+    <LazyMegaMenu hydrate-on-interaction class="site-header__nav" />
   </header>
 </template>
 
