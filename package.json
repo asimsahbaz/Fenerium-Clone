@@ -1,0 +1,56 @@
+{
+  "name": "fenerium-klon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web Programlama dönem projesi: fenerium.com ön yüz klonu (Nuxt 3 + Express + Firebase). Eğitim amaçlıdır.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "api": "tsx watch server-api/src/index.ts",
+    "api:start": "tsx server-api/src/index.ts",
+    "dev:all": "node scripts/run-with-api.mjs nuxt dev",
+    "build": "nuxt build",
+    "generate": "node scripts/run-with-api.mjs nuxt generate",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "data:generate": "tsx scripts/generate-data.ts",
+    "seed:firebase": "tsx scripts/seed-firebase.ts",
+    "typecheck": "nuxt typecheck && tsc -p server-api/tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@pinia/nuxt": "^0.11.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "firebase": "^13.5.1",
+    "lucide": "^1.94.0",
+    "nuxt": "^3.21.11",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.5.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/supertest": "^6.0.3",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^9.39.5",
+    "happy-dom": "^20.14.6",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "vue-tsc": "^3.4.4"
+  }
+}

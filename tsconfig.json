@@ -1,0 +1,11 @@
+{
+  // Nuxt'ın ürettiği yapılandırmayı genişletir; strict mod nuxt.config.ts > typescript.strict ile açıktır.
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true
+  },
+  "exclude": ["node_modules", ".output", "dist", "server-api"]
+}
