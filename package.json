@@ -19,7 +19,7 @@
     "postinstall": "nuxt prepare",
     "data:generate": "tsx scripts/generate-data.ts",
     "seed:firebase": "tsx scripts/seed-firebase.ts",
-    "typecheck": "nuxt typecheck && tsc -p server-api/tsconfig.json --noEmit",
+    "typecheck": "nuxt typecheck && tsc -p server-api/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest"
