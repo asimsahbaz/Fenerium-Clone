@@ -1,5 +1,19 @@
+import { computed, reactive, ref, shallowReactive, watch } from 'vue'
 import type { MessageKey, MessageParams } from '~/locales'
 import type { CardBrand } from '~/types'
+// Açık importlar: composable Nuxt dışında (Vitest birim testlerinde) de çalışabilsin
+import {
+  isCvv,
+  isEmail,
+  isJerseyName,
+  isJerseyNumber,
+  isPhoneTR,
+  isPostalCodeTR,
+  isStrongPassword,
+  isTrackingNo,
+  isValidExpiry,
+  luhnCheck,
+} from '~/utils/validators'
 
 export type FieldValue = string | number | boolean | null
 

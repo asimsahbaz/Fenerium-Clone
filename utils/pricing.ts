@@ -1,5 +1,5 @@
 /**
- * Sepet tutarı hesaplama — saf fonksiyon (birim testi: test/unit/pricing.test.ts).
+ * Sepet tutarı hesaplama — saf fonksiyon (birim testi: tests/unit/pricing.test.ts).
  * Kurallar Express API'deki kampanya ve kargo verisiyle aynıdır.
  */
 import type { CartItem, CartTotals, Coupon } from '~/types'
