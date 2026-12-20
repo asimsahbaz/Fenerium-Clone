@@ -44,7 +44,7 @@ const open = ref(props.initiallyOpen)
   text-align: left;
 }
 
-:global(html.dark) .filter-group__toggle { color: var(--text-muted); }
+html.dark .filter-group__toggle { color: var(--text-muted); }
 .filter-group__count { margin-left: 6px; color: var(--brand-text); }
 .filter-group__panel { padding: 4px 0 16px; }
 </style>

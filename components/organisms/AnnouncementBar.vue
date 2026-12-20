@@ -92,8 +92,8 @@ const current = computed(() => MESSAGES[index.value] ?? 'header.announcements.me
 .announcement__link--yellow { color: var(--c-yellow-soft); }
 .announcement__link:hover { text-decoration: underline; }
 .theme-icon--sun { display: none; }
-:global(html.dark) .theme-icon--sun { display: inline-block; }
-:global(html.dark) .theme-icon--moon { display: none; }
+html.dark .theme-icon--sun { display: inline-block; }
+html.dark .theme-icon--moon { display: none; }
 
 @media (max-width: 1023px) {
   .announcement__inner { justify-content: space-between; gap: 12px; min-height: 36px; }

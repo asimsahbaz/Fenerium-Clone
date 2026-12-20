@@ -55,7 +55,7 @@ const pins = computed(() => {
 <style scoped>
 .store-map { margin: 0; }
 .store-map__canvas { padding: 28px 20px 16px; border-radius: var(--radius-lg); background: linear-gradient(180deg, #e6ecfb, #f3f5fc); }
-:global(html.dark) .store-map__canvas { background: linear-gradient(180deg, #121a3a, #0e1530); }
+html.dark .store-map__canvas { background: linear-gradient(180deg, #121a3a, #0e1530); }
 .store-map__inner { position: relative; width: 100%; }
 .store-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .store-map__land { fill: var(--surface); stroke: #9fb0e6; stroke-width: 3; stroke-linejoin: round; }

@@ -127,7 +127,7 @@ function onSubscribe() {
 }
 
 .footer__social { display: flex; align-items: center; gap: 18px; padding: 24px 28px; color: var(--c-navy); }
-:global(html.dark) .footer__social { color: var(--brand-text); }
+html.dark .footer__social { color: var(--brand-text); }
 .footer__social a:hover { opacity: 0.7; }
 
 .footer__contact-cell {
@@ -146,12 +146,12 @@ function onSubscribe() {
 .footer__bottom { position: relative; padding-block: 18px 22px; background: var(--surface-muted); }
 .footer__bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .footer__copy { font-size: var(--fs-sm); font-weight: 500; color: var(--c-gray-600); }
-:global(html.dark) .footer__copy { color: var(--text-muted); }
+html.dark .footer__copy { color: var(--text-muted); }
 .footer__payments { display: flex; align-items: center; gap: 10px; }
 
 .pay { display: grid; place-items: center; height: 24px; font-weight: 900; font-style: italic; font-size: 15px; }
 .pay--visa { color: #1a1f71; letter-spacing: 0.02em; }
-:global(html.dark) .pay--visa { color: #e6e9ff; }
+html.dark .pay--visa { color: #e6e9ff; }
 .pay--troy { color: #146672; font-style: normal; font-family: var(--font); font-weight: 700; }
 .pay--mc { display: flex; }
 .pay--mc span { width: 18px; height: 18px; border-radius: 50%; background: #eb001b; }

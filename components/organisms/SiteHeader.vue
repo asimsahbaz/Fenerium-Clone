@@ -168,7 +168,7 @@ async function onLogout() {
 .site-header__logo { display: inline-flex; }
 .site-header__actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
 .site-header__personal { margin-right: 16px; font-size: var(--fs-base); font-weight: 500; color: var(--c-gray-700); }
-:global(html.dark) .site-header__personal { color: var(--text-2); }
+html.dark .site-header__personal { color: var(--text-2); }
 .site-header__personal:hover { color: var(--brand-text); }
 .site-header__account { position: relative; }
 .site-header__burger { display: none; }

@@ -48,5 +48,5 @@ const emit = defineEmits<{ submit: [query: string], focus: [] }>()
   color: var(--c-gray-700);
 }
 
-:global(html.dark) .search-bar__btn { color: var(--text); }
+html.dark .search-bar__btn { color: var(--text); }
 </style>
