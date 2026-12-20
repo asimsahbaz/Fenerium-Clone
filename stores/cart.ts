@@ -113,7 +113,7 @@ export const useCartStore = defineStore('cart', () => {
     coupon.value = null
   }
 
-  /** Giriş yapınca uzak (Firestore) sepetle birleştir: aynı satırların adetleri toplanır */
+  /** Giriş yapınca uzak (Firestore) sepetle birleştir: aynı satırda büyük adet korunur (çift sayımı önler) */
   function merge(remote: CartItem[]) {
     for (const r of remote) {
       const local = items.value.find(i => i.id === r.id)
