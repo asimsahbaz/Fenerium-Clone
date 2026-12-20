@@ -5,14 +5,14 @@
   "description": "Web Programlama dönem projesi: fenerium.com ön yüz klonu (Nuxt 3 + Express + Firebase). Eğitim amaçlıdır.",
   "type": "module",
   "engines": {
-    "node": ">=20.11"
+    "node": ">=20.12"
   },
   "scripts": {
     "dev": "nuxt dev",
     "api": "tsx watch server-api/src/index.ts",
     "api:start": "tsx server-api/src/index.ts",
     "dev:all": "node scripts/run-with-api.mjs nuxt dev",
-    "build": "nuxt build",
+    "build": "node scripts/run-with-api.mjs nuxt build",
     "generate": "node scripts/run-with-api.mjs nuxt generate",
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
