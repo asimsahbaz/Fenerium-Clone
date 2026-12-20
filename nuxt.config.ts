@@ -49,6 +49,9 @@ const ssrPages = [
 
 type RouteRule = { ssr?: boolean, prerender?: boolean }
 
+/** Rollup çıktı ayarı (bkz. vite.build.rollupOptions) */
+const rollupOutput: Record<string, unknown> = { experimentalMinChunkSize: 20_000 }
+
 const routeRules: Record<string, RouteRule> = {
   ...Object.fromEntries(ssrPages.map(p => [p, { ssr: true }])),
   ...Object.fromEntries(staticPages.map(p => [p, { prerender: true }])),
@@ -70,7 +73,6 @@ export default defineNuxtConfig({
   },
 
   css: [
-    '@fontsource/rubik/300.css',
     '@fontsource/rubik/400.css',
     '@fontsource/rubik/500.css',
     '@fontsource/rubik/700.css',
@@ -119,6 +121,38 @@ export default defineNuxtConfig({
     prerender: {
       routes: staticPages,
       crawlLinks: false,
+    },
+    // Statik dosyalar (JS, CSS, SSG HTML) build sırasında gzip + brotli olarak da yazılır
+    compressPublicAssets: { gzip: true, brotli: true },
+  },
+
+  hooks: {
+    // Firebase SDK (~590 KB) yalnızca .env'de Firebase anahtarları varsa dinamik olarak yüklenir.
+    // Vite her dinamik parçayı "prefetch" ettiği için yerel demo modunda da indiriliyordu; kapatılır.
+    'build:manifest': (manifest) => {
+      const seen = new Set<string>()
+      const visit = (key: string) => {
+        if (seen.has(key)) return
+        seen.add(key)
+        for (const dep of manifest[key]?.imports ?? []) visit(dep)
+      }
+      for (const key of Object.keys(manifest)) {
+        if (key.includes('services/firebase')) visit(key)
+      }
+      for (const key of seen) {
+        const chunk = manifest[key]
+        if (chunk && !chunk.isEntry) chunk.prefetch = false
+      }
+    },
+  },
+
+  vite: {
+    build: {
+      rollupOptions: {
+        // ~1 KB'lık çok sayıda paylaşılan JS parçası birleştirilir → ilk yüklemede daha az istek (LCP).
+        // Rollup 4 seçeneği; Nuxt'ın Vite tip tanımında yer almadığı için ayrı sabitte tanımlıdır.
+        output: rollupOutput,
+      },
     },
   },
 
