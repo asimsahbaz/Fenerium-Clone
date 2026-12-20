@@ -1,0 +1,111 @@
+rules_version = '2';
+
+// Tribün Store — Firestore güvenlik kuralları
+// İlke: Her kullanıcı yalnızca KENDİ verisine erişir. Ürün yorumları herkese açık okunur.
+// Koleksiyonlar: users, carts, favorites, addresses, orders, reviews
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Mevcut belge bu kullanıcıya mı ait?
+    function ownsExisting() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Yazılmak istenen belge bu kullanıcıya mı ait?
+    function ownsIncoming() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function isShortString(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    // users/{uid} — profil
+    match /users/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.uid == uid
+        && isShortString(request.resource.data.firstName, 40)
+        && isShortString(request.resource.data.lastName, 40)
+        && request.resource.data.email is string;
+    }
+
+    // carts/{uid} — giriş yapmış kullanıcının sepeti
+    match /carts/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.userId == uid
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50;
+    }
+
+    // favorites/{uid} — favori ürün kimlikleri
+    match /favorites/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.userId == uid
+        && request.resource.data.productIds is list
+        && request.resource.data.productIds.size() <= 200;
+    }
+
+    // addresses/{id} — kullanıcı adresleri (userId alanıyla sorgulanır)
+    match /addresses/{id} {
+      function validAddress() {
+        let a = request.resource.data;
+        return isShortString(a.title, 30)
+          && isShortString(a.firstName, 40)
+          && isShortString(a.lastName, 40)
+          && isShortString(a.city, 40)
+          && isShortString(a.district, 60)
+          && isShortString(a.line, 200)
+          && a.isDefault is bool;
+      }
+      allow read, delete: if ownsExisting();
+      allow create: if ownsIncoming() && validAddress();
+      allow update: if ownsExisting() && ownsIncoming() && validAddress();
+    }
+
+    // orders/{id} — siparişler
+    // İstemci yalnızca "received" durumunda yeni sipariş oluşturabilir. Durum ilerletme (hazırlanıyor,
+    // kargoda, teslim edildi) ve silme yönetim tarafının (Firebase konsolu / Admin SDK) işidir.
+    // Kart numarası ve CVV hiçbir koşulda kabul edilmez.
+    match /orders/{id} {
+      allow read: if ownsExisting();
+      allow create: if ownsIncoming()
+        && request.resource.data.status == 'received'
+        && request.resource.data.timeline is list
+        && request.resource.data.timeline.size() == 1
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50
+        && request.resource.data.payment.keys().hasOnly(['method', 'cardBrand', 'installments']);
+      allow update, delete: if false;
+    }
+
+    // reviews/{id} — ürün değerlendirmeleri (herkes okur, yalnızca sahibi yazar/siler)
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if ownsIncoming()
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && isShortString(request.resource.data.title, 80)
+        && isShortString(request.resource.data.comment, 1000);
+      allow delete: if ownsExisting();
+      allow update: if false;
+    }
+
+    // Tanımlanmamış her yol kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
