@@ -34,27 +34,31 @@ export function useOverlay(open: Ref<boolean>, panel: Ref<HTMLElement | null>, o
     }
   }
 
+  let active = false
+
   watch(open, async (isOpen) => {
     if (!import.meta.client) return
-    if (isOpen) {
+    if (isOpen && !active) {
+      active = true
       previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
       document.documentElement.style.overflow = 'hidden'
       document.addEventListener('keydown', onKeydown)
       await nextTick()
-      const target = panel.value?.querySelector<HTMLElement>('[autofocus], [data-autofocus]') ?? panel.value?.querySelector<HTMLElement>(FOCUSABLE)
+      const target = panel.value?.querySelector<HTMLElement>('[autofocus], [data-autofocus] input, [data-autofocus]') ?? panel.value?.querySelector<HTMLElement>(FOCUSABLE)
       target?.focus()
     }
-    else {
+    else if (!isOpen && active) {
+      active = false
       document.documentElement.style.overflow = ''
       document.removeEventListener('keydown', onKeydown)
       previouslyFocused?.focus()
     }
-  })
+  }, { immediate: true })
 
   onBeforeUnmount(() => {
-    if (!import.meta.client) return
+    if (!import.meta.client || !active) return
     document.removeEventListener('keydown', onKeydown)
-    if (open.value) document.documentElement.style.overflow = ''
+    document.documentElement.style.overflow = ''
   })
 }
 

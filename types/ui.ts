@@ -21,6 +21,12 @@ export type ThemeMode = 'light' | 'dark'
 
 export type Locale = 'tr' | 'en'
 
+export interface StepItem {
+  key: string
+  label: string
+  to: string
+}
+
 export interface SelectOption<T extends string | number = string> {
   value: T
   label: string
