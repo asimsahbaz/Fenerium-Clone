@@ -1,0 +1,472 @@
+[
+  {
+    "slug": "erkek",
+    "name": "Erkek",
+    "path": "erkek",
+    "parentSlug": null,
+    "level": 0,
+    "description": "Erkek forma, antrenman ve günlük giyim ürünleri.",
+    "image": "/images/categories/erkek.svg",
+    "order": 0
+  },
+  {
+    "slug": "erkek-futbol",
+    "name": "Futbol",
+    "path": "erkek/futbol",
+    "parentSlug": "erkek",
+    "level": 1,
+    "description": "Erkek futbol ürünleri.",
+    "image": null,
+    "order": 1
+  },
+  {
+    "slug": "erkek-futbol-forma",
+    "name": "Forma",
+    "path": "erkek/futbol/forma",
+    "parentSlug": "erkek-futbol",
+    "level": 2,
+    "description": "İç saha, deplasman, üçüncü ve kaleci formaları.",
+    "image": null,
+    "order": 2
+  },
+  {
+    "slug": "erkek-futbol-antrenman",
+    "name": "Antrenman",
+    "path": "erkek/futbol/antrenman",
+    "parentSlug": "erkek-futbol",
+    "level": 2,
+    "description": "Antrenman tişörtü, eşofman ve sweatshirtler.",
+    "image": null,
+    "order": 3
+  },
+  {
+    "slug": "erkek-basketbol",
+    "name": "Basketbol",
+    "path": "erkek/basketbol",
+    "parentSlug": "erkek",
+    "level": 1,
+    "description": "Erkek basketbol ürünleri.",
+    "image": null,
+    "order": 4
+  },
+  {
+    "slug": "erkek-basketbol-forma",
+    "name": "Forma",
+    "path": "erkek/basketbol/forma",
+    "parentSlug": "erkek-basketbol",
+    "level": 2,
+    "description": "Basketbol maç formaları.",
+    "image": null,
+    "order": 5
+  },
+  {
+    "slug": "erkek-voleybol",
+    "name": "Voleybol",
+    "path": "erkek/voleybol",
+    "parentSlug": "erkek",
+    "level": 1,
+    "description": "Erkek voleybol ürünleri.",
+    "image": null,
+    "order": 6
+  },
+  {
+    "slug": "erkek-voleybol-forma",
+    "name": "Forma",
+    "path": "erkek/voleybol/forma",
+    "parentSlug": "erkek-voleybol",
+    "level": 2,
+    "description": "Voleybol maç formaları.",
+    "image": null,
+    "order": 7
+  },
+  {
+    "slug": "erkek-giyim",
+    "name": "Giyim",
+    "path": "erkek/giyim",
+    "parentSlug": "erkek",
+    "level": 1,
+    "description": "Erkek günlük giyim.",
+    "image": null,
+    "order": 8
+  },
+  {
+    "slug": "erkek-giyim-ust-giyim",
+    "name": "Üst Giyim",
+    "path": "erkek/giyim/ust-giyim",
+    "parentSlug": "erkek-giyim",
+    "level": 2,
+    "description": "Tişört, polo, sweatshirt ve kapüşonlular.",
+    "image": null,
+    "order": 9
+  },
+  {
+    "slug": "erkek-giyim-alt-giyim",
+    "name": "Alt Giyim",
+    "path": "erkek/giyim/alt-giyim",
+    "parentSlug": "erkek-giyim",
+    "level": 2,
+    "description": "Eşofman altı ve şortlar.",
+    "image": null,
+    "order": 10
+  },
+  {
+    "slug": "erkek-giyim-dis-giyim",
+    "name": "Dış Giyim",
+    "path": "erkek/giyim/dis-giyim",
+    "parentSlug": "erkek-giyim",
+    "level": 2,
+    "description": "Mont, ceket ve yelekler.",
+    "image": null,
+    "order": 11
+  },
+  {
+    "slug": "kadin",
+    "name": "Kadın",
+    "path": "kadin",
+    "parentSlug": null,
+    "level": 0,
+    "description": "Kadın forma ve günlük giyim ürünleri.",
+    "image": "/images/categories/kadin.svg",
+    "order": 12
+  },
+  {
+    "slug": "kadin-futbol",
+    "name": "Futbol",
+    "path": "kadin/futbol",
+    "parentSlug": "kadin",
+    "level": 1,
+    "description": "Kadın futbol ürünleri.",
+    "image": null,
+    "order": 13
+  },
+  {
+    "slug": "kadin-futbol-forma",
+    "name": "Forma",
+    "path": "kadin/futbol/forma",
+    "parentSlug": "kadin-futbol",
+    "level": 2,
+    "description": "Kadın kesim futbol formaları.",
+    "image": null,
+    "order": 14
+  },
+  {
+    "slug": "kadin-basketbol",
+    "name": "Basketbol",
+    "path": "kadin/basketbol",
+    "parentSlug": "kadin",
+    "level": 1,
+    "description": "Kadın basketbol ürünleri.",
+    "image": null,
+    "order": 15
+  },
+  {
+    "slug": "kadin-basketbol-forma",
+    "name": "Forma",
+    "path": "kadin/basketbol/forma",
+    "parentSlug": "kadin-basketbol",
+    "level": 2,
+    "description": "Kadın basketbol formaları.",
+    "image": null,
+    "order": 16
+  },
+  {
+    "slug": "kadin-voleybol",
+    "name": "Voleybol",
+    "path": "kadin/voleybol",
+    "parentSlug": "kadin",
+    "level": 1,
+    "description": "Kadın voleybol ürünleri.",
+    "image": null,
+    "order": 17
+  },
+  {
+    "slug": "kadin-voleybol-forma",
+    "name": "Forma",
+    "path": "kadin/voleybol/forma",
+    "parentSlug": "kadin-voleybol",
+    "level": 2,
+    "description": "Kadın voleybol maç formaları.",
+    "image": null,
+    "order": 18
+  },
+  {
+    "slug": "kadin-giyim",
+    "name": "Giyim",
+    "path": "kadin/giyim",
+    "parentSlug": "kadin",
+    "level": 1,
+    "description": "Kadın günlük giyim.",
+    "image": null,
+    "order": 19
+  },
+  {
+    "slug": "kadin-giyim-ust-giyim",
+    "name": "Üst Giyim",
+    "path": "kadin/giyim/ust-giyim",
+    "parentSlug": "kadin-giyim",
+    "level": 2,
+    "description": "Tişört, sweatshirt ve kapüşonlular.",
+    "image": null,
+    "order": 20
+  },
+  {
+    "slug": "kadin-giyim-alt-giyim",
+    "name": "Alt Giyim",
+    "path": "kadin/giyim/alt-giyim",
+    "parentSlug": "kadin-giyim",
+    "level": 2,
+    "description": "Tayt ve eşofman altları.",
+    "image": null,
+    "order": 21
+  },
+  {
+    "slug": "kadin-giyim-dis-giyim",
+    "name": "Dış Giyim",
+    "path": "kadin/giyim/dis-giyim",
+    "parentSlug": "kadin-giyim",
+    "level": 2,
+    "description": "Ceket ve yelekler.",
+    "image": null,
+    "order": 22
+  },
+  {
+    "slug": "cocuk",
+    "name": "Çocuk",
+    "path": "cocuk",
+    "parentSlug": null,
+    "level": 0,
+    "description": "Çocuk ve bebek ürünleri.",
+    "image": "/images/categories/cocuk.svg",
+    "order": 23
+  },
+  {
+    "slug": "cocuk-futbol",
+    "name": "Futbol",
+    "path": "cocuk/futbol",
+    "parentSlug": "cocuk",
+    "level": 1,
+    "description": "Çocuk futbol ürünleri.",
+    "image": null,
+    "order": 24
+  },
+  {
+    "slug": "cocuk-futbol-forma",
+    "name": "Forma",
+    "path": "cocuk/futbol/forma",
+    "parentSlug": "cocuk-futbol",
+    "level": 2,
+    "description": "Çocuk formaları.",
+    "image": null,
+    "order": 25
+  },
+  {
+    "slug": "cocuk-futbol-antrenman",
+    "name": "Antrenman",
+    "path": "cocuk/futbol/antrenman",
+    "parentSlug": "cocuk-futbol",
+    "level": 2,
+    "description": "Çocuk antrenman ürünleri.",
+    "image": null,
+    "order": 26
+  },
+  {
+    "slug": "cocuk-giyim",
+    "name": "Giyim",
+    "path": "cocuk/giyim",
+    "parentSlug": "cocuk",
+    "level": 1,
+    "description": "Çocuk günlük giyim.",
+    "image": null,
+    "order": 27
+  },
+  {
+    "slug": "cocuk-giyim-ust-giyim",
+    "name": "Üst Giyim",
+    "path": "cocuk/giyim/ust-giyim",
+    "parentSlug": "cocuk-giyim",
+    "level": 2,
+    "description": "Çocuk tişört ve sweatshirtleri.",
+    "image": null,
+    "order": 28
+  },
+  {
+    "slug": "cocuk-giyim-alt-giyim",
+    "name": "Alt Giyim",
+    "path": "cocuk/giyim/alt-giyim",
+    "parentSlug": "cocuk-giyim",
+    "level": 2,
+    "description": "Çocuk eşofman altları.",
+    "image": null,
+    "order": 29
+  },
+  {
+    "slug": "cocuk-giyim-dis-giyim",
+    "name": "Dış Giyim",
+    "path": "cocuk/giyim/dis-giyim",
+    "parentSlug": "cocuk-giyim",
+    "level": 2,
+    "description": "Çocuk montları.",
+    "image": null,
+    "order": 30
+  },
+  {
+    "slug": "cocuk-giyim-bebek",
+    "name": "Bebek Giyim",
+    "path": "cocuk/giyim/bebek",
+    "parentSlug": "cocuk-giyim",
+    "level": 2,
+    "description": "Bebek zıbın ve setleri.",
+    "image": null,
+    "order": 31
+  },
+  {
+    "slug": "ev-yasam",
+    "name": "Ev/Yaşam",
+    "path": "ev-yasam",
+    "parentSlug": null,
+    "level": 0,
+    "description": "Ev, mutfak, hobi ve evcil hayvan ürünleri.",
+    "image": "/images/categories/ev-yasam.svg",
+    "order": 32
+  },
+  {
+    "slug": "ev-yasam-mutfak",
+    "name": "Ev/Mutfak Gereçleri",
+    "path": "ev-yasam/mutfak",
+    "parentSlug": "ev-yasam",
+    "level": 1,
+    "description": "Kupa ve termoslar.",
+    "image": null,
+    "order": 33
+  },
+  {
+    "slug": "ev-yasam-ev-tekstili",
+    "name": "Ev Tekstili",
+    "path": "ev-yasam/ev-tekstili",
+    "parentSlug": "ev-yasam",
+    "level": 1,
+    "description": "Kırlent ve havlular.",
+    "image": null,
+    "order": 34
+  },
+  {
+    "slug": "ev-yasam-hobi",
+    "name": "Hobi & Eğlence",
+    "path": "ev-yasam/hobi",
+    "parentSlug": "ev-yasam",
+    "level": 1,
+    "description": "Top ve peluş oyuncaklar.",
+    "image": null,
+    "order": 35
+  },
+  {
+    "slug": "ev-yasam-kirtasiye",
+    "name": "Kırtasiye",
+    "path": "ev-yasam/kirtasiye",
+    "parentSlug": "ev-yasam",
+    "level": 1,
+    "description": "Defter ve kırtasiye ürünleri.",
+    "image": null,
+    "order": 36
+  },
+  {
+    "slug": "ev-yasam-pet",
+    "name": "Pet Ürünleri",
+    "path": "ev-yasam/pet",
+    "parentSlug": "ev-yasam",
+    "level": 1,
+    "description": "Patili dostlar için ürünler.",
+    "image": null,
+    "order": 37
+  },
+  {
+    "slug": "aksesuar",
+    "name": "Aksesuar",
+    "path": "aksesuar",
+    "parentSlug": null,
+    "level": 0,
+    "description": "Atkı, bere, şapka, çanta ve daha fazlası.",
+    "image": "/images/categories/aksesuar.svg",
+    "order": 38
+  },
+  {
+    "slug": "aksesuar-atki-sal",
+    "name": "Atkı & Şal",
+    "path": "aksesuar/atki-sal",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Dokuma ve örme atkılar.",
+    "image": null,
+    "order": 39
+  },
+  {
+    "slug": "aksesuar-bere-sapka",
+    "name": "Bere & Şapka",
+    "path": "aksesuar/bere-sapka",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Bere ve şapkalar.",
+    "image": null,
+    "order": 40
+  },
+  {
+    "slug": "aksesuar-anahtarlik",
+    "name": "Anahtarlık",
+    "path": "aksesuar/anahtarlik",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Metal ve figürlü anahtarlıklar.",
+    "image": null,
+    "order": 41
+  },
+  {
+    "slug": "aksesuar-bileklik-saat",
+    "name": "Bileklik & Saat",
+    "path": "aksesuar/bileklik-saat",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Bileklik ve kol saatleri.",
+    "image": null,
+    "order": 42
+  },
+  {
+    "slug": "aksesuar-bayrak",
+    "name": "Bayrak & Rozet",
+    "path": "aksesuar/bayrak",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Taraftar bayrakları.",
+    "image": null,
+    "order": 43
+  },
+  {
+    "slug": "aksesuar-canta",
+    "name": "Çanta & Cüzdan",
+    "path": "aksesuar/canta",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Sırt çantaları.",
+    "image": null,
+    "order": 44
+  },
+  {
+    "slug": "aksesuar-telefon",
+    "name": "Telefon Aksesuarı",
+    "path": "aksesuar/telefon",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Telefon kılıfları.",
+    "image": null,
+    "order": 45
+  },
+  {
+    "slug": "aksesuar-ayakkabi-terlik",
+    "name": "Ayakkabı & Terlik",
+    "path": "aksesuar/ayakkabi-terlik",
+    "parentSlug": "aksesuar",
+    "level": 1,
+    "description": "Terlikler.",
+    "image": null,
+    "order": 46
+  }
+]

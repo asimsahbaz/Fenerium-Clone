@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"><rect width="600" height="800" fill="#F2F3F7"/><g transform="translate(-289.0 -322.0) scale(1.9)"><rect x="186" y="150" width="262" height="500" rx="10" fill="#1D3075" stroke="#121f52" stroke-width="3"/>
+<rect x="186" y="470" width="262" height="40" fill="#FFED00"/><rect x="168" y="180" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="220" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="260" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="300" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="340" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="380" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="420" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="460" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="500" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="540" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="580" width="40" height="12" rx="6" fill="#9aa0ad"/><rect x="168" y="620" width="40" height="12" rx="6" fill="#9aa0ad"/>
+<rect x="250" y="220" width="148" height="70" rx="6" fill="#FFFFFF" stroke="#121f52" stroke-width="2"/>
+<line x1="266" y1="248" x2="382" y2="248" stroke="#c7ccd8" stroke-width="4"/><line x1="266" y1="266" x2="350" y2="266" stroke="#c7ccd8" stroke-width="4"/>
+<g transform="translate(324 386) scale(2)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#FFED00" stroke="#1D3075" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#1D3075"/>
+</g></g></svg>

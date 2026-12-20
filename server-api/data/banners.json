@@ -1,0 +1,88 @@
+[
+  {
+    "id": "hero-forma",
+    "placement": "home-hero",
+    "eyebrow": "26/27 SEZONU",
+    "title": "ÇUBUKLU FORMA VE GRUPLARINDA",
+    "highlight": "SEPETTE %20!",
+    "subtitle": "*Kampanya detaylarına kampanyalar sayfasından ulaşabilirsiniz.",
+    "ctaLabel": "ALIŞVERİŞE BAŞLA",
+    "ctaLink": "/kampanyalar/forma-festivali",
+    "theme": "royal",
+    "image": "/images/hero/forma-cubuklu.svg",
+    "prices": [
+      {
+        "label": "ÇUBUKLU",
+        "sublabel": "YETİŞKİN FORMA",
+        "price": 3999
+      },
+      {
+        "label": "ÇUBUKLU",
+        "sublabel": "ÇOCUK FORMA",
+        "price": 2999
+      },
+      {
+        "label": "ÇUBUKLU",
+        "sublabel": "MİNİ SET",
+        "price": 2499
+      }
+    ],
+    "order": 1
+  },
+  {
+    "id": "hero-sezon",
+    "placement": "home-hero",
+    "eyebrow": "SONBAHAR-KIŞ SEZONU",
+    "title": "TÜM TEKSTİLDE",
+    "highlight": "NET %40 İNDİRİM",
+    "subtitle": "Sweatshirt, kapüşonlu ve montlarda sezonun en iyi fiyatları.",
+    "ctaLabel": "KOLEKSİYONU KEŞFET",
+    "ctaLink": "/kampanyalar/sezon-indirimi",
+    "theme": "navy",
+    "image": "/images/hero/hoodie-lacivert.svg",
+    "prices": [],
+    "order": 2
+  },
+  {
+    "id": "hero-kisiye-ozel",
+    "placement": "home-hero",
+    "eyebrow": "KİŞİYE ÖZEL",
+    "title": "FORMANI",
+    "highlight": "SEN TASARLA",
+    "subtitle": "İsmini ve numaranı ekle, baskılı formanı 3 iş gününde kargoya verelim.",
+    "ctaLabel": "HEMEN TASARLA",
+    "ctaLink": "/kisiye-ozel",
+    "theme": "stripes",
+    "image": "/images/hero/forma-sirt.svg",
+    "prices": [],
+    "order": 3
+  },
+  {
+    "id": "hero-outlet",
+    "placement": "home-hero",
+    "eyebrow": "OUTLET",
+    "title": "%60'A VARAN",
+    "highlight": "İNDİRİM",
+    "subtitle": "Geçen sezonun favorileri outlet fiyatlarıyla.",
+    "ctaLabel": "KEŞFET",
+    "ctaLink": "/outlet",
+    "theme": "yellow",
+    "image": "/images/hero/atki.svg",
+    "prices": [],
+    "order": 4
+  },
+  {
+    "id": "mid-outlet",
+    "placement": "home-mid",
+    "eyebrow": "",
+    "title": "OUTLET",
+    "highlight": "İNDİRİM",
+    "subtitle": "",
+    "ctaLabel": "KEŞFET",
+    "ctaLink": "/outlet",
+    "theme": "navy",
+    "image": null,
+    "prices": [],
+    "order": 1
+  }
+]

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"><rect width="600" height="800" fill="#EEF0F5"/><ellipse cx="300" cy="712" rx="180" ry="16" fill="#0b1640" opacity=".08"/><ellipse cx="212" cy="440" rx="92" ry="210" fill="#e0d100" stroke="#d6c700" stroke-width="3"/>
+<path d="M120 360 Q212 270 304 360 L304 430 Q212 380 120 430 Z" fill="#FFED00" stroke="#d6c700" stroke-width="3"/>
+<g transform="translate(212 360) scale(1.3)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#1D3075" stroke="#FFED00" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#FFED00"/>
+</g><ellipse cx="392" cy="440" rx="92" ry="210" fill="#e0d100" stroke="#d6c700" stroke-width="3"/>
+<path d="M300 360 Q392 270 484 360 L484 430 Q392 380 300 430 Z" fill="#FFED00" stroke="#d6c700" stroke-width="3"/>
+<g transform="translate(392 360) scale(1.3)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#1D3075" stroke="#FFED00" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#FFED00"/>
+</g></svg>

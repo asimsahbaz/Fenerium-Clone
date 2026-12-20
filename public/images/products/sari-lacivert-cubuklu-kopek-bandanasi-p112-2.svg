@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"><rect width="600" height="800" fill="#E7EAF2"/><ellipse cx="300" cy="712" rx="180" ry="16" fill="#0b1640" opacity=".08"/><g transform="rotate(-8 300 420) translate(0 10)"><path d="M160 300 Q300 250 440 300" fill="none" stroke="#ccbe00" stroke-width="26" stroke-linecap="round"/>
+<path d="M160 300 L440 300 L300 580 Z" fill="#FFED00" stroke="#c9b900" stroke-width="3"/>
+<clipPath id="pet-st"><path d="M160 300 L440 300 L300 580 Z"/></clipPath><g clip-path="url(#pet-st)"><rect x="172" y="80" width="22" height="660" fill="#1D3075"/><rect x="216" y="80" width="22" height="660" fill="#1D3075"/><rect x="260" y="80" width="22" height="660" fill="#1D3075"/><rect x="304" y="80" width="22" height="660" fill="#1D3075"/><rect x="348" y="80" width="22" height="660" fill="#1D3075"/><rect x="392" y="80" width="22" height="660" fill="#1D3075"/><rect x="436" y="80" width="22" height="660" fill="#1D3075"/></g>
+<path d="M150 300 L110 270 M150 300 L118 336 M450 300 L490 270 M450 300 L482 336" stroke="#ccbe00" stroke-width="14" stroke-linecap="round"/>
+<g transform="translate(300 410) scale(1.8)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#1D3075" stroke="#FFED00" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#FFED00"/>
+</g></g></svg>

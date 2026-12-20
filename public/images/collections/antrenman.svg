@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6e49"/><stop offset="1" stop-color="#0d2b1c"/></linearGradient></defs>
+<rect width="600" height="760" fill="url(#g)"/>
+<text x="300" y="150" text-anchor="middle" font-family="'Bebas Neue','Arial Narrow',Impact,'Arial Black',sans-serif" font-size="120" fill="#FFFFFF" opacity=".14" letter-spacing="6">ANTRENMAN</text>
+<text x="300" y="260" text-anchor="middle" font-family="'Bebas Neue','Arial Narrow',Impact,'Arial Black',sans-serif" font-size="120" fill="#FFFFFF" opacity=".08" letter-spacing="6">ANTRENMAN</text>
+<g transform="translate(60 110) scale(.8)"><path d="M232 148 L162 172 L84 262 L146 318 L176 296 L176 682 L424 682 L424 296 L454 318 L516 262 L438 172 L368 148 Q300 196 232 148 Z" fill="#1D3075" stroke="#121f52" stroke-width="3"/><path d="M232 148 Q300 196 368 148" fill="none" stroke="#FFED00" stroke-width="12" stroke-linecap="round"/><path d="M84 262 L146 318 M516 262 L454 318" stroke="#FFED00" stroke-width="12" stroke-linecap="round"/><g transform="translate(346 238) scale(1.25)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#FFED00" stroke="#1D3075" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#1D3075"/>
+</g><g transform="translate(254 238)"><path d="M-15 9 L-6 -9 L0 -9 L-9 9 Z M-3 9 L6 -9 L12 -9 L3 9 Z" fill="#FFED00"/></g></g>
+<rect y="520" width="600" height="240" fill="url(#g)" opacity=".0"/>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<rect y="460" width="600" height="300" fill="url(#fade)"/>
+</svg>

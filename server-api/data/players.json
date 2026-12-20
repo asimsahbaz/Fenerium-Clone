@@ -1,0 +1,66 @@
+[
+  {
+    "id": "p1",
+    "name": "Kaan Demirtaş",
+    "number": 1,
+    "position": "Kaleci",
+    "branch": "futbol",
+    "image": "/images/players/1.svg"
+  },
+  {
+    "id": "p4",
+    "name": "Efe Aksoy",
+    "number": 4,
+    "position": "Defans",
+    "branch": "futbol",
+    "image": "/images/players/4.svg"
+  },
+  {
+    "id": "p8",
+    "name": "Deniz Arslan",
+    "number": 8,
+    "position": "Orta Saha",
+    "branch": "futbol",
+    "image": "/images/players/8.svg"
+  },
+  {
+    "id": "p10",
+    "name": "Burak Yıldırım",
+    "number": 10,
+    "position": "Orta Saha",
+    "branch": "futbol",
+    "image": "/images/players/10.svg"
+  },
+  {
+    "id": "p11",
+    "name": "Onur Şahin",
+    "number": 11,
+    "position": "Kanat",
+    "branch": "futbol",
+    "image": "/images/players/11.svg"
+  },
+  {
+    "id": "p9",
+    "name": "Mert Kılıç",
+    "number": 9,
+    "position": "Forvet",
+    "branch": "futbol",
+    "image": "/images/players/9.svg"
+  },
+  {
+    "id": "p23",
+    "name": "Arda Tekin",
+    "number": 23,
+    "position": "Guard",
+    "branch": "basketbol",
+    "image": "/images/players/23.svg"
+  },
+  {
+    "id": "p7",
+    "name": "Selin Ateş",
+    "number": 7,
+    "position": "Pasör",
+    "branch": "voleybol",
+    "image": "/images/players/7.svg"
+  }
+]

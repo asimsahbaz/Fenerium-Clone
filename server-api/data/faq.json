@@ -1,0 +1,74 @@
+[
+  {
+    "id": "f1",
+    "category": "Sipariş",
+    "question": "Siparişimi nasıl takip edebilirim?",
+    "answer": "Hesabım > Siparişlerim sayfasından siparişinizin durumunu görebilir, kargoya verilen siparişler için Kargo Takip sayfasına takip numaranızı girebilirsiniz."
+  },
+  {
+    "id": "f2",
+    "category": "Sipariş",
+    "question": "Siparişimi iptal edebilir miyim?",
+    "answer": "Siparişiniz \"Hazırlanıyor\" durumuna geçmeden önce Hesabım > Siparişlerim sayfasından iptal talebi oluşturabilirsiniz. (Bu projede iptal işlemi simüle edilir.)"
+  },
+  {
+    "id": "f3",
+    "category": "Kargo",
+    "question": "Kargo ücreti ne kadar?",
+    "answer": "3.500 TL ve üzeri siparişlerde standart kargo ücretsizdir. Altındaki siparişlerde standart kargo 79,90 TL, hızlı teslimat 149,90 TL'dir."
+  },
+  {
+    "id": "f4",
+    "category": "Kargo",
+    "question": "Siparişim kaç günde elime ulaşır?",
+    "answer": "Standart teslimat 2-4 iş günü, hızlı teslimat 1 iş günü sürer. Kişiye özel baskılı ürünler 3 iş günü içinde kargoya verilir."
+  },
+  {
+    "id": "f5",
+    "category": "İade ve Değişim",
+    "question": "İade süresi kaç gündür?",
+    "answer": "Teslim tarihinden itibaren 14 gün içinde, etiketi sökülmemiş ve kullanılmamış ürünler için iade talebi oluşturabilirsiniz."
+  },
+  {
+    "id": "f6",
+    "category": "İade ve Değişim",
+    "question": "Kişiselleştirilmiş ürünleri iade edebilir miyim?",
+    "answer": "İsim veya numara baskısı yapılmış ürünler size özel üretildiği için iade ve değişim kapsamı dışındadır."
+  },
+  {
+    "id": "f7",
+    "category": "Ödeme",
+    "question": "Hangi ödeme yöntemlerini kullanabilirim?",
+    "answer": "Kredi kartı, banka kartı ve havale/EFT seçenekleri sunulmaktadır. Bu proje bir demodur; gerçek ödeme alınmaz."
+  },
+  {
+    "id": "f8",
+    "category": "Ödeme",
+    "question": "Taksit seçenekleri var mı?",
+    "answer": "Kredi kartlarına 1, 2, 3 ve 6 taksit seçenekleri sunulur. 5.000 TL üzeri alışverişlerde 6 taksit seçeneği aktif olur."
+  },
+  {
+    "id": "f9",
+    "category": "Üyelik",
+    "question": "Şifremi unuttum, ne yapmalıyım?",
+    "answer": "Giriş sayfasındaki \"Şifreni mi unuttun?\" bağlantısından e-posta adresinizi girerek şifre sıfırlama bağlantısı alabilirsiniz."
+  },
+  {
+    "id": "f10",
+    "category": "Üyelik",
+    "question": "Üyelik bilgilerimi nasıl güncellerim?",
+    "answer": "Hesabım > Profilim sayfasından ad, soyad, telefon ve bülten tercihlerinizi güncelleyebilirsiniz."
+  },
+  {
+    "id": "f11",
+    "category": "Kişiselleştirme",
+    "question": "Formaya hangi isim ve numaraları yazdırabilirim?",
+    "answer": "İsim alanına en fazla 12 harf, numara alanına 1 ile 99 arasında bir sayı yazabilirsiniz. Uygunsuz ifadeler içeren baskı talepleri iptal edilir."
+  },
+  {
+    "id": "f12",
+    "category": "Kişiselleştirme",
+    "question": "Baskı ücreti ne kadar?",
+    "answer": "İsim ve numara baskısı ürün başına 250 TL'dir. Ücret sepet özetinde ayrıca gösterilir."
+  }
+]

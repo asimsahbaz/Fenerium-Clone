@@ -1,0 +1,26 @@
+[
+  {
+    "id": "standard",
+    "title": "Standart Teslimat",
+    "description": "3.500 TL ve üzeri siparişlerde ücretsiz",
+    "price": 79.9,
+    "freeThreshold": 3500,
+    "estimatedDays": "2-4 iş günü"
+  },
+  {
+    "id": "express",
+    "title": "Hızlı Teslimat",
+    "description": "Ertesi iş günü kapınızda",
+    "price": 149.9,
+    "freeThreshold": null,
+    "estimatedDays": "1 iş günü"
+  },
+  {
+    "id": "store-pickup",
+    "title": "Mağazadan Teslim Al",
+    "description": "Seçtiğiniz mağazadan ücretsiz teslim alın",
+    "price": 0,
+    "freeThreshold": null,
+    "estimatedDays": "3-5 iş günü"
+  }
+]

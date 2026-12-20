@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "forma-festivali",
+    "title": "Forma Festivali",
+    "subtitle": "Yeni sezon formalarında sepette %20 indirim",
+    "description": "Yeni sezonun iç saha, deplasman ve üçüncü formalarında indirim sepette otomatik olarak uygulanır. Kişiselleştirme ücreti indirime dahil değildir.",
+    "type": "cart-discount",
+    "rate": 0.2,
+    "buyX": null,
+    "payY": null,
+    "startsAt": "2026-11-11T06:00:00.000Z",
+    "endsAt": "2027-01-15T06:00:00.000Z",
+    "theme": "royal",
+    "poster": "/images/campaigns/forma-festivali.svg",
+    "terms": [
+      "İndirim sepette uygulanır.",
+      "Kişiselleştirme (isim/numara) ücreti indirime dahil değildir.",
+      "Diğer kupon kodlarıyla birlikte kullanılabilir."
+    ]
+  },
+  {
+    "slug": "sezon-indirimi",
+    "title": "Sonbahar-Kış Sezonu",
+    "subtitle": "Seçili tekstil ürünlerinde net %40 indirim",
+    "description": "Seçili sweatshirt, kapüşonlu, mont ve eşofmanlarda etiket fiyatına net %40 indirim uygulanmıştır.",
+    "type": "listing-discount",
+    "rate": 0.4,
+    "buyX": null,
+    "payY": null,
+    "startsAt": "2026-11-21T06:00:00.000Z",
+    "endsAt": "2026-12-31T06:00:00.000Z",
+    "theme": "navy",
+    "poster": "/images/campaigns/sezon-indirimi.svg",
+    "terms": [
+      "İndirimli fiyatlar ürün sayfasında gösterilir.",
+      "Stoklarla sınırlıdır."
+    ]
+  },
+  {
+    "slug": "sepette-yuzde-40",
+    "title": "Sepette %40",
+    "subtitle": "Seçili atkı, bere ve sweatshirtlerde sepette %40",
+    "description": "Ürün kartında \"Sepette %40 İndirim\" etiketi bulunan ürünlerde indirim sepete eklendiğinde uygulanır.",
+    "type": "cart-discount",
+    "rate": 0.4,
+    "buyX": null,
+    "payY": null,
+    "startsAt": "2026-11-26T06:00:00.000Z",
+    "endsAt": "2026-12-21T06:00:00.000Z",
+    "theme": "stripes",
+    "poster": "/images/campaigns/sepette-yuzde-40.svg",
+    "terms": [
+      "Etiketli ürünlerde geçerlidir.",
+      "İndirim sepet özetinde ayrıca gösterilir."
+    ]
+  },
+  {
+    "slug": "hediyelik-3-al-2-ode",
+    "title": "Hediyelikte 3 Al 2 Öde",
+    "subtitle": "Kupa, anahtarlık ve kırtasiyede en ucuzu bizden",
+    "description": "Kampanyalı hediyelik ürünlerden 3 adet aldığınızda en düşük fiyatlı ürün ücretsizdir.",
+    "type": "buy-x-pay-y",
+    "rate": 0,
+    "buyX": 3,
+    "payY": 2,
+    "startsAt": "2026-11-16T06:00:00.000Z",
+    "endsAt": "2027-01-30T06:00:00.000Z",
+    "theme": "yellow",
+    "poster": "/images/campaigns/hediyelik-3-al-2-ode.svg",
+    "terms": [
+      "Her 3 üründe en düşük fiyatlı 1 ürün ücretsizdir.",
+      "Farklı ürünler karıştırılabilir."
+    ]
+  },
+  {
+    "slug": "outlet",
+    "title": "Outlet",
+    "subtitle": "Geçen sezon ürünlerinde %60'a varan indirim",
+    "description": "Geçmiş sezonların forma ve tekstil ürünleri outlet fiyatlarıyla.",
+    "type": "outlet",
+    "rate": 0.6,
+    "buyX": null,
+    "payY": null,
+    "startsAt": "2026-10-02T06:00:00.000Z",
+    "endsAt": "2027-03-31T06:00:00.000Z",
+    "theme": "dark",
+    "poster": "/images/campaigns/outlet.svg",
+    "terms": [
+      "Outlet ürünlerinde değişim yapılabilir, iade süresi 14 gündür."
+    ]
+  }
+]

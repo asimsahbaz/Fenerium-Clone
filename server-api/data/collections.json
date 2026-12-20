@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "yildonumu",
+    "title": "Yıldönümü Koleksiyonu",
+    "to": "/kategori/erkek/giyim/ust-giyim",
+    "image": "/images/collections/yildonumu.svg"
+  },
+  {
+    "slug": "antrenman",
+    "title": "Antrenman Ürünleri",
+    "to": "/kategori/erkek/futbol/antrenman",
+    "image": "/images/collections/antrenman.svg"
+  },
+  {
+    "slug": "tribun",
+    "title": "Tribün Ürünleri",
+    "to": "/marka/tribun-originals",
+    "image": "/images/collections/tribun.svg"
+  },
+  {
+    "slug": "retro",
+    "title": "Retro Koleksiyon",
+    "to": "/marka/sari-seri",
+    "image": "/images/collections/retro.svg"
+  },
+  {
+    "slug": "basketbol",
+    "title": "Basketbol",
+    "to": "/kategori/erkek/basketbol",
+    "image": "/images/collections/basketbol.svg"
+  },
+  {
+    "slug": "kis",
+    "title": "Kış Aksesuarları",
+    "to": "/kategori/aksesuar/bere-sapka",
+    "image": "/images/collections/kis.svg"
+  }
+]

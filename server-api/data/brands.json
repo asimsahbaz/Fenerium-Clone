@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "arena-pro",
+    "name": "Arena Pro",
+    "logoText": "ARENA PRO",
+    "color": "#1D3075",
+    "founded": 1998,
+    "tagline": "Sahada ve tribünde teknik performans",
+    "description": "Maç ve antrenman formalarının kurgusal teknik sponsoru. Nefes alan kumaşlar ve hafif kesimlerle sezonun tüm formaları bu markada."
+  },
+  {
+    "slug": "tribun-originals",
+    "name": "Tribün Originals",
+    "logoText": "TRİBÜN",
+    "color": "#24326D",
+    "founded": 2010,
+    "tagline": "Tribünden sokağa günlük stil",
+    "description": "Taraftar kültüründen ilham alan günlük giyim serisi: sweatshirt, kapüşonlu ve tişörtler."
+  },
+  {
+    "slug": "lacivert-line",
+    "name": "Lacivert Line",
+    "logoText": "LACİVERT LINE",
+    "color": "#1A2552",
+    "founded": 2004,
+    "tagline": "Zamansız lacivert koleksiyonlar",
+    "description": "Daha şık kesimler ve premium kumaşlar arayanlar için ceket, mont ve polo seçenekleri."
+  },
+  {
+    "slug": "sari-seri",
+    "name": "Sarı Seri",
+    "logoText": "SARI SERİ",
+    "color": "#B8A800",
+    "founded": 2015,
+    "tagline": "Retro ruh, modern dokunuş",
+    "description": "Eski sezonların tasarımlarından ilham alan retro forma ve aksesuar serisi."
+  },
+  {
+    "slug": "derbi-wear",
+    "name": "Derbi Wear",
+    "logoText": "DERBİ",
+    "color": "#366CE0",
+    "founded": 2012,
+    "tagline": "Maç günü aksesuarları",
+    "description": "Atkı, bere, bayrak ve şapka gibi maç günü vazgeçilmezleri."
+  },
+  {
+    "slug": "minik-taraftar",
+    "name": "Minik Taraftar",
+    "logoText": "MİNİK",
+    "color": "#E0A800",
+    "founded": 2016,
+    "tagline": "Küçük taraftarlar için büyük sevgi",
+    "description": "Bebek ve çocuklar için rahat, dayanıklı ve renkli ürünler."
+  },
+  {
+    "slug": "kupa-home",
+    "name": "Kupa Home",
+    "logoText": "KUPA HOME",
+    "color": "#4B5B8F",
+    "founded": 2018,
+    "tagline": "Evin her köşesinde renkler",
+    "description": "Kupa, kırlent, havlu ve dekorasyon ürünleriyle evinize taraftar dokunuşu."
+  },
+  {
+    "slug": "stadyum-gear",
+    "name": "Stadyum Gear",
+    "logoText": "STADYUM",
+    "color": "#2B2E3A",
+    "founded": 2014,
+    "tagline": "Her gün yanında",
+    "description": "Çanta, telefon kılıfı, saat ve günlük aksesuarlar."
+  },
+  {
+    "slug": "patifan",
+    "name": "PatiFan",
+    "logoText": "PATİFAN",
+    "color": "#C4843E",
+    "founded": 2020,
+    "tagline": "Patili dostlar da taraftar",
+    "description": "Kedi ve köpekler için bandana, tasma ve oyuncaklar."
+  }
+]
