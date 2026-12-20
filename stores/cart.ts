@@ -95,17 +95,17 @@ export const useCartStore = defineStore('cart', () => {
     coupon.value = null
   }
 
-  async function applyCoupon(code: string): Promise<CouponResult> {
+  async function applyCoupon(code: string): Promise<{ status: CouponResult, minTotal?: number }> {
     const api = useApi()
     try {
       const found = await api.get<Coupon>(`/coupons/${encodeURIComponent(code.trim())}`)
       const afterCampaign = totals.value.subtotal - totals.value.campaignDiscount
-      if (afterCampaign < found.minTotal) return 'min-total'
+      if (afterCampaign < found.minTotal) return { status: 'min-total', minTotal: found.minTotal }
       coupon.value = found
-      return 'applied'
+      return { status: 'applied' }
     }
     catch {
-      return 'invalid'
+      return { status: 'invalid' }
     }
   }
 
