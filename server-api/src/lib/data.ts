@@ -20,7 +20,7 @@ const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data'
 /**
  * JSON veri dosyasını okur.
  * `as T` dönüşümü bilinçlidir: dosyalar `scripts/generate-data.ts` tarafından aynı tiplerle üretilir
- * ve `server-api/src/lib/data.test.ts` içinde şekil kontrolü yapılır.
+ * ve `tests/api/data.test.ts` içinde şekil kontrolü yapılır.
  */
 function load<T>(name: string): T {
   const raw = readFileSync(join(dataDir, `${name}.json`), 'utf8')
