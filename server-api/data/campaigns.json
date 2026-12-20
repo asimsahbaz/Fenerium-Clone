@@ -9,7 +9,7 @@
     "buyX": null,
     "payY": null,
     "startsAt": "2026-11-11T06:00:00.000Z",
-    "endsAt": "2027-01-15T06:00:00.000Z",
+    "endsAt": "2027-06-19T06:00:00.000Z",
     "theme": "royal",
     "poster": "/images/campaigns/forma-festivali.svg",
     "terms": [
@@ -28,7 +28,7 @@
     "buyX": null,
     "payY": null,
     "startsAt": "2026-11-21T06:00:00.000Z",
-    "endsAt": "2026-12-31T06:00:00.000Z",
+    "endsAt": "2027-06-09T06:00:00.000Z",
     "theme": "navy",
     "poster": "/images/campaigns/sezon-indirimi.svg",
     "terms": [
@@ -46,7 +46,7 @@
     "buyX": null,
     "payY": null,
     "startsAt": "2026-11-26T06:00:00.000Z",
-    "endsAt": "2026-12-21T06:00:00.000Z",
+    "endsAt": "2027-05-30T06:00:00.000Z",
     "theme": "stripes",
     "poster": "/images/campaigns/sepette-yuzde-40.svg",
     "terms": [
@@ -64,7 +64,7 @@
     "buyX": 3,
     "payY": 2,
     "startsAt": "2026-11-16T06:00:00.000Z",
-    "endsAt": "2027-01-30T06:00:00.000Z",
+    "endsAt": "2027-06-29T06:00:00.000Z",
     "theme": "yellow",
     "poster": "/images/campaigns/hediyelik-3-al-2-ode.svg",
     "terms": [
@@ -82,7 +82,7 @@
     "buyX": null,
     "payY": null,
     "startsAt": "2026-10-02T06:00:00.000Z",
-    "endsAt": "2027-03-31T06:00:00.000Z",
+    "endsAt": "2027-07-29T06:00:00.000Z",
     "theme": "dark",
     "poster": "/images/campaigns/outlet.svg",
     "terms": [
