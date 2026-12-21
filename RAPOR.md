@@ -32,7 +32,7 @@ verisine erişmesi ve siparişin istemciden değiştirilememesi sağlandı.
 indirilen 590 KB'lık Firebase SDK'sı, çok sayıda küçük CSS/JS dosyası ve ana sayfada LCP'nin hiç ölçülememesi.
 Sonuncusunun nedeni ilginçti: kaydırmalı ürün listesi yüklenirken kendiliğinden hizalanıyor, tarayıcı bunu kullanıcı
 kaydırması sayıp LCP ölçümünü durduruyordu. Sıkıştırma, gecikmeli hydration, pencerelerin ilk açılışta yüklenmesi ve
-LCP görsellerinin önceden yüklenmesiyle masaüstünde 97–99, mobilde 74–88 aralığına çıkıldı.
+LCP görsellerinin önceden yüklenmesiyle masaüstünde 97–99, mobilde 67–88 aralığına çıkıldı.
 
 **CSS'in sinsi hataları.** Scoped stilde `:global(html.dark) .x` yazımı Vue'da `.x` kısmını atıyor ve karanlık
 temada tüm sayfayı gizliyordu. Ayrıca iki bileşenin aynı özgüllükteki kurallarından hangisinin kazanacağı CSS

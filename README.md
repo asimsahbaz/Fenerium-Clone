@@ -95,7 +95,7 @@ Test kartı: `4111 1111 1111 1111`, ileri bir tarih, CVV `123` (ödeme **simüla
 │   ├── atoms/             19 atom   (AppButton, AppInput, AppPrice, AppIcon, AppImage, ...)
 │   ├── molecules/         38 molecule (ProductCard, FormField, Pagination, ModalShell, ...)
 │   └── organisms/         38 organism (SiteHeader, MegaMenu, ProductListing, PaymentForm, ...)
-├── composables/           16 composable (useApi, useCart, useFormValidation, useListingQuery, useLocale, ...)
+├── composables/           18 composable (useApi, useCart, useFormValidation, useListingQuery, useLocale, ...)
 ├── content/               bilgilendirme sayfalarının özgün metinleri (SSG)
 ├── layouts/               5 şablon: default, auth, checkout, account, info
 ├── locales/               tr.ts, en.ts — tip güvenli i18n mesajları
@@ -178,7 +178,7 @@ yorum, kupon, forma kişiselleştirme, kargo takip, hediye kartı.
 
 ## 7. Express katalog API'si
 
-`server-api/` — öğrenci tarafından yazılmış Express 5 uygulaması (json-server **kullanılmadı**).
+`server-api/` — bu projeye özel yazılmış Express 5 uygulaması (json-server gibi hazır araç **kullanılmadı**).
 Veri: `server-api/data/*.json` (**123 ürün, 47 kategori, 9 marka**, 5 kampanya, 10 mağaza, 12 SSS).
 
 Tüm yanıtlar tiplidir (`types/api.ts`):
@@ -212,7 +212,7 @@ Hata kodları: `VALIDATION_ERROR` (400), `NOT_FOUND` (404), `INTERNAL_ERROR` (50
 | 18 | `GET /api/coupons/:code` | Kupon doğrulama |
 | 19 | `GET /api/shipments/:trackingNo` | Kargo takibi (simülasyon) |
 
-Toplam **21 GET** uç noktası. `API_DELAY_MS=600` ile yapay gecikme verilerek yükleme durumları gözlenebilir.
+Toplam **22 GET** uç noktası. `API_DELAY_MS=600` ile yapay gecikme verilerek yükleme durumları gözlenebilir.
 
 ## 8. Firebase (Auth + Firestore)
 
@@ -262,19 +262,19 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 | Gereksinim | Asgari | Projede |
 | --- | --- | --- |
 | Sayfa | 15 | 24 sayfa türü (38 sayfa dosyası, 40+ rota) |
-| Composable | 6 | 16 |
+| Composable | 6 | 18 |
 | Middleware | 3 | 4 (`auth`, `guest`, `cart-not-empty`, `checkout-step`) |
 | Dinamik / iç içe rota | 4 | 8 dinamik (`kategori/[...slug]`, `urun/[slug]`, `marka/[slug]`, `kampanyalar/[slug]`, `bilgi/[slug]`, `siparis-onay/[id]`, `hesabim/siparislerim/[id]`, `[...slug]`) + 2 iç içe grup (`/odeme/*`, `/hesabim/*`) |
-| TypeScript tip | 12 | 87 dışa aktarılan tip/arayüz (`types/`) |
+| TypeScript tip | 12 | 90 dışa aktarılan tip/arayüz (`types/`) |
 | Atom / Molecule / Organism / Layout | 15 / 12 / 8 / 4 | 19 / 38 / 38 / 5 |
 | SSR / SSG / CSR | 6 / 4 / 2 | 11 / 14 / 9 rota kuralı |
-| Express GET uç noktası | 12 (2'si filtre/sıralama/sayfalama) | 21 (`/products`, `/search`, `/stores`, `/faq`...) |
+| Express GET uç noktası | 12 (2'si filtre/sıralama/sayfalama) | 22 (`/products`, `/search`, `/stores`, `/faq`...) |
 | Veri | 100 ürün, 10 kategori, 8 marka | 123 ürün, 47 kategori, 9 marka |
 | Firestore koleksiyonu | 4 | 7 + güvenlik kuralları + seed betiği |
 | Pinia store | auth, cart, favorites, catalog, ui | + checkout, account |
 | Doğrulamalı form | 4 (giriş, kayıt, adres, ödeme) | 12 |
 | Responsive kırılım | 3 | 1024 / 768 / 600 px (+ 1280 kapsayıcı) |
-| Commit | 50 | 55+ anlamlı commit |
+| Commit | 50 | 70+ anlamlı commit |
 | SEO | `useSeoMeta` + OG | `usePageSeo` (başlık, açıklama, OG, Twitter, canonical, robots) + JSON-LD |
 | Yükleme / hata / boş durum | ✓ | `AppSkeleton`, `ErrorState`, `EmptyState` her veri bölümünde |
 | `nuxt build` / `nuxt generate` | ✓ | Her ikisi de temiz kurulumda doğrulandı |
@@ -338,13 +338,11 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 - Özel isimler (marka adları, kurgusal oyuncu ve mağaza/semt adları) ile kullanıcının yazdığı içerik (yorumlar,
   adres başlıkları, forma üzerindeki isim) çevrilmez. Geliştiriciye yönelik API hata mesajları Türkçedir;
   arayüz bunları kullanıcıya kendi çeviri anahtarlarıyla gösterir.
-- Firebase modu, bu ortamda Google sunucularına erişilemediği için **gerçek bir projeyle uçtan uca denenmedi**;
-  kod Firebase modüler SDK API'sine göre yazıldı ve tip denetiminden geçti, yerel demo modu ise uçtan uca test edildi.
-  Teslimden önce kendi Firebase projenizle bir kez denenmelidir (bkz. 8. bölüm).
+- Firebase Authentication servisi resmî Auth emülatörüyle test edildi. **Firestore sorguları ve güvenlik kuralları gerçek
+  bir projede henüz denenmedi** (geliştirme ortamı Google sunucularına erişemiyordu); teslimden önce kendi Firebase
+  projenizle bir kez denenmelidir (bkz. 8. bölüm). Yerel demo modu uçtan uca test edildi.
 - `nuxt generate` çıktısında yalnızca SSG sayfaları statik HTML'dir; SSR sayfaları `200.html` ile istemcide render
   edilir. Tam SSR için `npm run build && npm run start` kullanılmalıdır.
-- `npm run dev` terminalinde görülebilen `Failed to resolve import "#app-manifest"` satırı Nuxt 3.21 + Vite 7'nin
-  bilinen bir geliştirme modu uyarısıdır; derlemeyi ve tarayıcıyı etkilemez.
 - Mağaza haritası şematiktir (kaba Türkiye silueti); gerçek harita servisi kullanılmamıştır.
 
 ## 13. Yapay zeka kullanımı

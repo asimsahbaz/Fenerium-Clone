@@ -148,7 +148,22 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 - **Marka adı:** öğrencinin isteğiyle site adı "Fener Store" yapıldı (kupon `FENER10`, demo hesap
   `test@fenerstore.dev`). Resmî kulüp mağazası olmadığı notu altbilgi ve Hakkımızda sayfasında netleştirildi.
 
-### 19. Test ve kalite
+### 19. Geliştirme modunda `#app-manifest` hatası (öğrencinin terminal çıktısı)
+- **Belirti:** `npm run dev:all` çalışıyor, ama terminale tekrar tekrar "Failed to resolve import #app-manifest" yazıyordu.
+  Ajan bunu daha önce README'ye "bilinen uyarı" diye yazıp geçmişti; öğrenci çıktıyı paylaşınca kök nedeni düzeltildi.
+- **Düzeltme:** `nuxt.config.ts`'e yalnızca geliştirme modunda ve istemci tarafında çalışan küçük bir Vite eklentisi eklendi.
+
+### 20. Teslim öncesi son denetim (gereksinim belgesi yeniden okundu)
+- **İstem (öğrenci):** hocanın gruptaki açıklamasını iletti (görseller satılan ürün türüne benzemeli) ve belgenin baştan kontrolünü istedi.
+- **Yapılan:** 123 ürün görseli tek sayfada adlarıyla karşılaştırıldı (tür uyuşmazlığı yok); üretim derlemesinde belgenin
+  7. bölümündeki akışlar tarayıcıda koşuldu; `FirebaseAuthService` resmî Auth emülatörüne karşı denendi (kayıt, giriş,
+  hatalı şifre, sıfırlama, çıkış). Firestore emülatörü bu ortama indirilemediği için kurallar **hâlâ denenmedi**.
+- **Bulunan hatalar:** (1) `seed:firebase` ikinci çalıştırmada başarısız olurdu — kurallar sipariş/yorum güncellemeyi
+  yasaklıyor; var olan belgeler artık atlanıyor. (2) Sipariş numarası ve SKU eski mağaza adından kalma `TS` ile başlıyordu → `FS`.
+  (3) Demo hesabın "Değerlendirmelerim" sayfası boştu. (4) `AppDivider` atomu hiçbir yerde kullanılmıyordu.
+  (5) README'deki bazı sayılar (uç nokta, composable, tip) koda göre eskimişti.
+
+### 21. Test ve kalite
 - 132 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
