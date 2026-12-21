@@ -6,15 +6,21 @@ const props = withDefaults(defineProps<{ order: Order, showTimeline?: boolean }>
 const { t, price, date, size } = useLocale()
 // Sipariş satırları kayıt anındaki metni tutar; ekranda seçili dildeki ürün adı/rengi gösterilir
 const localized = useLocalizedProducts(() => props.order.items.map(i => i.productId))
-const itemName = (item: Order['items'][number]) => localized.value.get(item.productId)?.name ?? item.name
+const itemName = (item: Order['items'][number]) => (item.giftCard ? t('giftCard.title') : localized.value.get(item.productId)?.name ?? item.name)
+const itemLink = (item: Order['items'][number]) => (item.giftCard ? '/hediye-karti' : `/urun/${item.slug}`)
+const giftCodes = computed(() => props.order.items.flatMap(i => (i.giftCard ? i.giftCard.codes.map(code => ({ code, amount: i.giftCard!.amount, recipient: i.giftCard!.recipient })) : [])))
 
 const FLOW: OrderStatus[] = ['received', 'preparing', 'shipped', 'delivered']
 const reached = computed(() => new Set(props.order.timeline.map(e => e.status)))
 const eventDate = (s: OrderStatus) => props.order.timeline.find(e => e.status === s)?.date
 
-const paymentText = computed(() => (props.order.payment.method === 'card'
-  ? `${t('order.card', { brand: (props.order.payment.cardBrand ?? 'other').toUpperCase() })} · ${props.order.payment.installments > 1 ? t('order.installments', { n: props.order.payment.installments }) : t('product.single')}`
-  : t('order.transfer')))
+const paymentText = computed(() => {
+  const p = props.order.payment
+  if (p.method === 'card') return `${t('order.card', { brand: (p.cardBrand ?? 'other').toUpperCase() })} · ${p.installments > 1 ? t('order.installments', { n: p.installments }) : t('product.single')}`
+  if (p.method === 'gift-card') return t('order.paymentGiftCard')
+  return t('order.transfer')
+})
+const digitalOnly = computed(() => props.order.items.every(i => i.giftCard))
 </script>
 
 <template>
@@ -31,21 +37,34 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
       <h3>{{ t('order.items') }}</h3>
       <ul class="order-detail__items">
         <li v-for="item in order.items" :key="`${item.productId}-${item.size}-${item.customization?.number ?? ''}`" class="order-detail__item">
-          <NuxtLink :to="`/urun/${item.slug}`" class="order-detail__thumb">
+          <NuxtLink :to="itemLink(item)" class="order-detail__thumb">
             <AppImage :src="item.image" :alt="itemName(item)" :width="60" :height="80" />
           </NuxtLink>
           <div class="order-detail__item-body">
-            <NuxtLink :to="`/urun/${item.slug}`" class="order-detail__name">
+            <NuxtLink :to="itemLink(item)" class="order-detail__name">
               {{ itemName(item) }}
             </NuxtLink>
             <p class="order-detail__meta">
               <span v-if="item.size">{{ t('cart.sizeLabel', { size: size(item.size) }) }} · </span>{{ t('common.piece', { n: item.quantity }) }}
               <span v-if="item.customization"> · {{ t('cart.customizationLabel', { name: item.customization.name, number: item.customization.number }) }}</span>
+              <span v-if="item.giftCard"> · {{ t('cart.giftCardLine', { recipient: item.giftCard.recipient, sender: item.giftCard.sender }) }}</span>
             </p>
           </div>
           <AppPrice :value="item.lineTotal" />
         </li>
       </ul>
+    </section>
+
+    <section v-if="giftCodes.length" class="order-detail__section order-detail__gift">
+      <h3>{{ t('order.giftCardCodes') }}</h3>
+      <ul>
+        <li v-for="g in giftCodes" :key="g.code">
+          <code>{{ g.code }}</code><span>{{ price(g.amount) }} · {{ g.recipient }}</span>
+        </li>
+      </ul>
+      <p class="order-detail__text">
+        {{ t('order.giftCardCodesHint') }}
+      </p>
     </section>
 
     <div class="order-detail__grid">
@@ -64,7 +83,7 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
           {{ paymentText }}
         </p>
         <p class="order-detail__text">
-          {{ t(`order.shippingNames.${order.shippingMethod}`) }}
+          {{ digitalOnly ? t('checkout.digitalDelivery') : t(`order.shippingNames.${order.shippingMethod}`) }}
         </p>
         <p v-if="order.trackingNo" class="order-detail__text">
           {{ t('order.trackingNo') }}: <NuxtLink :to="`/kargo-takip?no=${order.trackingNo}`" class="order-detail__track">{{ order.trackingNo }}</NuxtLink>
@@ -78,6 +97,7 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
           <div v-if="order.totals.couponDiscount"><dt>{{ t('cart.couponDiscount') }} ({{ order.couponCode }})</dt><dd>-{{ price(order.totals.couponDiscount) }}</dd></div>
           <div v-if="order.totals.customizationTotal"><dt>{{ t('cart.customization') }}</dt><dd>{{ price(order.totals.customizationTotal) }}</dd></div>
           <div><dt>{{ t('cart.shipping') }}</dt><dd>{{ order.totals.shipping ? price(order.totals.shipping) : t('common.free') }}</dd></div>
+          <div v-if="order.totals.giftCardPayment"><dt>{{ t('order.giftCardPayment', { code: order.giftCardCode ?? '' }) }}</dt><dd>-{{ price(order.totals.giftCardPayment) }}</dd></div>
           <div class="is-total"><dt>{{ t('cart.total') }}</dt><dd>{{ price(order.totals.total) }}</dd></div>
         </dl>
       </section>
@@ -86,6 +106,9 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
 </template>
 
 <style scoped>
+.order-detail__gift ul { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.order-detail__gift li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.order-detail__gift code { padding: 6px 10px; border-radius: 6px; background: var(--surface-2); font-family: ui-monospace, monospace; font-size: var(--fs-base); letter-spacing: 1px; color: var(--brand-text); user-select: all; }
 .order-detail { display: flex; flex-direction: column; gap: 24px; }
 .order-detail__timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 20px; border-radius: var(--radius); background: var(--surface-2); }
 .order-detail__timeline li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--text-subtle); }

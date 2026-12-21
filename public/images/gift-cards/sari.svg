@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 378" width="600" height="378" role="img" aria-label="Fener Store gift card"><defs><radialGradient id="g" cx="85%" cy="15%" r="90%"><stop offset="0" stop-color="#fff599"/><stop offset=".55" stop-color="#ffed00"/><stop offset="1" stop-color="#f2d400"/></radialGradient></defs><rect width="600" height="378" rx="28" fill="url(#g)"/>
+<g font-family="Arial Black, Arial, sans-serif" font-weight="900">
+<text x="48" y="300" font-size="64" fill="#1d3075">FENER</text>
+<text x="52" y="328" font-size="22" letter-spacing="9" fill="#1d3075">STORE</text>
+</g>
+<g transform="translate(470 54)" fill="none" stroke="#1d3075" stroke-width="6" stroke-linejoin="round"><rect x="0" y="24" width="84" height="62" rx="6"/><rect x="-6" y="10" width="96" height="20" rx="4"/><path d="M42 10v76M42 10c-6-14-30-20-30-4 0 8 18 4 30 4zM42 10c6-14 30-20 30-4 0 8-18 4-30 4z"/></g>
+</svg>

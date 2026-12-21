@@ -30,8 +30,8 @@ useHead({ title: () => t('cart.checkout'), meta: [{ name: 'robots', content: 'no
       <CartSummary :totals="checkout.totals" :coupon-editable="false" :shipping-label="shippingLabel">
         <ul class="checkout__items">
           <li v-for="item in cart.items" :key="item.id">
-            <AppImage :src="item.image" :alt="item.name" :width="44" :height="58" class="checkout__thumb" />
-            <span class="checkout__name">{{ item.name }} <small>× {{ item.quantity }}</small></span>
+            <AppImage :src="item.image" :alt="item.giftCard ? t('giftCard.title') : item.name" :width="44" :height="58" class="checkout__thumb" />
+            <span class="checkout__name">{{ item.giftCard ? t('giftCard.title') : item.name }} <small>× {{ item.quantity }}</small></span>
           </li>
         </ul>
         <NuxtLink to="/sepet" class="checkout__edit">

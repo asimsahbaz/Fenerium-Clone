@@ -10,25 +10,33 @@ const emit = defineEmits<{ remove: [id: string] }>()
 
 const { t, size } = useLocale()
 const lineTotal = computed(() => props.item.price * props.item.quantity)
+// Hediye kartı satırı ürün sayfasına değil hediye kartı sayfasına gider; adı seçili dilde gösterilir
+const link = computed(() => (props.item.giftCard ? '/hediye-karti' : `/urun/${props.item.slug}`))
+const displayName = computed(() => (props.item.giftCard ? t('giftCard.title') : props.item.name))
 </script>
 
 <template>
   <article class="cart-item" :class="{ 'cart-item--compact': compact }">
-    <NuxtLink :to="`/urun/${item.slug}`" class="cart-item__image">
-      <AppImage :src="item.image" :alt="item.name" rounded />
+    <NuxtLink :to="link" class="cart-item__image">
+      <AppImage :src="item.image" :alt="displayName" rounded />
     </NuxtLink>
     <div class="cart-item__body">
       <p class="cart-item__brand">
         {{ item.brandName }}
       </p>
-      <NuxtLink :to="`/urun/${item.slug}`" class="cart-item__name">
-        {{ item.name }}
+      <NuxtLink :to="link" class="cart-item__name">
+        {{ displayName }}
       </NuxtLink>
       <ul class="cart-item__meta">
         <li v-if="item.size">
           {{ t('cart.sizeLabel', { size: size(item.size) }) }}
         </li>
-        <li>{{ t('cart.colorLabel', { color: item.colorName }) }}</li>
+        <li v-if="item.giftCard">
+          {{ t('cart.giftCardLine', { recipient: item.giftCard.recipient, sender: item.giftCard.sender }) }}
+        </li>
+        <li v-else>
+          {{ t('cart.colorLabel', { color: item.colorName }) }}
+        </li>
         <li v-if="item.customization" class="cart-item__custom">
           <AppIcon name="shirt" :size="14" />
           {{ t('cart.customizationLabel', { name: item.customization.name, number: item.customization.number }) }}
@@ -45,7 +53,7 @@ const lineTotal = computed(() => props.item.price * props.item.quantity)
         </div>
       </div>
     </div>
-    <button type="button" class="cart-item__remove" :aria-label="`${t('cart.remove')}: ${item.name}`" @click="emit('remove', item.id)">
+    <button type="button" class="cart-item__remove" :aria-label="`${t('cart.remove')}: ${displayName}`" @click="emit('remove', item.id)">
       <AppIcon name="trash" :size="18" />
     </button>
   </article>

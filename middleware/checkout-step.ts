@@ -9,6 +9,11 @@ export default defineNuxtRouteMiddleware((to) => {
   if ((step === 'kargo' || step === 'odeme-yontemi') && !checkout.addressId) {
     return navigateTo('/odeme/adres')
   }
+  // Yalnızca hediye kartı (dijital ürün) varsa kargo seçimi atlanır
+  if (checkout.digitalOnly) {
+    if (step === 'kargo') return navigateTo('/odeme/odeme-yontemi')
+    return
+  }
   if (step === 'odeme-yontemi' && !checkout.shippingMethod) {
     return navigateTo('/odeme/kargo')
   }

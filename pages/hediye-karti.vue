@@ -1,15 +1,19 @@
 <script setup lang="ts">
-/** Hediye Kartı — SSG. Kart tasarımcısı istemcide çalışır; kart oluşturma simülasyondur (ödeme/kayıt yok). */
+/**
+ * Hediye Kartı — SSG. Kart tasarımcısı istemcide çalışır.
+ * Kart SEPETE eklenir ve normal ödeme akışından geçer; kart kodu ancak ödeme tamamlanınca üretilir ve
+ * sipariş onayı / sipariş detayında gösterilir (bkz. stores/checkout.ts → placeOrder).
+ */
+import type { GiftCardDesign } from '~/types'
+import { GIFT_CARD_AMOUNTS, GIFT_CARD_DESIGNS } from '~/utils/gift-card'
+
 const { t, price, locale } = useLocale()
 const toast = useToast()
+const cart = useCartStore()
+const ui = useUiStore()
 
-const AMOUNTS = [250, 500, 1000, 2500] as const
-const DESIGNS = ['lacivert', 'sari', 'cubuklu'] as const
-type Design = typeof DESIGNS[number]
-
-const design = ref<Design>('lacivert')
+const design = ref<GiftCardDesign>('lacivert')
 const amount = ref<number>(500)
-const code = ref<string | null>(null)
 
 const { values, errors, submitting, validate, touch, reset } = useFormValidation({
   recipient: '',
@@ -21,26 +25,18 @@ const { values, errors, submitting, validate, touch, reset } = useFormValidation
   message: [rules.maxLength(120)],
 })
 
-function randomCode(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  const bytes = new Uint8Array(12)
-  crypto.getRandomValues(bytes)
-  const chars = [...bytes].map(b => alphabet[b % alphabet.length]).join('')
-  return `TRB-${chars.slice(0, 4)}-${chars.slice(4, 8)}-${chars.slice(8, 12)}`
-}
-
-async function submit() {
+function submit() {
   if (!validate()) return
-  submitting.value = true
-  await new Promise(resolve => setTimeout(resolve, 500))
-  code.value = randomCode()
-  submitting.value = false
-  toast.success(t('giftCard.ready'))
-}
-
-function startOver() {
-  code.value = null
+  cart.ensureRestored()
+  const result = cart.addGiftCard({ amount: amount.value, design: design.value, recipient: values.recipient, sender: values.sender, message: values.message })
+  if (!result.ok) {
+    toast.error(t('cart.maxQuantity', { n: 5 }))
+    return
+  }
+  cart.persistLocal()
+  toast.success(t('giftCard.added'))
   reset()
+  ui.openDrawer('miniCart')
 }
 
 usePageSeo({
@@ -82,12 +78,12 @@ usePageSeo({
               {{ t('giftCard.from', { name: values.sender }) }}
             </p>
           </div>
-          <p v-if="code" class="gift-card__code">
-            <span>{{ t('giftCard.code') }}</span><strong>{{ code }}</strong>
-          </p>
         </div>
         <p class="gift__validity">
           <AppIcon name="info" :size="16" />{{ t('giftCard.validity') }}
+        </p>
+        <p class="gift__validity">
+          <AppIcon name="lock" :size="16" />{{ t('giftCard.codeAfterPayment') }}
         </p>
       </section>
 
@@ -95,7 +91,7 @@ usePageSeo({
         <fieldset class="gift__fieldset">
           <legend>{{ t('giftCard.amount') }}</legend>
           <div class="gift__amounts">
-            <AppRadio v-for="a in AMOUNTS" :key="a" v-model="amount" :value="a" name="gift-amount" card :disabled="Boolean(code)">
+            <AppRadio v-for="a in GIFT_CARD_AMOUNTS" :key="a" v-model="amount" :value="a" name="gift-amount" card>
               {{ price(a) }}
             </AppRadio>
           </div>
@@ -103,25 +99,22 @@ usePageSeo({
         <fieldset class="gift__fieldset">
           <legend>{{ t('giftCard.design') }}</legend>
           <div class="gift__designs">
-            <AppRadio v-for="d in DESIGNS" :key="d" v-model="design" :value="d" name="gift-design" card :disabled="Boolean(code)">
+            <AppRadio v-for="d in GIFT_CARD_DESIGNS" :key="d" v-model="design" :value="d" name="gift-design" card>
               <span class="gift__swatch" :class="`gift-card--${d}`" aria-hidden="true" />{{ t(`giftCard.designs.${d}`) }}
             </AppRadio>
           </div>
         </fieldset>
         <FormField id="gift-recipient" v-slot="{ id, invalid, describedby }" :label="t('giftCard.recipient')" :error="errors.recipient" required>
-          <AppInput :id="id" v-model="values.recipient" :maxlength="30" :disabled="Boolean(code)" :invalid="invalid" :aria-describedby="describedby" @blur="touch('recipient')" />
+          <AppInput :id="id" v-model="values.recipient" :maxlength="30" :invalid="invalid" :aria-describedby="describedby" @blur="touch('recipient')" />
         </FormField>
         <FormField id="gift-sender" v-slot="{ id, invalid, describedby }" :label="t('giftCard.sender')" :error="errors.sender" required>
-          <AppInput :id="id" v-model="values.sender" :maxlength="30" :disabled="Boolean(code)" :invalid="invalid" :aria-describedby="describedby" @blur="touch('sender')" />
+          <AppInput :id="id" v-model="values.sender" :maxlength="30" :invalid="invalid" :aria-describedby="describedby" @blur="touch('sender')" />
         </FormField>
         <FormField id="gift-message" v-slot="{ id, invalid, describedby }" :label="`${t('giftCard.message')} (${t('common.optional')})`" :error="errors.message">
           <AppTextarea :id="id" v-model="values.message" :rows="3" :maxlength="120" :invalid="invalid" :aria-describedby="describedby" @blur="touch('message')" />
         </FormField>
-        <AppButton v-if="!code" type="submit" variant="primary" size="lg" block :loading="submitting">
-          {{ t('giftCard.add') }}
-        </AppButton>
-        <AppButton v-else variant="outline" size="lg" block @click="startOver">
-          {{ t('giftCard.newCard') }}
+        <AppButton type="submit" variant="primary" size="lg" block :loading="submitting">
+          <AppIcon name="bag" :size="18" />{{ t('giftCard.add') }} · {{ price(amount) }}
         </AppButton>
       </form>
     </div>
@@ -163,8 +156,6 @@ usePageSeo({
 .gift-card__msg { align-self: flex-start; max-width: 80%; margin-top: 8px; padding: 0 6px; border-radius: 6px; font-size: var(--fs-sm); line-height: 1.5; }
 .gift-card__text { font-style: italic; opacity: .92; word-break: break-word; }
 .gift-card__from { opacity: .85; }
-.gift-card__code { position: absolute; right: 22px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-end; padding: 6px 10px; border-radius: 8px; background: rgb(255 255 255 / .92); color: #1d3075; font-size: 11px; }
-.gift-card__code strong { font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 1px; }
 
 @media (max-width: 1023px) {
   .gift__grid { grid-template-columns: 1fr; }

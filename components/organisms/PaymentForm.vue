@@ -51,7 +51,16 @@ const installmentsModel = computed<number | null>({
   },
 })
 
+/** Tutarın tamamı hediye kartıyla karşılandıysa kart/havale gerekmez */
+const fullyCovered = computed(() => props.total <= 0)
+
 function onSubmit() {
+  if (checkout.placing) return
+  if (fullyCovered.value) {
+    if (!transferForm.validate()) return
+    emit('submit', { method: 'gift-card', cardBrand: null, installments: 1 })
+    return
+  }
   if (method.value === 'card') {
     if (!validate()) return
     emit('submit', { method: 'card', cardBrand: brand.value, installments: values.installments })
@@ -65,6 +74,18 @@ function onSubmit() {
 
 <template>
   <form class="payment" novalidate @submit.prevent="onSubmit">
+    <template v-if="fullyCovered">
+      <p class="payment__transfer">
+        {{ t('checkout.giftCardCovers') }}
+      </p>
+      <AppCheckbox v-model="transferForm.values.accept" :invalid="Boolean(transferForm.errors.accept)">
+        {{ t('checkout.acceptTerms') }}
+      </AppCheckbox>
+      <p v-if="transferForm.errors.accept" class="payment__error" role="alert">
+        {{ t('validation.terms') }}
+      </p>
+    </template>
+    <template v-else>
     <div class="payment__methods" role="radiogroup" :aria-label="t('checkout.paymentTitle')">
       <AppRadio v-model="method" value="card" name="pay-method" card>
         <span class="payment__method"><AppIcon name="credit-card" :size="20" />{{ t('checkout.methodCard') }}</span>
@@ -135,6 +156,7 @@ function onSubmit() {
       <p v-if="transferForm.errors.accept" class="payment__error" role="alert">
         {{ t('validation.terms') }}
       </p>
+    </template>
     </template>
 
     <AppButton type="submit" variant="primary" size="lg" block :loading="checkout.placing">
