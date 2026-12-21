@@ -7,7 +7,13 @@
     "level": 0,
     "description": "Erkek forma, antrenman ve günlük giyim ürünleri.",
     "image": "/images/categories/erkek.svg",
-    "order": 0
+    "order": 0,
+    "i18n": {
+      "en": {
+        "name": "Men",
+        "description": "Men's jerseys, training and casual wear."
+      }
+    }
   },
   {
     "slug": "erkek-futbol",
@@ -17,7 +23,13 @@
     "level": 1,
     "description": "Erkek futbol ürünleri.",
     "image": null,
-    "order": 1
+    "order": 1,
+    "i18n": {
+      "en": {
+        "name": "Football",
+        "description": "Men's football products."
+      }
+    }
   },
   {
     "slug": "erkek-futbol-forma",
@@ -27,7 +39,13 @@
     "level": 2,
     "description": "İç saha, deplasman, üçüncü ve kaleci formaları.",
     "image": null,
-    "order": 2
+    "order": 2,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Home, away, third and goalkeeper jerseys."
+      }
+    }
   },
   {
     "slug": "erkek-futbol-antrenman",
@@ -37,7 +55,13 @@
     "level": 2,
     "description": "Antrenman tişörtü, eşofman ve sweatshirtler.",
     "image": null,
-    "order": 3
+    "order": 3,
+    "i18n": {
+      "en": {
+        "name": "Training",
+        "description": "Training t-shirts, tracksuits and sweatshirts."
+      }
+    }
   },
   {
     "slug": "erkek-basketbol",
@@ -47,7 +71,13 @@
     "level": 1,
     "description": "Erkek basketbol ürünleri.",
     "image": null,
-    "order": 4
+    "order": 4,
+    "i18n": {
+      "en": {
+        "name": "Basketball",
+        "description": "Men's basketball products."
+      }
+    }
   },
   {
     "slug": "erkek-basketbol-forma",
@@ -57,7 +87,13 @@
     "level": 2,
     "description": "Basketbol maç formaları.",
     "image": null,
-    "order": 5
+    "order": 5,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Basketball match jerseys."
+      }
+    }
   },
   {
     "slug": "erkek-voleybol",
@@ -67,7 +103,13 @@
     "level": 1,
     "description": "Erkek voleybol ürünleri.",
     "image": null,
-    "order": 6
+    "order": 6,
+    "i18n": {
+      "en": {
+        "name": "Volleyball",
+        "description": "Men's volleyball products."
+      }
+    }
   },
   {
     "slug": "erkek-voleybol-forma",
@@ -77,7 +119,13 @@
     "level": 2,
     "description": "Voleybol maç formaları.",
     "image": null,
-    "order": 7
+    "order": 7,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Volleyball match jerseys."
+      }
+    }
   },
   {
     "slug": "erkek-giyim",
@@ -87,7 +135,13 @@
     "level": 1,
     "description": "Erkek günlük giyim.",
     "image": null,
-    "order": 8
+    "order": 8,
+    "i18n": {
+      "en": {
+        "name": "Clothing",
+        "description": "Men's casual wear."
+      }
+    }
   },
   {
     "slug": "erkek-giyim-ust-giyim",
@@ -97,7 +151,13 @@
     "level": 2,
     "description": "Tişört, polo, sweatshirt ve kapüşonlular.",
     "image": null,
-    "order": 9
+    "order": 9,
+    "i18n": {
+      "en": {
+        "name": "Tops",
+        "description": "T-shirts, polos, sweatshirts and hoodies."
+      }
+    }
   },
   {
     "slug": "erkek-giyim-alt-giyim",
@@ -107,7 +167,13 @@
     "level": 2,
     "description": "Eşofman altı ve şortlar.",
     "image": null,
-    "order": 10
+    "order": 10,
+    "i18n": {
+      "en": {
+        "name": "Bottoms",
+        "description": "Sweatpants and shorts."
+      }
+    }
   },
   {
     "slug": "erkek-giyim-dis-giyim",
@@ -117,7 +183,13 @@
     "level": 2,
     "description": "Mont, ceket ve yelekler.",
     "image": null,
-    "order": 11
+    "order": 11,
+    "i18n": {
+      "en": {
+        "name": "Outerwear",
+        "description": "Coats, jackets and vests."
+      }
+    }
   },
   {
     "slug": "kadin",
@@ -127,7 +199,13 @@
     "level": 0,
     "description": "Kadın forma ve günlük giyim ürünleri.",
     "image": "/images/categories/kadin.svg",
-    "order": 12
+    "order": 12,
+    "i18n": {
+      "en": {
+        "name": "Women",
+        "description": "Women's jerseys and casual wear."
+      }
+    }
   },
   {
     "slug": "kadin-futbol",
@@ -137,7 +215,13 @@
     "level": 1,
     "description": "Kadın futbol ürünleri.",
     "image": null,
-    "order": 13
+    "order": 13,
+    "i18n": {
+      "en": {
+        "name": "Football",
+        "description": "Women's football products."
+      }
+    }
   },
   {
     "slug": "kadin-futbol-forma",
@@ -147,7 +231,13 @@
     "level": 2,
     "description": "Kadın kesim futbol formaları.",
     "image": null,
-    "order": 14
+    "order": 14,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Women's cut football jerseys."
+      }
+    }
   },
   {
     "slug": "kadin-basketbol",
@@ -157,7 +247,13 @@
     "level": 1,
     "description": "Kadın basketbol ürünleri.",
     "image": null,
-    "order": 15
+    "order": 15,
+    "i18n": {
+      "en": {
+        "name": "Basketball",
+        "description": "Women's basketball products."
+      }
+    }
   },
   {
     "slug": "kadin-basketbol-forma",
@@ -167,7 +263,13 @@
     "level": 2,
     "description": "Kadın basketbol formaları.",
     "image": null,
-    "order": 16
+    "order": 16,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Women's basketball jerseys."
+      }
+    }
   },
   {
     "slug": "kadin-voleybol",
@@ -177,7 +279,13 @@
     "level": 1,
     "description": "Kadın voleybol ürünleri.",
     "image": null,
-    "order": 17
+    "order": 17,
+    "i18n": {
+      "en": {
+        "name": "Volleyball",
+        "description": "Women's volleyball products."
+      }
+    }
   },
   {
     "slug": "kadin-voleybol-forma",
@@ -187,7 +295,13 @@
     "level": 2,
     "description": "Kadın voleybol maç formaları.",
     "image": null,
-    "order": 18
+    "order": 18,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Women's volleyball match jerseys."
+      }
+    }
   },
   {
     "slug": "kadin-giyim",
@@ -197,7 +311,13 @@
     "level": 1,
     "description": "Kadın günlük giyim.",
     "image": null,
-    "order": 19
+    "order": 19,
+    "i18n": {
+      "en": {
+        "name": "Clothing",
+        "description": "Women's casual wear."
+      }
+    }
   },
   {
     "slug": "kadin-giyim-ust-giyim",
@@ -207,7 +327,13 @@
     "level": 2,
     "description": "Tişört, sweatshirt ve kapüşonlular.",
     "image": null,
-    "order": 20
+    "order": 20,
+    "i18n": {
+      "en": {
+        "name": "Tops",
+        "description": "T-shirts, sweatshirts and hoodies."
+      }
+    }
   },
   {
     "slug": "kadin-giyim-alt-giyim",
@@ -217,7 +343,13 @@
     "level": 2,
     "description": "Tayt ve eşofman altları.",
     "image": null,
-    "order": 21
+    "order": 21,
+    "i18n": {
+      "en": {
+        "name": "Bottoms",
+        "description": "Leggings and sweatpants."
+      }
+    }
   },
   {
     "slug": "kadin-giyim-dis-giyim",
@@ -227,7 +359,13 @@
     "level": 2,
     "description": "Ceket ve yelekler.",
     "image": null,
-    "order": 22
+    "order": 22,
+    "i18n": {
+      "en": {
+        "name": "Outerwear",
+        "description": "Jackets and vests."
+      }
+    }
   },
   {
     "slug": "cocuk",
@@ -237,7 +375,13 @@
     "level": 0,
     "description": "Çocuk ve bebek ürünleri.",
     "image": "/images/categories/cocuk.svg",
-    "order": 23
+    "order": 23,
+    "i18n": {
+      "en": {
+        "name": "Kids",
+        "description": "Kids and baby products."
+      }
+    }
   },
   {
     "slug": "cocuk-futbol",
@@ -247,7 +391,13 @@
     "level": 1,
     "description": "Çocuk futbol ürünleri.",
     "image": null,
-    "order": 24
+    "order": 24,
+    "i18n": {
+      "en": {
+        "name": "Football",
+        "description": "Kids football products."
+      }
+    }
   },
   {
     "slug": "cocuk-futbol-forma",
@@ -257,7 +407,13 @@
     "level": 2,
     "description": "Çocuk formaları.",
     "image": null,
-    "order": 25
+    "order": 25,
+    "i18n": {
+      "en": {
+        "name": "Jerseys",
+        "description": "Kids jerseys."
+      }
+    }
   },
   {
     "slug": "cocuk-futbol-antrenman",
@@ -267,7 +423,13 @@
     "level": 2,
     "description": "Çocuk antrenman ürünleri.",
     "image": null,
-    "order": 26
+    "order": 26,
+    "i18n": {
+      "en": {
+        "name": "Training",
+        "description": "Kids training products."
+      }
+    }
   },
   {
     "slug": "cocuk-giyim",
@@ -277,7 +439,13 @@
     "level": 1,
     "description": "Çocuk günlük giyim.",
     "image": null,
-    "order": 27
+    "order": 27,
+    "i18n": {
+      "en": {
+        "name": "Clothing",
+        "description": "Kids casual wear."
+      }
+    }
   },
   {
     "slug": "cocuk-giyim-ust-giyim",
@@ -287,7 +455,13 @@
     "level": 2,
     "description": "Çocuk tişört ve sweatshirtleri.",
     "image": null,
-    "order": 28
+    "order": 28,
+    "i18n": {
+      "en": {
+        "name": "Tops",
+        "description": "Kids t-shirts and sweatshirts."
+      }
+    }
   },
   {
     "slug": "cocuk-giyim-alt-giyim",
@@ -297,7 +471,13 @@
     "level": 2,
     "description": "Çocuk eşofman altları.",
     "image": null,
-    "order": 29
+    "order": 29,
+    "i18n": {
+      "en": {
+        "name": "Bottoms",
+        "description": "Kids sweatpants."
+      }
+    }
   },
   {
     "slug": "cocuk-giyim-dis-giyim",
@@ -307,7 +487,13 @@
     "level": 2,
     "description": "Çocuk montları.",
     "image": null,
-    "order": 30
+    "order": 30,
+    "i18n": {
+      "en": {
+        "name": "Outerwear",
+        "description": "Kids coats."
+      }
+    }
   },
   {
     "slug": "cocuk-giyim-bebek",
@@ -317,7 +503,13 @@
     "level": 2,
     "description": "Bebek zıbın ve setleri.",
     "image": null,
-    "order": 31
+    "order": 31,
+    "i18n": {
+      "en": {
+        "name": "Baby Clothing",
+        "description": "Baby bodysuits and sets."
+      }
+    }
   },
   {
     "slug": "ev-yasam",
@@ -327,7 +519,13 @@
     "level": 0,
     "description": "Ev, mutfak, hobi ve evcil hayvan ürünleri.",
     "image": "/images/categories/ev-yasam.svg",
-    "order": 32
+    "order": 32,
+    "i18n": {
+      "en": {
+        "name": "Home/Living",
+        "description": "Home, kitchen, hobby and pet products."
+      }
+    }
   },
   {
     "slug": "ev-yasam-mutfak",
@@ -337,7 +535,13 @@
     "level": 1,
     "description": "Kupa ve termoslar.",
     "image": null,
-    "order": 33
+    "order": 33,
+    "i18n": {
+      "en": {
+        "name": "Home/Kitchenware",
+        "description": "Mugs and flasks."
+      }
+    }
   },
   {
     "slug": "ev-yasam-ev-tekstili",
@@ -347,7 +551,13 @@
     "level": 1,
     "description": "Kırlent ve havlular.",
     "image": null,
-    "order": 34
+    "order": 34,
+    "i18n": {
+      "en": {
+        "name": "Home Textiles",
+        "description": "Cushions and towels."
+      }
+    }
   },
   {
     "slug": "ev-yasam-hobi",
@@ -357,7 +567,13 @@
     "level": 1,
     "description": "Top ve peluş oyuncaklar.",
     "image": null,
-    "order": 35
+    "order": 35,
+    "i18n": {
+      "en": {
+        "name": "Hobby & Fun",
+        "description": "Balls and plush toys."
+      }
+    }
   },
   {
     "slug": "ev-yasam-kirtasiye",
@@ -367,7 +583,13 @@
     "level": 1,
     "description": "Defter ve kırtasiye ürünleri.",
     "image": null,
-    "order": 36
+    "order": 36,
+    "i18n": {
+      "en": {
+        "name": "Stationery",
+        "description": "Notebooks and stationery."
+      }
+    }
   },
   {
     "slug": "ev-yasam-pet",
@@ -377,7 +599,13 @@
     "level": 1,
     "description": "Patili dostlar için ürünler.",
     "image": null,
-    "order": 37
+    "order": 37,
+    "i18n": {
+      "en": {
+        "name": "Pet Products",
+        "description": "Products for furry friends."
+      }
+    }
   },
   {
     "slug": "aksesuar",
@@ -387,7 +615,13 @@
     "level": 0,
     "description": "Atkı, bere, şapka, çanta ve daha fazlası.",
     "image": "/images/categories/aksesuar.svg",
-    "order": 38
+    "order": 38,
+    "i18n": {
+      "en": {
+        "name": "Accessories",
+        "description": "Scarves, beanies, caps, bags and more."
+      }
+    }
   },
   {
     "slug": "aksesuar-atki-sal",
@@ -397,7 +631,13 @@
     "level": 1,
     "description": "Dokuma ve örme atkılar.",
     "image": null,
-    "order": 39
+    "order": 39,
+    "i18n": {
+      "en": {
+        "name": "Scarves & Shawls",
+        "description": "Woven and knitted scarves."
+      }
+    }
   },
   {
     "slug": "aksesuar-bere-sapka",
@@ -407,7 +647,13 @@
     "level": 1,
     "description": "Bere ve şapkalar.",
     "image": null,
-    "order": 40
+    "order": 40,
+    "i18n": {
+      "en": {
+        "name": "Beanies & Caps",
+        "description": "Beanies and caps."
+      }
+    }
   },
   {
     "slug": "aksesuar-anahtarlik",
@@ -417,7 +663,13 @@
     "level": 1,
     "description": "Metal ve figürlü anahtarlıklar.",
     "image": null,
-    "order": 41
+    "order": 41,
+    "i18n": {
+      "en": {
+        "name": "Keyrings",
+        "description": "Metal and figure keyrings."
+      }
+    }
   },
   {
     "slug": "aksesuar-bileklik-saat",
@@ -427,7 +679,13 @@
     "level": 1,
     "description": "Bileklik ve kol saatleri.",
     "image": null,
-    "order": 42
+    "order": 42,
+    "i18n": {
+      "en": {
+        "name": "Bracelets & Watches",
+        "description": "Bracelets and wristwatches."
+      }
+    }
   },
   {
     "slug": "aksesuar-bayrak",
@@ -437,7 +695,13 @@
     "level": 1,
     "description": "Taraftar bayrakları.",
     "image": null,
-    "order": 43
+    "order": 43,
+    "i18n": {
+      "en": {
+        "name": "Flags & Pins",
+        "description": "Supporter flags."
+      }
+    }
   },
   {
     "slug": "aksesuar-canta",
@@ -447,7 +711,13 @@
     "level": 1,
     "description": "Sırt çantaları.",
     "image": null,
-    "order": 44
+    "order": 44,
+    "i18n": {
+      "en": {
+        "name": "Bags & Wallets",
+        "description": "Backpacks."
+      }
+    }
   },
   {
     "slug": "aksesuar-telefon",
@@ -457,7 +727,13 @@
     "level": 1,
     "description": "Telefon kılıfları.",
     "image": null,
-    "order": 45
+    "order": 45,
+    "i18n": {
+      "en": {
+        "name": "Phone Accessories",
+        "description": "Phone cases."
+      }
+    }
   },
   {
     "slug": "aksesuar-ayakkabi-terlik",
@@ -467,6 +743,12 @@
     "level": 1,
     "description": "Terlikler.",
     "image": null,
-    "order": 46
+    "order": 46,
+    "i18n": {
+      "en": {
+        "name": "Shoes & Slippers",
+        "description": "Slippers."
+      }
+    }
   }
 ]

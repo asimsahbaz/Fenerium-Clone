@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3FA8"/><stop offset="1" stop-color="#0a1650"/></linearGradient></defs>
+<rect width="600" height="760" fill="url(#g)"/>
+<text x="300" y="150" text-anchor="middle" font-family="'Bebas Neue','Arial Narrow',Impact,'Arial Black',sans-serif" font-size="120" fill="#FFFFFF" opacity=".14" letter-spacing="6">BASKETBALL</text>
+<text x="300" y="260" text-anchor="middle" font-family="'Bebas Neue','Arial Narrow',Impact,'Arial Black',sans-serif" font-size="120" fill="#FFFFFF" opacity=".08" letter-spacing="6">BASKETBALL</text>
+<g transform="translate(60 110) scale(.8)"><path d="M226 146 L196 154 Q194 248 166 292 L170 682 L430 682 L434 292 Q406 248 404 154 L374 146 Q300 236 226 146 Z" fill="#FFED00" stroke="#d6c700" stroke-width="3"/><path d="M226 146 Q300 236 374 146" fill="none" stroke="#1D3075" stroke-width="12" stroke-linecap="round"/><path d="M196 154 Q194 248 166 292 M404 154 Q406 248 434 292" fill="none" stroke="#1D3075" stroke-width="10"/><g transform="translate(346 238) scale(1.25)">
+  <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="#1D3075" stroke="#FFED00" stroke-width="2.5"/>
+  <polygon points="0.0,-9.0 2.6,-2.6 9.5,-2.1 4.3,2.4 5.9,9.1 0.0,5.5 -5.9,9.1 -4.3,2.4 -9.5,-2.1 -2.6,-2.6" fill="#FFED00"/>
+</g><g transform="translate(254 238)"><path d="M-15 9 L-6 -9 L0 -9 L-9 9 Z M-3 9 L6 -9 L12 -9 L3 9 Z" fill="#1D3075"/></g><text x="300" y="430" text-anchor="middle" font-family="'Bebas Neue','Arial Narrow',Impact,'Arial Black',sans-serif" font-size="64" font-weight="900" fill="#1D3075">7</text></g>
+<rect y="520" width="600" height="240" fill="url(#g)" opacity=".0"/>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<rect y="460" width="600" height="300" fill="url(#fade)"/>
+</svg>

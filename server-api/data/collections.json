@@ -3,36 +3,72 @@
     "slug": "yildonumu",
     "title": "Yıldönümü Koleksiyonu",
     "to": "/kategori/erkek/giyim/ust-giyim",
-    "image": "/images/collections/yildonumu.svg"
+    "image": "/images/collections/yildonumu.svg",
+    "i18n": {
+      "en": {
+        "title": "Anniversary Collection",
+        "image": "/images/collections/yildonumu.en.svg"
+      }
+    }
   },
   {
     "slug": "antrenman",
     "title": "Antrenman Ürünleri",
     "to": "/kategori/erkek/futbol/antrenman",
-    "image": "/images/collections/antrenman.svg"
+    "image": "/images/collections/antrenman.svg",
+    "i18n": {
+      "en": {
+        "title": "Training Products",
+        "image": "/images/collections/antrenman.en.svg"
+      }
+    }
   },
   {
     "slug": "tribun",
     "title": "Tribün Ürünleri",
     "to": "/marka/tribun-originals",
-    "image": "/images/collections/tribun.svg"
+    "image": "/images/collections/tribun.svg",
+    "i18n": {
+      "en": {
+        "title": "Stand Products",
+        "image": "/images/collections/tribun.en.svg"
+      }
+    }
   },
   {
     "slug": "retro",
     "title": "Retro Koleksiyon",
     "to": "/marka/sari-seri",
-    "image": "/images/collections/retro.svg"
+    "image": "/images/collections/retro.svg",
+    "i18n": {
+      "en": {
+        "title": "Retro Collection",
+        "image": "/images/collections/retro.en.svg"
+      }
+    }
   },
   {
     "slug": "basketbol",
     "title": "Basketbol",
     "to": "/kategori/erkek/basketbol",
-    "image": "/images/collections/basketbol.svg"
+    "image": "/images/collections/basketbol.svg",
+    "i18n": {
+      "en": {
+        "title": "Basketball",
+        "image": "/images/collections/basketbol.en.svg"
+      }
+    }
   },
   {
     "slug": "kis",
     "title": "Kış Aksesuarları",
     "to": "/kategori/aksesuar/bere-sapka",
-    "image": "/images/collections/kis.svg"
+    "image": "/images/collections/kis.svg",
+    "i18n": {
+      "en": {
+        "title": "Winter Accessories",
+        "image": "/images/collections/kis.en.svg"
+      }
+    }
   }
 ]

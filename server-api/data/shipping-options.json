@@ -5,7 +5,14 @@
     "description": "3.500 TL ve üzeri siparişlerde ücretsiz",
     "price": 79.9,
     "freeThreshold": 3500,
-    "estimatedDays": "2-4 iş günü"
+    "estimatedDays": "2-4 iş günü",
+    "i18n": {
+      "en": {
+        "title": "Standard Delivery",
+        "description": "Free for orders of 3,500 TL and above",
+        "estimatedDays": "2-4 business days"
+      }
+    }
   },
   {
     "id": "express",
@@ -13,7 +20,14 @@
     "description": "Ertesi iş günü kapınızda",
     "price": 149.9,
     "freeThreshold": null,
-    "estimatedDays": "1 iş günü"
+    "estimatedDays": "1 iş günü",
+    "i18n": {
+      "en": {
+        "title": "Express Delivery",
+        "description": "At your door the next business day",
+        "estimatedDays": "1 business day"
+      }
+    }
   },
   {
     "id": "store-pickup",
@@ -21,6 +35,13 @@
     "description": "Seçtiğiniz mağazadan ücretsiz teslim alın",
     "price": 0,
     "freeThreshold": null,
-    "estimatedDays": "3-5 iş günü"
+    "estimatedDays": "3-5 iş günü",
+    "i18n": {
+      "en": {
+        "title": "Click & Collect",
+        "description": "Collect for free from the store of your choice",
+        "estimatedDays": "3-5 business days"
+      }
+    }
   }
 ]

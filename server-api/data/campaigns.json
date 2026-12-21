@@ -16,7 +16,20 @@
       "İndirim sepette uygulanır.",
       "Kişiselleştirme (isim/numara) ücreti indirime dahil değildir.",
       "Diğer kupon kodlarıyla birlikte kullanılabilir."
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Jersey Festival",
+        "subtitle": "20% off new season jerseys in your cart",
+        "description": "The discount on the new season home, away and third jerseys is applied automatically in the cart. The personalisation fee is not discounted.",
+        "terms": [
+          "The discount is applied in the cart.",
+          "The personalisation (name/number) fee is not discounted.",
+          "Can be combined with other coupon codes."
+        ],
+        "poster": "/images/campaigns/forma-festivali.en.svg"
+      }
+    }
   },
   {
     "slug": "sezon-indirimi",
@@ -34,7 +47,19 @@
     "terms": [
       "İndirimli fiyatlar ürün sayfasında gösterilir.",
       "Stoklarla sınırlıdır."
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Autumn-Winter Season",
+        "subtitle": "Net 40% off selected textile products",
+        "description": "A net 40% discount on the label price has been applied to selected sweatshirts, hoodies, coats and sweatpants.",
+        "terms": [
+          "Discounted prices are shown on the product page.",
+          "While stocks last."
+        ],
+        "poster": "/images/campaigns/sezon-indirimi.en.svg"
+      }
+    }
   },
   {
     "slug": "sepette-yuzde-40",
@@ -52,7 +77,19 @@
     "terms": [
       "Etiketli ürünlerde geçerlidir.",
       "İndirim sepet özetinde ayrıca gösterilir."
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "40% Off in Cart",
+        "subtitle": "40% off selected scarves, beanies and sweatshirts in your cart",
+        "description": "For products with the \"40% Off in Cart\" label, the discount is applied when the item is added to the cart.",
+        "terms": [
+          "Valid for labelled products.",
+          "The discount is shown separately in the order summary."
+        ],
+        "poster": "/images/campaigns/sepette-yuzde-40.en.svg"
+      }
+    }
   },
   {
     "slug": "hediyelik-3-al-2-ode",
@@ -70,7 +107,19 @@
     "terms": [
       "Her 3 üründe en düşük fiyatlı 1 ürün ücretsizdir.",
       "Farklı ürünler karıştırılabilir."
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Gifts: Buy 3 Pay 2",
+        "subtitle": "The cheapest mug, keyring or stationery item is on us",
+        "description": "When you buy 3 eligible gift items, the lowest-priced item is free.",
+        "terms": [
+          "For every 3 items, the lowest-priced one is free.",
+          "Different products can be mixed."
+        ],
+        "poster": "/images/campaigns/hediyelik-3-al-2-ode.en.svg"
+      }
+    }
   },
   {
     "slug": "outlet",
@@ -87,6 +136,17 @@
     "poster": "/images/campaigns/outlet.svg",
     "terms": [
       "Outlet ürünlerinde değişim yapılabilir, iade süresi 14 gündür."
-    ]
+    ],
+    "i18n": {
+      "en": {
+        "title": "Outlet",
+        "subtitle": "Up to 60% off last season's products",
+        "description": "Jerseys and textiles from past seasons at outlet prices.",
+        "terms": [
+          "Outlet items can be exchanged; the return period is 14 days."
+        ],
+        "poster": "/images/campaigns/outlet.en.svg"
+      }
+    }
   }
 ]

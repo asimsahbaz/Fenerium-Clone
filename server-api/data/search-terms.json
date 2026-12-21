@@ -1,10 +1,22 @@
-[
-  "forma",
-  "çubuklu",
-  "atkı",
-  "sweatshirt",
-  "bere",
-  "kupa",
-  "çocuk forma",
-  "retro"
-]
+{
+  "tr": [
+    "forma",
+    "çubuklu",
+    "atkı",
+    "sweatshirt",
+    "bere",
+    "kupa",
+    "çocuk forma",
+    "retro"
+  ],
+  "en": [
+    "jersey",
+    "striped",
+    "scarf",
+    "sweatshirt",
+    "beanie",
+    "mug",
+    "kids jersey",
+    "retro"
+  ]
+}

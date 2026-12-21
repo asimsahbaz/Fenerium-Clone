@@ -5,7 +5,12 @@
     "number": 1,
     "position": "Kaleci",
     "branch": "futbol",
-    "image": "/images/players/1.svg"
+    "image": "/images/players/1.svg",
+    "i18n": {
+      "en": {
+        "position": "Goalkeeper"
+      }
+    }
   },
   {
     "id": "p4",
@@ -13,7 +18,12 @@
     "number": 4,
     "position": "Defans",
     "branch": "futbol",
-    "image": "/images/players/4.svg"
+    "image": "/images/players/4.svg",
+    "i18n": {
+      "en": {
+        "position": "Defender"
+      }
+    }
   },
   {
     "id": "p8",
@@ -21,7 +31,12 @@
     "number": 8,
     "position": "Orta Saha",
     "branch": "futbol",
-    "image": "/images/players/8.svg"
+    "image": "/images/players/8.svg",
+    "i18n": {
+      "en": {
+        "position": "Midfielder"
+      }
+    }
   },
   {
     "id": "p10",
@@ -29,7 +44,12 @@
     "number": 10,
     "position": "Orta Saha",
     "branch": "futbol",
-    "image": "/images/players/10.svg"
+    "image": "/images/players/10.svg",
+    "i18n": {
+      "en": {
+        "position": "Midfielder"
+      }
+    }
   },
   {
     "id": "p11",
@@ -37,7 +57,12 @@
     "number": 11,
     "position": "Kanat",
     "branch": "futbol",
-    "image": "/images/players/11.svg"
+    "image": "/images/players/11.svg",
+    "i18n": {
+      "en": {
+        "position": "Winger"
+      }
+    }
   },
   {
     "id": "p9",
@@ -45,7 +70,12 @@
     "number": 9,
     "position": "Forvet",
     "branch": "futbol",
-    "image": "/images/players/9.svg"
+    "image": "/images/players/9.svg",
+    "i18n": {
+      "en": {
+        "position": "Forward"
+      }
+    }
   },
   {
     "id": "p23",
@@ -53,7 +83,12 @@
     "number": 23,
     "position": "Guard",
     "branch": "basketbol",
-    "image": "/images/players/23.svg"
+    "image": "/images/players/23.svg",
+    "i18n": {
+      "en": {
+        "position": "Guard"
+      }
+    }
   },
   {
     "id": "p7",
@@ -61,6 +96,11 @@
     "number": 7,
     "position": "Pasör",
     "branch": "voleybol",
-    "image": "/images/players/7.svg"
+    "image": "/images/players/7.svg",
+    "i18n": {
+      "en": {
+        "position": "Setter"
+      }
+    }
   }
 ]

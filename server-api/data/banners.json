@@ -27,7 +27,34 @@
         "price": 2499
       }
     ],
-    "order": 1
+    "order": 1,
+    "i18n": {
+      "en": {
+        "eyebrow": "26/27 SEASON",
+        "title": "STRIPED JERSEYS AND KITS",
+        "highlight": "20% OFF IN CART!",
+        "subtitle": "*See the campaigns page for campaign details.",
+        "ctaLabel": "START SHOPPING",
+        "prices": [
+          {
+            "label": "STRIPED",
+            "sublabel": "ADULT JERSEY",
+            "price": 3999
+          },
+          {
+            "label": "STRIPED",
+            "sublabel": "KIDS JERSEY",
+            "price": 2999
+          },
+          {
+            "label": "STRIPED",
+            "sublabel": "MINI KIT",
+            "price": 2499
+          }
+        ],
+        "image": "/images/hero/forma-cubuklu.svg"
+      }
+    }
   },
   {
     "id": "hero-sezon",
@@ -41,7 +68,18 @@
     "theme": "navy",
     "image": "/images/hero/hoodie-lacivert.svg",
     "prices": [],
-    "order": 2
+    "order": 2,
+    "i18n": {
+      "en": {
+        "eyebrow": "AUTUMN-WINTER SEASON",
+        "title": "ALL TEXTILES",
+        "highlight": "NET 40% OFF",
+        "subtitle": "The season's best prices on sweatshirts, hoodies and coats.",
+        "ctaLabel": "EXPLORE THE COLLECTION",
+        "prices": [],
+        "image": "/images/hero/hoodie-lacivert.svg"
+      }
+    }
   },
   {
     "id": "hero-kisiye-ozel",
@@ -55,7 +93,18 @@
     "theme": "stripes",
     "image": "/images/hero/forma-sirt.svg",
     "prices": [],
-    "order": 3
+    "order": 3,
+    "i18n": {
+      "en": {
+        "eyebrow": "PERSONALISED",
+        "title": "DESIGN",
+        "highlight": "YOUR OWN JERSEY",
+        "subtitle": "Add your name and number; we ship your printed jersey within 3 business days.",
+        "ctaLabel": "DESIGN NOW",
+        "prices": [],
+        "image": "/images/hero/forma-sirt.en.svg"
+      }
+    }
   },
   {
     "id": "hero-outlet",
@@ -69,7 +118,18 @@
     "theme": "yellow",
     "image": "/images/hero/atki.svg",
     "prices": [],
-    "order": 4
+    "order": 4,
+    "i18n": {
+      "en": {
+        "eyebrow": "OUTLET",
+        "title": "UP TO 60%",
+        "highlight": "OFF",
+        "subtitle": "Last season's favourites at outlet prices.",
+        "ctaLabel": "EXPLORE",
+        "prices": [],
+        "image": "/images/hero/atki.svg"
+      }
+    }
   },
   {
     "id": "mid-outlet",
@@ -83,6 +143,17 @@
     "theme": "navy",
     "image": null,
     "prices": [],
-    "order": 1
+    "order": 1,
+    "i18n": {
+      "en": {
+        "eyebrow": "",
+        "title": "OUTLET",
+        "highlight": "SALE",
+        "subtitle": "",
+        "ctaLabel": "EXPLORE",
+        "prices": [],
+        "image": null
+      }
+    }
   }
 ]

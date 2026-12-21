@@ -3,72 +3,156 @@
     "id": "f1",
     "category": "Sipariş",
     "question": "Siparişimi nasıl takip edebilirim?",
-    "answer": "Hesabım > Siparişlerim sayfasından siparişinizin durumunu görebilir, kargoya verilen siparişler için Kargo Takip sayfasına takip numaranızı girebilirsiniz."
+    "answer": "Hesabım > Siparişlerim sayfasından siparişinizin durumunu görebilir, kargoya verilen siparişler için Kargo Takip sayfasına takip numaranızı girebilirsiniz.",
+    "i18n": {
+      "en": {
+        "question": "How can I track my order?",
+        "answer": "You can see your order status under My Account > My Orders. For shipped orders, enter your tracking number on the Order Tracking page.",
+        "category": "Orders"
+      }
+    }
   },
   {
     "id": "f2",
     "category": "Sipariş",
     "question": "Siparişimi iptal edebilir miyim?",
-    "answer": "Siparişiniz \"Hazırlanıyor\" durumuna geçmeden önce Hesabım > Siparişlerim sayfasından iptal talebi oluşturabilirsiniz. (Bu projede iptal işlemi simüle edilir.)"
+    "answer": "Siparişiniz \"Hazırlanıyor\" durumuna geçmeden önce Hesabım > Siparişlerim sayfasından iptal talebi oluşturabilirsiniz. (Bu projede iptal işlemi simüle edilir.)",
+    "i18n": {
+      "en": {
+        "question": "Can I cancel my order?",
+        "answer": "You can request a cancellation under My Account > My Orders before your order moves to \"Preparing\". (Cancellation is simulated in this project.)",
+        "category": "Orders"
+      }
+    }
   },
   {
     "id": "f3",
     "category": "Kargo",
     "question": "Kargo ücreti ne kadar?",
-    "answer": "3.500 TL ve üzeri siparişlerde standart kargo ücretsizdir. Altındaki siparişlerde standart kargo 79,90 TL, hızlı teslimat 149,90 TL'dir."
+    "answer": "3.500 TL ve üzeri siparişlerde standart kargo ücretsizdir. Altındaki siparişlerde standart kargo 79,90 TL, hızlı teslimat 149,90 TL'dir.",
+    "i18n": {
+      "en": {
+        "question": "How much is shipping?",
+        "answer": "Standard shipping is free for orders of 3,500 TL and above. Below that, standard shipping costs 79.90 TL and express delivery 149.90 TL.",
+        "category": "Shipping"
+      }
+    }
   },
   {
     "id": "f4",
     "category": "Kargo",
     "question": "Siparişim kaç günde elime ulaşır?",
-    "answer": "Standart teslimat 2-4 iş günü, hızlı teslimat 1 iş günü sürer. Kişiye özel baskılı ürünler 3 iş günü içinde kargoya verilir."
+    "answer": "Standart teslimat 2-4 iş günü, hızlı teslimat 1 iş günü sürer. Kişiye özel baskılı ürünler 3 iş günü içinde kargoya verilir.",
+    "i18n": {
+      "en": {
+        "question": "How long does delivery take?",
+        "answer": "Standard delivery takes 2-4 business days and express delivery 1 business day. Personalised printed products are shipped within 3 business days.",
+        "category": "Shipping"
+      }
+    }
   },
   {
     "id": "f5",
     "category": "İade ve Değişim",
     "question": "İade süresi kaç gündür?",
-    "answer": "Teslim tarihinden itibaren 14 gün içinde, etiketi sökülmemiş ve kullanılmamış ürünler için iade talebi oluşturabilirsiniz."
+    "answer": "Teslim tarihinden itibaren 14 gün içinde, etiketi sökülmemiş ve kullanılmamış ürünler için iade talebi oluşturabilirsiniz.",
+    "i18n": {
+      "en": {
+        "question": "How long is the return period?",
+        "answer": "You can request a return within 14 days of delivery for unused products with their tags still attached.",
+        "category": "Returns & Exchanges"
+      }
+    }
   },
   {
     "id": "f6",
     "category": "İade ve Değişim",
     "question": "Kişiselleştirilmiş ürünleri iade edebilir miyim?",
-    "answer": "İsim veya numara baskısı yapılmış ürünler size özel üretildiği için iade ve değişim kapsamı dışındadır."
+    "answer": "İsim veya numara baskısı yapılmış ürünler size özel üretildiği için iade ve değişim kapsamı dışındadır.",
+    "i18n": {
+      "en": {
+        "question": "Can I return personalised products?",
+        "answer": "Products printed with a name or number are made especially for you, so they cannot be returned or exchanged.",
+        "category": "Returns & Exchanges"
+      }
+    }
   },
   {
     "id": "f7",
     "category": "Ödeme",
     "question": "Hangi ödeme yöntemlerini kullanabilirim?",
-    "answer": "Kredi kartı, banka kartı ve havale/EFT seçenekleri sunulmaktadır. Bu proje bir demodur; gerçek ödeme alınmaz."
+    "answer": "Kredi kartı, banka kartı ve havale/EFT seçenekleri sunulmaktadır. Bu proje bir demodur; gerçek ödeme alınmaz.",
+    "i18n": {
+      "en": {
+        "question": "Which payment methods can I use?",
+        "answer": "Credit cards, debit cards and bank transfer are available. This project is a demo; no real payment is taken.",
+        "category": "Payment"
+      }
+    }
   },
   {
     "id": "f8",
     "category": "Ödeme",
     "question": "Taksit seçenekleri var mı?",
-    "answer": "Kredi kartlarına 1, 2, 3 ve 6 taksit seçenekleri sunulur. 5.000 TL üzeri alışverişlerde 6 taksit seçeneği aktif olur."
+    "answer": "Kredi kartlarına 1, 2, 3 ve 6 taksit seçenekleri sunulur. 5.000 TL üzeri alışverişlerde 6 taksit seçeneği aktif olur.",
+    "i18n": {
+      "en": {
+        "question": "Are instalments available?",
+        "answer": "1, 2, 3 and 6 instalment options are offered on credit cards. The 6-instalment option is available for purchases over 5,000 TL.",
+        "category": "Payment"
+      }
+    }
   },
   {
     "id": "f9",
     "category": "Üyelik",
     "question": "Şifremi unuttum, ne yapmalıyım?",
-    "answer": "Giriş sayfasındaki \"Şifreni mi unuttun?\" bağlantısından e-posta adresinizi girerek şifre sıfırlama bağlantısı alabilirsiniz."
+    "answer": "Giriş sayfasındaki \"Şifreni mi unuttun?\" bağlantısından e-posta adresinizi girerek şifre sıfırlama bağlantısı alabilirsiniz.",
+    "i18n": {
+      "en": {
+        "question": "I forgot my password. What should I do?",
+        "answer": "Use the \"Forgot your password?\" link on the sign-in page and enter your email address to receive a password reset link.",
+        "category": "Membership"
+      }
+    }
   },
   {
     "id": "f10",
     "category": "Üyelik",
     "question": "Üyelik bilgilerimi nasıl güncellerim?",
-    "answer": "Hesabım > Profilim sayfasından ad, soyad, telefon ve bülten tercihlerinizi güncelleyebilirsiniz."
+    "answer": "Hesabım > Profilim sayfasından ad, soyad, telefon ve bülten tercihlerinizi güncelleyebilirsiniz.",
+    "i18n": {
+      "en": {
+        "question": "How do I update my account details?",
+        "answer": "You can update your name, surname, phone and newsletter preferences under My Account > My Profile.",
+        "category": "Membership"
+      }
+    }
   },
   {
     "id": "f11",
     "category": "Kişiselleştirme",
     "question": "Formaya hangi isim ve numaraları yazdırabilirim?",
-    "answer": "İsim alanına en fazla 12 harf, numara alanına 1 ile 99 arasında bir sayı yazabilirsiniz. Uygunsuz ifadeler içeren baskı talepleri iptal edilir."
+    "answer": "İsim alanına en fazla 12 harf, numara alanına 1 ile 99 arasında bir sayı yazabilirsiniz. Uygunsuz ifadeler içeren baskı talepleri iptal edilir.",
+    "i18n": {
+      "en": {
+        "question": "Which names and numbers can I print on a jersey?",
+        "answer": "You can enter up to 12 letters for the name and a number between 1 and 99. Print requests containing inappropriate words are cancelled.",
+        "category": "Personalisation"
+      }
+    }
   },
   {
     "id": "f12",
     "category": "Kişiselleştirme",
     "question": "Baskı ücreti ne kadar?",
-    "answer": "İsim ve numara baskısı ürün başına 250 TL'dir. Ücret sepet özetinde ayrıca gösterilir."
+    "answer": "İsim ve numara baskısı ürün başına 250 TL'dir. Ücret sepet özetinde ayrıca gösterilir.",
+    "i18n": {
+      "en": {
+        "question": "How much does printing cost?",
+        "answer": "Name and number printing costs 250 TL per product. The fee is shown separately in the order summary.",
+        "category": "Personalisation"
+      }
+    }
   }
 ]

@@ -6,7 +6,13 @@
     "color": "#1D3075",
     "founded": 1998,
     "tagline": "Sahada ve tribünde teknik performans",
-    "description": "Maç ve antrenman formalarının kurgusal teknik sponsoru. Nefes alan kumaşlar ve hafif kesimlerle sezonun tüm formaları bu markada."
+    "description": "Maç ve antrenman formalarının kurgusal teknik sponsoru. Nefes alan kumaşlar ve hafif kesimlerle sezonun tüm formaları bu markada.",
+    "i18n": {
+      "en": {
+        "tagline": "Technical performance on the pitch and in the stands",
+        "description": "The fictional technical sponsor of the match and training kits. All of the season's jerseys, with breathable fabrics and lightweight cuts."
+      }
+    }
   },
   {
     "slug": "tribun-originals",
@@ -15,7 +21,13 @@
     "color": "#24326D",
     "founded": 2010,
     "tagline": "Tribünden sokağa günlük stil",
-    "description": "Taraftar kültüründen ilham alan günlük giyim serisi: sweatshirt, kapüşonlu ve tişörtler."
+    "description": "Taraftar kültüründen ilham alan günlük giyim serisi: sweatshirt, kapüşonlu ve tişörtler.",
+    "i18n": {
+      "en": {
+        "tagline": "Everyday style from the stands to the street",
+        "description": "A casual wear line inspired by supporter culture: sweatshirts, hoodies and t-shirts."
+      }
+    }
   },
   {
     "slug": "lacivert-line",
@@ -24,7 +36,13 @@
     "color": "#1A2552",
     "founded": 2004,
     "tagline": "Zamansız lacivert koleksiyonlar",
-    "description": "Daha şık kesimler ve premium kumaşlar arayanlar için ceket, mont ve polo seçenekleri."
+    "description": "Daha şık kesimler ve premium kumaşlar arayanlar için ceket, mont ve polo seçenekleri.",
+    "i18n": {
+      "en": {
+        "tagline": "Timeless navy collections",
+        "description": "Jackets, coats and polos for those looking for smarter cuts and premium fabrics."
+      }
+    }
   },
   {
     "slug": "sari-seri",
@@ -33,7 +51,13 @@
     "color": "#B8A800",
     "founded": 2015,
     "tagline": "Retro ruh, modern dokunuş",
-    "description": "Eski sezonların tasarımlarından ilham alan retro forma ve aksesuar serisi."
+    "description": "Eski sezonların tasarımlarından ilham alan retro forma ve aksesuar serisi.",
+    "i18n": {
+      "en": {
+        "tagline": "Retro spirit, modern touch",
+        "description": "A retro jersey and accessory series inspired by designs from past seasons."
+      }
+    }
   },
   {
     "slug": "derbi-wear",
@@ -42,7 +66,13 @@
     "color": "#366CE0",
     "founded": 2012,
     "tagline": "Maç günü aksesuarları",
-    "description": "Atkı, bere, bayrak ve şapka gibi maç günü vazgeçilmezleri."
+    "description": "Atkı, bere, bayrak ve şapka gibi maç günü vazgeçilmezleri.",
+    "i18n": {
+      "en": {
+        "tagline": "Match-day accessories",
+        "description": "Match-day essentials such as scarves, beanies, flags and caps."
+      }
+    }
   },
   {
     "slug": "minik-taraftar",
@@ -51,7 +81,13 @@
     "color": "#E0A800",
     "founded": 2016,
     "tagline": "Küçük taraftarlar için büyük sevgi",
-    "description": "Bebek ve çocuklar için rahat, dayanıklı ve renkli ürünler."
+    "description": "Bebek ve çocuklar için rahat, dayanıklı ve renkli ürünler.",
+    "i18n": {
+      "en": {
+        "tagline": "Big love for little supporters",
+        "description": "Comfortable, durable and colourful products for babies and kids."
+      }
+    }
   },
   {
     "slug": "kupa-home",
@@ -60,7 +96,13 @@
     "color": "#4B5B8F",
     "founded": 2018,
     "tagline": "Evin her köşesinde renkler",
-    "description": "Kupa, kırlent, havlu ve dekorasyon ürünleriyle evinize taraftar dokunuşu."
+    "description": "Kupa, kırlent, havlu ve dekorasyon ürünleriyle evinize taraftar dokunuşu.",
+    "i18n": {
+      "en": {
+        "tagline": "Colour in every corner of your home",
+        "description": "A supporter touch for your home with mugs, cushions, towels and decoration."
+      }
+    }
   },
   {
     "slug": "stadyum-gear",
@@ -69,7 +111,13 @@
     "color": "#2B2E3A",
     "founded": 2014,
     "tagline": "Her gün yanında",
-    "description": "Çanta, telefon kılıfı, saat ve günlük aksesuarlar."
+    "description": "Çanta, telefon kılıfı, saat ve günlük aksesuarlar.",
+    "i18n": {
+      "en": {
+        "tagline": "With you every day",
+        "description": "Bags, phone cases, watches and everyday accessories."
+      }
+    }
   },
   {
     "slug": "patifan",
@@ -78,6 +126,12 @@
     "color": "#C4843E",
     "founded": 2020,
     "tagline": "Patili dostlar da taraftar",
-    "description": "Kedi ve köpekler için bandana, tasma ve oyuncaklar."
+    "description": "Kedi ve köpekler için bandana, tasma ve oyuncaklar.",
+    "i18n": {
+      "en": {
+        "tagline": "Pets are supporters too",
+        "description": "Bandanas, collars and toys for cats and dogs."
+      }
+    }
   }
 ]

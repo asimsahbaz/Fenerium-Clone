@@ -14,6 +14,7 @@ import type {
 } from '../../types'
 import { COLORS } from './catalog'
 import type { Random } from './random'
+import { BADGE_EN, CARE_APPAREL_EN, CARE_OTHER_EN, COLOR_EN, FIT_EN, KIND_TEXT_EN, MATERIAL_EN, PRODUCT_NAME_EN, need } from './en'
 import { slugify } from './random'
 
 type SizeSet = 'adult' | 'women' | 'kids' | 'baby' | 'slipper' | 'std'
@@ -193,8 +194,11 @@ export interface GeneratedImageJob {
   number?: string
 }
 
+/** Ürün + İngilizce karşılıkları (API `?lang=en` için) */
+export type LocalizedProduct = Product & { i18n: { en: Partial<Product> } }
+
 export function generateProducts(rand: Random, campaigns: Campaign[], brands: Array<{ slug: string, name: string }>, categoryPaths: Map<string, string>) {
-  const products: Product[] = []
+  const products: LocalizedProduct[] = []
   const imageJobs: GeneratedImageJob[] = []
   const campaignBySlug = new Map(campaigns.map(c => [c.slug, c]))
   const brandName = (slug: string) => brands.find(b => b.slug === slug)?.name ?? slug
@@ -202,7 +206,7 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
 
   TEMPLATES.forEach((tpl, tplIndex) => {
     const groupId = `g${String(tplIndex + 1).padStart(3, '0')}`
-    const groupProducts: Product[] = []
+    const groupProducts: LocalizedProduct[] = []
 
     tpl.colors.forEach((colorCode) => {
       const color = COLORS[colorCode]
@@ -212,6 +216,9 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
         ? `${colorCode === 'cubuklu' ? 'Sarı Lacivert Çubuklu' : color.name} ${tpl.name}`
         : tpl.name
       const slug = `${slugify(name)}-${id}`
+      const colorEn = need(COLOR_EN, colorCode, 'renk')
+      const baseEn = need(PRODUCT_NAME_EN, tpl.name, 'ürün adı')
+      const nameEn = tpl.colorInName ? `${colorEn} ${baseEn}` : baseEn
 
       const tplCampaigns = (tpl.campaigns ?? []).map(s => campaignBySlug.get(s)).filter((c): c is Campaign => Boolean(c))
       const listing = tpl.listingDiscount ?? 0
@@ -222,11 +229,27 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
       const cartDiscountRate = cartDiscount ? cartDiscount.rate : 0
 
       const badges: ProductBadge[] = []
-      if (cartDiscount) badges.push({ type: 'cart-discount', label: `Sepette %${Math.round(cartDiscount.rate * 100)} İndirim` })
-      if (tplCampaigns.some(c => c.type === 'buy-x-pay-y')) badges.push({ type: 'cart-discount', label: '3 Al 2 Öde' })
-      if (tpl.ageDays <= 10 && listing === 0) badges.push({ type: 'new', label: 'Yeni' })
-      if (tpl.tags?.includes('online-exclusive')) badges.push({ type: 'online-exclusive', label: 'Online\'a Özel' })
-      if (tpl.customizable && badges.length < 2) badges.push({ type: 'customizable', label: 'Kişiselleştirilebilir' })
+      const badgesEn: ProductBadge[] = []
+      if (cartDiscount) {
+        badges.push({ type: 'cart-discount', label: `Sepette %${Math.round(cartDiscount.rate * 100)} İndirim` })
+        badgesEn.push({ type: 'cart-discount', label: BADGE_EN.cartDiscount(Math.round(cartDiscount.rate * 100)) })
+      }
+      if (tplCampaigns.some(c => c.type === 'buy-x-pay-y')) {
+        badges.push({ type: 'cart-discount', label: '3 Al 2 Öde' })
+        badgesEn.push({ type: 'cart-discount', label: BADGE_EN.buyXPayY })
+      }
+      if (tpl.ageDays <= 10 && listing === 0) {
+        badges.push({ type: 'new', label: 'Yeni' })
+        badgesEn.push({ type: 'new', label: BADGE_EN.new })
+      }
+      if (tpl.tags?.includes('online-exclusive')) {
+        badges.push({ type: 'online-exclusive', label: 'Online\'a Özel' })
+        badgesEn.push({ type: 'online-exclusive', label: BADGE_EN.onlineExclusive })
+      }
+      if (tpl.customizable && badges.length < 2) {
+        badges.push({ type: 'customizable', label: 'Kişiselleştirilebilir' })
+        badgesEn.push({ type: 'customizable', label: BADGE_EN.customizable })
+      }
 
       const sizes: SizeStock[] = SIZE_SETS[tpl.sizes].map(size => ({
         size,
@@ -251,7 +274,17 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
       const tags: ProductTag[] = [...(tpl.tags ?? [])]
       if (tpl.ageDays <= 10 && !tags.includes('new')) tags.push('new')
 
-      const product: Product = {
+      const textEn = KIND_TEXT_EN[tpl.kind]
+      const hasModel = isApparel && tpl.gender !== 'cocuk'
+      // Rastgele sayı çekme sırası önceki sürümle aynı tutulur (üretilen stok/puan değerleri değişmesin)
+      const favoriteCount = Math.round(popularity * 420 + rand.int(0, 60))
+      const salesCount = Math.round(popularity * 950 + rand.int(0, 120))
+      const modelSize = hasModel ? rand.pick(['S', 'M', 'L']) : ''
+      const modelHeight = hasModel ? rand.pick(['1,78', '1,82', '1,85', '1,88']) : ''
+      const createdAt = new Date(now - tpl.ageDays * 86400000 - rand.int(0, 86400000)).toISOString()
+      const colorOptionEn = { ...color, name: colorEn }
+
+      const product: LocalizedProduct = {
         id,
         slug,
         name,
@@ -289,20 +322,37 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
         groupId,
         tags,
         campaignSlugs: tpl.campaigns ?? [],
-        favoriteCount: Math.round(popularity * 420 + rand.int(0, 60)),
-        salesCount: Math.round(popularity * 950 + rand.int(0, 120)),
-        modelInfo: isApparel && tpl.gender !== 'cocuk'
-          ? `Modelin bedeni ${rand.pick(['S', 'M', 'L'])}, boyu ${rand.pick(['1,78', '1,82', '1,85', '1,88'])} m`
-          : null,
-        createdAt: new Date(now - tpl.ageDays * 86400000 - rand.int(0, 86400000)).toISOString(),
+        favoriteCount,
+        salesCount,
+        modelInfo: hasModel ? `Modelin bedeni ${modelSize}, boyu ${modelHeight} m` : null,
+        createdAt,
+        i18n: {
+          en: {
+            name: nameEn,
+            badges: badgesEn.slice(0, 2),
+            color: colorOptionEn,
+            description: `${textEn.intro} Offered in ${colorEn}, this ${textEn.type} is part of the ${brandName(tpl.brand)} collection.${tpl.customizable ? ' You can personalise it with a name and number on the product page.' : ''}`,
+            features: [
+              `Fabric / material: ${need(MATERIAL_EN, tpl.material, 'malzeme')}`,
+              ...(tpl.fit ? [`Fit: ${need(FIT_EN, tpl.fit, 'kalıp')}`] : []),
+              `Colour: ${colorEn}`,
+              'Product code and stock information are sample data.',
+            ],
+            care: isApparel ? CARE_APPAREL_EN : CARE_OTHER_EN,
+            images: imgs.map((src, i) => ({ src, alt: `${nameEn} - image ${i + 1}` })),
+            modelInfo: hasModel ? `Model is wearing size ${modelSize}, height ${modelHeight.replace(',', '.')} m` : null,
+          },
+        },
       }
       groupProducts.push(product)
       products.push(product)
     })
 
     const variants: ColorVariant[] = groupProducts.map(p => ({ slug: p.slug, color: p.color, image: p.image }))
+    const variantsEn: ColorVariant[] = groupProducts.map(p => ({ slug: p.slug, color: p.i18n.en.color ?? p.color, image: p.image }))
     groupProducts.forEach((p) => {
       p.colorVariants = variants
+      p.i18n.en.colorVariants = variantsEn
     })
   })
 

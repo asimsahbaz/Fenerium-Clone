@@ -9,7 +9,13 @@
     "hours": "10:00 - 22:00",
     "type": "magaza",
     "mapX": 18.1,
-    "mapY": 19.6
+    "mapY": 19.6,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 22:00",
+        "address": "Örnek Cad. No: 12"
+      }
+    }
   },
   {
     "id": "s2",
@@ -21,7 +27,13 @@
     "hours": "Maç günleri 09:00 - 23:00",
     "type": "stadyum",
     "mapX": 18.2,
-    "mapY": 19.7
+    "mapY": 19.7,
+    "i18n": {
+      "en": {
+        "hours": "Match days 09:00 - 23:00",
+        "address": "Stadyum Sok. No: 1 (Gate 3)"
+      }
+    }
   },
   {
     "id": "s3",
@@ -33,7 +45,13 @@
     "hours": "10:00 - 22:00",
     "type": "avm",
     "mapX": 18.6,
-    "mapY": 19.6
+    "mapY": 19.6,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 22:00",
+        "address": "Deneme Mall, Floor 2"
+      }
+    }
   },
   {
     "id": "s4",
@@ -45,7 +63,13 @@
     "hours": "10:00 - 21:00",
     "type": "magaza",
     "mapX": 37.7,
-    "mapY": 35.4
+    "mapY": 35.4,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 21:00",
+        "address": "Temsili Bulvarı No: 45"
+      }
+    }
   },
   {
     "id": "s5",
@@ -57,7 +81,13 @@
     "hours": "10:00 - 21:00",
     "type": "magaza",
     "mapX": 8.4,
-    "mapY": 57.9
+    "mapY": 57.9,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 21:00",
+        "address": "Kordon Örnek Sok. No: 8"
+      }
+    }
   },
   {
     "id": "s6",
@@ -69,7 +99,13 @@
     "hours": "10:00 - 22:00",
     "type": "avm",
     "mapX": 17.7,
-    "mapY": 31.2
+    "mapY": 31.2,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 22:00",
+        "address": "Örnek Mall, Floor 1"
+      }
+    }
   },
   {
     "id": "s7",
@@ -81,7 +117,13 @@
     "hours": "10:00 - 22:00",
     "type": "magaza",
     "mapX": 26.7,
-    "mapY": 80.7
+    "mapY": 80.7,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 22:00",
+        "address": "Sahil Örnek Cad. No: 21"
+      }
+    }
   },
   {
     "id": "s8",
@@ -93,7 +135,13 @@
     "hours": "10:00 - 21:00",
     "type": "magaza",
     "mapX": 72.9,
-    "mapY": 19.4
+    "mapY": 19.4,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 21:00",
+        "address": "Meydan Örnek Sok. No: 3"
+      }
+    }
   },
   {
     "id": "s9",
@@ -105,7 +153,13 @@
     "hours": "10:00 - 22:00",
     "type": "avm",
     "mapX": 25.7,
-    "mapY": 37.6
+    "mapY": 37.6,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 22:00",
+        "address": "Deneme Mall, Ground Floor"
+      }
+    }
   },
   {
     "id": "s10",
@@ -117,6 +171,12 @@
     "hours": "10:00 - 21:00",
     "type": "magaza",
     "mapX": 50.4,
-    "mapY": 79.1
+    "mapY": 79.1,
+    "i18n": {
+      "en": {
+        "hours": "10:00 - 21:00",
+        "address": "Örnek Bulvarı No: 77"
+      }
+    }
   }
 ]
