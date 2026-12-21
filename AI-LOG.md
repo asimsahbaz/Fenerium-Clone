@@ -105,7 +105,18 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 - 404 sayfası ilk hâlinde hedef sitenin cümlesine çok yakın bir metin içeriyordu; özgün bir cümleyle değiştirildi.
   Bilgilendirme sayfalarının tüm metinleri bu proje için yazıldı ve "örnek içeriktir" notu taşıyor.
 
-### 16. Test ve kalite
+### 16. Son tarama: bozuk hata sayfası ve bir hidrasyon uyuşmazlığı
+- **Yöntem:** Üretim derlemesinde 36 rota (giriş gerektirenler dahil) tarayıcıyla tek tek açıldı, HTTP durum kodları ve
+  konsol çıktısı toplandı; ayrıca sayfalar aşağı kaydırılarak gecikmeli hydrate edilen bölümler de tetiklendi.
+- **Hata 1:** Olmayan bir ürün (`/urun/olmayan-urun`) tarayıcıda açılmıyordu. Nuxt hata sayfasını iç bir istekle
+  (`/__nuxt_error`) üretip metin olarak kopyalıyor; sıkıştırma eklentisi bu iç yanıtı da sıkıştırdığı için gövde bozuluyordu.
+  Düzeltme: hata render'ı sıkıştırılmıyor. Ayrıca Türkçe karakterli `statusMessage` HTTP durum satırını bozuyordu →
+  durum satırı ASCII (`Not Found`), Türkçe açıklama `message` alanında.
+- **Hata 2:** `/kisiye-ozel`'de "Hydration completed but contains mismatches". Geliştirme modunda ayrıntı okundu:
+  yalnızca istemcide yüklenen forma listesi, hidrasyon sırasında "Yükleniyor..." yazısı gösterirken sunucu "Forma seçin"
+  yazmıştı. Düzeltme: yer tutucu, bileşen tarayıcıya bağlandıktan (`onMounted`) sonra değişiyor.
+
+### 17. Test ve kalite
 - 115 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
