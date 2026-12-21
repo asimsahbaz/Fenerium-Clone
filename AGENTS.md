@@ -42,6 +42,10 @@ Klasörler: `components/atoms`, `components/molecules`, `components/organisms`, 
 - Bir molecule'ün içine başka bir molecule gerekiyorsa **slot** ile dışarıdan verilir
   (ör. `CartItem` içindeki `QuantitySelector`, organism tarafından slot'a konur).
 - Bileşenler `pathPrefix: false` ile kaydedilir; isimler benzersiz olmalıdır.
+- **İstisna (tüm katmanlar):** `useLocale()` (i18n çeviri + fiyat/tarih biçimi) her katmanda kullanılabilir;
+  store veya ağ erişimi yapmaz, yalnızca dil durumunu okur (ör. `AppPrice` fiyatı dile göre yazar).
+- Ekranın altında kalan ağır bölümler `Lazy` önekiyle ve `hydrate-on-visible` / `hydrate-on-interaction`
+  ile yerleştirilir (gecikmeli hydration). Global pencereler `GlobalOverlays` içinde ilk açıldıklarında yüklenir.
 
 ## 4. İsimlendirme
 
@@ -60,6 +64,15 @@ Klasörler: `components/atoms`, `components/molecules`, `components/organisms`, 
 - API yanıtları `ApiResponse<T>` ile tiplenir; `useApi()` bu tipi döndürür.
 - Bileşen prop'ları `defineProps<{...}>()` ile, emit'ler `defineEmits<{...}>()` ile tiplenir.
 - `as` ile zorla tip dönüştürme yalnızca gerekçe yorumuyla yapılır.
+
+## 5.1 CSS kuralları (gerçek hatalardan çıkarıldı)
+
+- Scoped stilde **`:global(html.dark) .x` yazılmaz** — Vue `.x` kısmını atar ve kural `html.dark` için derlenir
+  (karanlık temada tüm sayfa gizlenmişti). Doğrusu: `html.dark .x { ... }`. `tests/unit/scoped-styles.test.ts` bunu denetler.
+- Atomların kök kuralları `:where(.kok-sinif)` ile yazılır: üst bileşenin verdiği sınıf (konum, genişlik) CSS
+  dosyalarının yüklenme sırasından bağımsız olarak kazanır.
+- Kaydırmalı listelerde (`scroll-snap`) iç boşluk varsa `scroll-padding` de verilir; aksi hâlde tarayıcı ilk
+  yüklemede kendiliğinden kaydırır ve Lighthouse LCP'yi ölçemez.
 
 ## 6. Render stratejisi
 
@@ -89,7 +102,8 @@ Her anlamlı değişiklikten sonra ajan şunları çalıştırır ve hatasız ol
 npm run lint        # ESLint (no-explicit-any dahil)
 npm run typecheck   # vue-tsc + server tsc
 npm run test        # Vitest
-npm run build       # nuxt build
+npm run build       # nuxt build (API'yi otomatik başlatır)
+npm run generate    # nuxt generate (statik çıktı)
 ```
 
 Her oturumun önemli istemleri ve yapılan düzeltmeler `AI-LOG.md` dosyasına işlenir.
