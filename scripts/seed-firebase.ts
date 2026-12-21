@@ -13,7 +13,7 @@ import { existsSync } from 'node:fs'
 import { FirebaseError, initializeApp } from 'firebase/app'
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, signOut, updateProfile } from 'firebase/auth'
 import type { User } from 'firebase/auth'
-import { connectFirestoreEmulator, doc, getFirestore, writeBatch } from 'firebase/firestore'
+import { collection, connectFirestoreEmulator, doc, getDocs, getFirestore, query, where, writeBatch } from 'firebase/firestore'
 import { demoAddresses, demoOrders, demoProfile, demoReviews } from '../services/seed'
 
 if (existsSync('.env')) process.loadEnvFile('.env')
@@ -71,12 +71,21 @@ async function getOrCreateUser(): Promise<{ user: User, created: boolean }> {
   }
 }
 
+/** Kullanıcının koleksiyondaki mevcut belge kimlikleri (kurallar yalnızca kendi belgelerini sorgulatır) */
+async function ownDocIds(name: string, uid: string): Promise<Set<string>> {
+  const snap = await getDocs(query(collection(db, name), where('userId', '==', uid)))
+  return new Set(snap.docs.map(d => d.id))
+}
+
 async function main() {
   console.info(`→ Hedef: ${useEmulator ? 'Firebase emülatörü' : `Firebase projesi "${config.projectId}"`}`)
   const { user, created } = await getOrCreateUser()
   await updateProfile(user, { displayName: `${firstName} ${lastName}` })
   const uid = user.uid
   console.info(`✔ Test kullanıcısı ${created ? 'oluşturuldu' : 'zaten vardı, giriş yapıldı'}: ${email} (uid: ${uid})`)
+
+  // Kurallar sipariş ve yorum GÜNCELLEMEYİ yasaklar; betik tekrar çalıştırılırsa var olanlar atlanır
+  const [existingOrders, existingReviews] = await Promise.all([ownDocIds('orders', uid), ownDocIds('reviews', uid)])
 
   const batch = writeBatch(db)
   const now = new Date().toISOString()
@@ -89,6 +98,7 @@ async function main() {
 
   // Kurallar gereği istemciden yalnızca "sipariş alındı" durumunda sipariş oluşturulabilir
   for (const { id, ...order } of demoOrders(uid)) {
+    if (existingOrders.has(`${uid}_${id}`)) continue
     const first = order.timeline[0]
     batch.set(doc(db, 'orders', `${uid}_${id}`), {
       ...order,
@@ -100,6 +110,7 @@ async function main() {
 
   // Yorumlar: kurallar gereği yalnızca bu kullanıcı adına yazılabilir
   for (const { id, ...review } of demoReviews().slice(0, 2)) {
+    if (existingReviews.has(`${uid}_${id}`)) continue
     batch.set(doc(db, 'reviews', `${uid}_${id}`), { ...review, userId: uid, userName: `${firstName} ${lastName.charAt(0)}.` })
   }
 
@@ -107,7 +118,7 @@ async function main() {
   batch.set(doc(db, 'carts', uid), { userId: uid, items: [], updatedAt: now })
 
   await batch.commit()
-  console.info('✔ users, addresses (2), orders (2), reviews (2), favorites ve carts belgeleri yazıldı.')
+  console.info('✔ users, addresses (2), orders (2), reviews (2), favorites ve carts belgeleri hazır.')
   await signOut(auth)
 }
 

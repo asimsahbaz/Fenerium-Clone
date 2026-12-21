@@ -98,6 +98,8 @@ function fillDemo() {
       {{ t('auth.submitLogin') }}
     </AppButton>
 
+    <AppDivider :spacing="4" />
+
     <p class="auth-form__switch">
       {{ t('auth.notMember') }}
       <button type="button" class="auth-form__link auth-form__link--strong" @click="emit('register')">
@@ -137,5 +139,5 @@ function fillDemo() {
 .auth-form__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .auth-form__link { padding: 0; border: 0; background: none; font-size: var(--fs-sm); color: var(--text-2); text-decoration: underline; }
 .auth-form__link--strong { font-weight: 500; color: var(--badge); text-decoration: none; }
-.auth-form__switch { padding-top: 16px; border-top: 1px solid var(--border-soft); text-align: center; font-size: var(--fs-sm); }
+.auth-form__switch { text-align: center; font-size: var(--fs-sm); }
 </style>

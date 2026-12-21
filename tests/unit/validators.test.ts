@@ -96,10 +96,10 @@ describe('ürün ve kargo doğrulama', () => {
     expect(isJerseyName('ÇOKUZUNBİRİSİM')).toBe(false)
   })
 
-  it('takip numarası TS + 10 rakam', () => {
-    expect(isTrackingNo('TS2612200001')).toBe(true)
-    expect(isTrackingNo('ts2612200001')).toBe(true)
-    expect(isTrackingNo('TS26122')).toBe(false)
+  it('takip numarası FS + 10 rakam', () => {
+    expect(isTrackingNo('FS2612200001')).toBe(true)
+    expect(isTrackingNo('fs2612200001')).toBe(true)
+    expect(isTrackingNo('FS26122')).toBe(false)
   })
 })
 

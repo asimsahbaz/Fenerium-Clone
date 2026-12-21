@@ -155,13 +155,13 @@ contentRouter.get('/coupons/:code', (req, res) => {
 
 /**
  * GET /api/shipments/:trackingNo — SİMÜLE kargo takibi.
- * Takip numarası "TS" + 10 rakam olmalıdır. Durum, numaradan deterministik üretilir.
+ * Takip numarası "FS" + 10 rakam olmalıdır. Durum, numaradan deterministik üretilir.
  */
 contentRouter.get('/shipments/:trackingNo', (req, res) => {
   const trackingNo = req.params.trackingNo.toUpperCase()
-  if (!/^TS\d{10}$/.test(trackingNo)) {
+  if (!/^FS\d{10}$/.test(trackingNo)) {
     const r = new ParamReader({})
-    r.addError('trackingNo', 'Takip numarası TS ile başlayan 12 karakter olmalı (ör. TS2612200001)')
+    r.addError('trackingNo', 'Takip numarası FS ile başlayan 12 karakter olmalı (ör. FS2612200001)')
     r.assertValid()
   }
   const digits = trackingNo.slice(2).split('').map(Number)

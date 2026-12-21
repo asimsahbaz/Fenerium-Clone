@@ -32,7 +32,7 @@ interface LocalAccount {
 }
 
 interface LocalDb {
-  version: 1
+  version: 2
   accounts: LocalAccount[]
   profiles: Record<string, UserProfile>
   carts: Record<string, CartItem[]>
@@ -59,21 +59,21 @@ async function hashPassword(password: string, salt: string): Promise<string> {
 }
 
 function isLocalDb(value: unknown): value is LocalDb {
-  return typeof value === 'object' && value !== null && 'version' in value && value.version === 1 && 'accounts' in value
+  return typeof value === 'object' && value !== null && 'version' in value && value.version === 2 && 'accounts' in value
 }
 
 async function createSeedDb(): Promise<LocalDb> {
   const uid = 'demo-user'
   const salt = 'demo-salt'
   return {
-    version: 1,
+    version: 2,
     accounts: [{ uid, email: DEMO_USER.email, displayName: `${DEMO_USER.firstName} ${DEMO_USER.lastName}`, salt, passwordHash: await hashPassword(DEMO_USER.password, salt) }],
     profiles: { [uid]: demoProfile(uid) },
     carts: {},
     favorites: { [uid]: ['p001', 'p072'] },
     addresses: demoAddresses(uid),
     orders: demoOrders(uid),
-    reviews: demoReviews(),
+    reviews: demoReviews(uid),
   }
 }
 

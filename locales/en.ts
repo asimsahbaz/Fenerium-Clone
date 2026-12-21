@@ -549,7 +549,7 @@ export const en: Messages = {
   tracking: {
     title: 'Track Shipment',
     description: 'Enter the tracking number from your order confirmation or order details.',
-    placeholder: 'Tracking number (e.g. TS2612200001)',
+    placeholder: 'Tracking number (e.g. FS2612200001)',
     submit: 'Track',
     carrier: 'Carrier',
     estimated: 'Estimated delivery',

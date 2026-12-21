@@ -550,7 +550,7 @@ export const tr = {
   tracking: {
     title: 'Kargo Takip',
     description: 'Sipariş onay e-postanızdaki veya sipariş detayınızdaki takip numarasını girin.',
-    placeholder: 'Takip numarası (ör. TS2612200001)',
+    placeholder: 'Takip numarası (ör. FS2612200001)',
     submit: 'Sorgula',
     carrier: 'Kargo firması',
     estimated: 'Tahmini teslimat',

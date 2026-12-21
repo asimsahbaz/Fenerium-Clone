@@ -59,7 +59,7 @@ export function demoOrders(uid: string): Order[] {
   return [
     {
       id: 'demo-order-1',
-      orderNumber: 'TS2612010001',
+      orderNumber: 'FS2612010001',
       userId: uid,
       items: o1Items,
       shippingAddress: address,
@@ -74,12 +74,12 @@ export function demoOrders(uid: string): Order[] {
         { status: 'shipped', date: iso(17), note: 'Kargoya verildi.' },
         { status: 'delivered', date: iso(15), note: 'Teslim edildi.' },
       ],
-      trackingNo: 'TS2612010001',
+      trackingNo: 'FS2612010001',
       createdAt: iso(19),
     },
     {
       id: 'demo-order-2',
-      orderNumber: 'TS2612180002',
+      orderNumber: 'FS2612180002',
       userId: uid,
       items: o2Items,
       shippingAddress: address,
@@ -93,13 +93,14 @@ export function demoOrders(uid: string): Order[] {
         { status: 'preparing', date: iso(2), note: 'Ürünler hazırlanıyor.' },
         { status: 'shipped', date: iso(1), note: 'Kargoya verildi.' },
       ],
-      trackingNo: 'TS2612180002',
+      trackingNo: 'FS2612180002',
       createdAt: iso(2),
     },
   ]
 }
 
-export function demoReviews(): Review[] {
+/** @param ownerUid Verilirse demo kullanıcının kendi yorumu da eklenir (Değerlendirmelerim sayfası) */
+export function demoReviews(ownerUid?: string): Review[] {
   const r = (id: string, productId: string, slug: string, name: string, userName: string, rating: number, title: string, comment: string, size: string | null, daysAgo: number): Review => ({
     id, productId, productSlug: slug, productName: name, userId: `seed-${id}`, userName, rating, title, comment, size, createdAt: iso(daysAgo),
   })
@@ -108,5 +109,8 @@ export function demoReviews(): Review[] {
     r('r2', 'p001', '26-27-cubuklu-ic-saha-formasi-p001', '26/27 Çubuklu İç Saha Forması', 'Mehmet Y.', 4, 'Güzel ama dar', 'Slim fit olduğu için bir büyük beden almanızı öneririm.', 'L', 9),
     r('r3', 'p072', 'cubuklu-taraftar-atkisi-p072', 'Çubuklu Taraftar Atkısı', 'Can D.', 5, 'Tribünün vazgeçilmezi', 'Renkleri canlı, kalın ve sıcak tutuyor.', null, 12),
     r('r4', 'p029', 'lacivert-nakis-logolu-erkek-sweatshirt-p029', 'Lacivert Nakış Logolu Erkek Sweatshirt', 'Zeynep A.', 4, 'Kaliteli', 'Nakış işçiliği çok temiz, yıkamada çekme yapmadı.', 'S', 20),
+    ...(ownerUid
+      ? [{ ...r('own1', 'p072', 'cubuklu-taraftar-atkisi-p072', 'Çubuklu Taraftar Atkısı', 'Test K.', 5, 'Maç günü şart', 'Dokusu yumuşak, boyu yeterince uzun. Kargo da hızlıydı.', null, 3), userId: ownerUid }]
+      : []),
   ]
 }

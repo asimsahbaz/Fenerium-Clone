@@ -302,7 +302,7 @@ export function generateProducts(rand: Random, campaigns: Campaign[], brands: Ar
         color,
         isCustomizable: Boolean(tpl.customizable),
         inStock: sizes.some(s => s.stock > 0),
-        sku: `TS26${tpl.kind.slice(0, 2).toUpperCase()}${String(tplIndex + 1).padStart(3, '0')}-${colorCode.slice(0, 3).toUpperCase()}`,
+        sku: `FS26${tpl.kind.slice(0, 2).toUpperCase()}${String(tplIndex + 1).padStart(3, '0')}-${colorCode.slice(0, 3).toUpperCase()}`,
         description: `${text.intro} ${color.name} renk seçeneğiyle sunulan bu ${text.type}, ${brandName(tpl.brand)} koleksiyonunun bir parçasıdır.${tpl.customizable ? ' Ürün sayfasından isim ve numara ekleyerek kişiselleştirebilirsiniz.' : ''}`,
         features: [
           `Kumaş / malzeme: ${tpl.material}`,

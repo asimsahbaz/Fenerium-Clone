@@ -103,7 +103,7 @@ usePageSeo({
           <AppSelect :id="id" v-model="values.subject" :options="subjectOptions" :placeholder="t('common.select')" :invalid="invalid" :aria-describedby="describedby" @blur="touch('subject')" />
         </FormField>
         <FormField id="ct-order" v-slot="{ id }" :label="`${t('info.orderNo')} (${t('common.optional')})`">
-          <AppInput :id="id" v-model="values.orderNo" placeholder="TS..." />
+          <AppInput :id="id" v-model="values.orderNo" placeholder="FS..." />
         </FormField>
         <FormField id="ct-message" v-slot="{ id, invalid, describedby }" :label="t('info.message')" :error="errors.message" :hint="t('info.messageHint')" required class="contact__full">
           <AppTextarea :id="id" v-model="values.message" :rows="6" :maxlength="1000" :invalid="invalid" :aria-describedby="describedby" @blur="touch('message')" />

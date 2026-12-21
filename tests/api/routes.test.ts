@@ -82,7 +82,7 @@ describe('diğer uç noktalar', () => {
 
   it('kargo takibi formatı doğrular', async () => {
     expect((await request(app).get('/api/shipments/ABC')).status).toBe(400)
-    const res = await request(app).get('/api/shipments/TS2612200001')
+    const res = await request(app).get('/api/shipments/FS2612200001')
     expect(res.status).toBe(200)
     expect(res.body.data.events).toHaveLength(5)
   })

@@ -64,7 +64,7 @@ export const isJerseyNumber = (value: string): boolean => /^\d{1,2}$/.test(value
 /** Forma ismi: yalnızca harf ve boşluk, en fazla 12 karakter */
 export const isJerseyName = (value: string): boolean => /^[a-zA-ZçğıöşüÇĞİÖŞÜ ]{1,12}$/.test(value.trim())
 
-export const isTrackingNo = (value: string): boolean => /^TS\d{10}$/i.test(value.trim())
+export const isTrackingNo = (value: string): boolean => /^FS\d{10}$/i.test(value.trim())
 
 /**
  * Giriş sonrası yönlendirme adresini güvenli hâle getirir (açık yönlendirme / open redirect önlemi):

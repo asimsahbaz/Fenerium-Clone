@@ -29,7 +29,7 @@ function readDraft(): CheckoutDraft {
 function makeOrderNumber(): string {
   const d = new Date()
   const ymd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
-  return `TS${ymd}${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`
+  return `FS${ymd}${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`
 }
 
 /** Çok adımlı ödeme akışı: adres -> kargo -> ödeme */
