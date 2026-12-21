@@ -15,8 +15,10 @@ import type {
   Review,
   UserDataService,
   UserProfile,
+  GiftCard,
 } from '~/types'
 import { AppError } from '~/utils/app-error'
+import { normalizeGiftCode } from '~/utils/gift-card'
 import { readStorage, STORAGE_KEYS, writeStorage } from '~/utils/storage'
 import { isStrongPassword } from '~/utils/validators'
 import { DEMO_USER, demoAddresses, demoOrders, demoProfile, demoReviews } from './seed'
@@ -38,6 +40,8 @@ interface LocalDb {
   addresses: Address[]
   orders: Order[]
   reviews: Review[]
+  /** Eski kayıtlarda bulunmayabilir */
+  giftCards?: GiftCard[]
 }
 
 interface Session {
@@ -317,6 +321,30 @@ export class LocalDataService implements UserDataService {
     const db = await this.store.load()
     db.reviews = db.reviews.filter(r => !(r.id === id && r.userId === uid))
     this.store.save()
+  }
+
+  async issueGiftCards(cards: GiftCard[]) {
+    for (const card of cards) this.assertOwner(card.purchaserId)
+    const db = await this.store.load()
+    db.giftCards = [...(db.giftCards ?? []), ...cards]
+    this.store.save()
+  }
+
+  async getGiftCard(code: string) {
+    await wait(200)
+    const db = await this.store.load()
+    return db.giftCards?.find(c => c.code === normalizeGiftCode(code)) ?? null
+  }
+
+  async redeemGiftCard(code: string, amount: number) {
+    const db = await this.store.load()
+    const card = db.giftCards?.find(c => c.code === normalizeGiftCode(code))
+    if (!card || amount <= 0 || card.balance < amount || card.expiresAt < new Date().toISOString()) {
+      throw new AppError('data/gift-card-balance')
+    }
+    card.balance = Math.round((card.balance - amount) * 100) / 100
+    this.store.save()
+    return card.balance
   }
 }
 

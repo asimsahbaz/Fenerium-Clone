@@ -43,21 +43,38 @@ export function couponDiscount(coupon: Coupon | null, eligibleTotal: number): nu
   return round(Math.min(value, eligibleTotal))
 }
 
-export function computeCartTotals(items: CartItem[], coupon: Coupon | null = null, shipping: ShippingRule = DEFAULT_SHIPPING): CartTotals {
+/**
+ * Sepet/ödeme toplamı.
+ * Hediye kartı satırları dijitaldir: kampanya ve kupon indirimi almaz, kargo ücretine ve ücretsiz kargo
+ * eşiğine sayılmaz. `giftCardBalance` ödemede kullanılan hediye kartının bakiyesidir; hediye kartı satın
+ * almak için kullanılamaz (yalnızca fiziksel ürün + kargo kısmını öder).
+ */
+export function computeCartTotals(
+  items: CartItem[],
+  coupon: Coupon | null = null,
+  shipping: ShippingRule = DEFAULT_SHIPPING,
+  giftCardBalance = 0,
+): CartTotals {
+  const physical = items.filter(i => !i.giftCard)
+  const giftLinesTotal = round(items.reduce((s, i) => s + (i.giftCard ? i.price * i.quantity : 0), 0))
   const itemCount = items.reduce((s, i) => s + i.quantity, 0)
   const subtotal = round(items.reduce((s, i) => s + i.price * i.quantity, 0))
-  const customizationTotal = round(items.reduce((s, i) => s + (i.customization?.fee ?? 0) * i.quantity, 0))
-  const rateDiscount = items.reduce((s, i) => s + i.price * i.quantity * i.cartDiscountRate, 0)
-  const campaignDiscount = round(rateDiscount + bundleDiscount(items))
-  const afterCampaign = round(subtotal - campaignDiscount)
-  const couponValue = couponDiscount(coupon, afterCampaign)
-  const merchandise = round(afterCampaign - couponValue + customizationTotal)
+  const customizationTotal = round(physical.reduce((s, i) => s + (i.customization?.fee ?? 0) * i.quantity, 0))
+  const rateDiscount = physical.reduce((s, i) => s + i.price * i.quantity * i.cartDiscountRate, 0)
+  const campaignDiscount = round(rateDiscount + bundleDiscount(physical))
+  const physicalAfterCampaign = round(subtotal - giftLinesTotal - campaignDiscount)
+  const couponValue = couponDiscount(coupon, physicalAfterCampaign)
+  const physicalMerchandise = round(physicalAfterCampaign - couponValue + customizationTotal)
 
-  const qualifiesFree = shipping.freeThreshold !== null && merchandise >= shipping.freeThreshold
-  const shippingCost = itemCount === 0 || qualifiesFree ? 0 : shipping.price
-  const freeShippingRemaining = shipping.freeThreshold === null || itemCount === 0
+  const hasPhysical = physical.length > 0
+  const qualifiesFree = shipping.freeThreshold !== null && physicalMerchandise >= shipping.freeThreshold
+  const shippingCost = !hasPhysical || qualifiesFree ? 0 : shipping.price
+  const freeShippingRemaining = shipping.freeThreshold === null || !hasPhysical
     ? 0
-    : round(Math.max(0, shipping.freeThreshold - merchandise))
+    : round(Math.max(0, shipping.freeThreshold - physicalMerchandise))
+
+  const beforeGiftCard = round(physicalMerchandise + shippingCost + giftLinesTotal)
+  const giftCardPayment = round(Math.max(0, Math.min(giftCardBalance, physicalMerchandise + shippingCost)))
 
   return {
     itemCount,
@@ -66,8 +83,9 @@ export function computeCartTotals(items: CartItem[], coupon: Coupon | null = nul
     couponDiscount: couponValue,
     customizationTotal,
     shipping: round(shippingCost),
-    total: round(merchandise + shippingCost),
+    total: round(beforeGiftCard - giftCardPayment),
     freeShippingRemaining,
+    giftCardPayment,
   }
 }
 

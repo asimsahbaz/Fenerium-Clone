@@ -331,7 +331,7 @@ export const SHIPPING_OPTIONS: ShippingOption[] = [
 
 export const COUPONS: Coupon[] = [
   { code: 'TRIBUN10', type: 'percent', value: 10, minTotal: 500, description: '500 TL ve üzeri sepette %10 indirim' },
-  { code: 'HOSGELDIN150', type: 'fixed', value: 150, minTotal: 1000, description: '1.000 TL ve üzeri ilk siparişe 150 TL indirim' },
+  { code: 'HOSGELDIN150', type: 'fixed', value: 150, minTotal: 1000, firstOrderOnly: true, description: '1.000 TL ve üzeri ilk siparişe 150 TL indirim' },
 ]
 
 export const POPULAR_TERMS = ['forma', 'çubuklu', 'atkı', 'sweatshirt', 'bere', 'kupa', 'çocuk forma', 'retro']

@@ -8,6 +8,30 @@ export interface Customization {
   fee: number
 }
 
+export type GiftCardDesign = 'lacivert' | 'sari' | 'cubuklu'
+
+/** Hediye kartı satırının ayrıntıları (sepette ve siparişte) */
+export interface GiftCardDetails {
+  amount: number
+  design: GiftCardDesign
+  recipient: string
+  sender: string
+  message: string
+}
+
+/**
+ * Satın alınmış hediye kartı (Firestore "giftCards/{code}").
+ * Kod yalnızca ödeme tamamlanınca üretilir; ödemede kullanıldıkça bakiye düşer.
+ */
+export interface GiftCard extends GiftCardDetails {
+  code: string
+  balance: number
+  purchaserId: string
+  orderId: string
+  createdAt: string
+  expiresAt: string
+}
+
 export interface CartItem {
   /** productId + beden + kişiselleştirme birleşiminden üretilen anahtar */
   id: string
@@ -26,6 +50,8 @@ export interface CartItem {
   quantity: number
   maxQuantity: number
   customization: Customization | null
+  /** Yalnızca hediye kartı satırlarında dolu (dijital ürün: kargo ve kupon dışı) */
+  giftCard?: GiftCardDetails | null
   addedAt: string
 }
 
@@ -39,6 +65,8 @@ export interface CartTotals {
   total: number
   /** Ücretsiz kargoya kalan tutar (0 ise ücretsiz) */
   freeShippingRemaining: number
+  /** Ödemede kullanılan hediye kartı tutarı (total bundan sonra kalan ödenecek tutardır) */
+  giftCardPayment?: number
 }
 
 export interface AppUser {
@@ -113,12 +141,15 @@ export interface OrderItem {
   quantity: number
   unitPrice: number
   customization: Customization | null
+  /** Hediye kartı satırı: ödemeden sonra üretilen kodlarla birlikte */
+  giftCard?: (GiftCardDetails & { codes: string[] }) | null
   lineTotal: number
 }
 
 export type CardBrand = 'visa' | 'mastercard' | 'troy' | 'amex' | 'other'
 
-export type PaymentMethod = 'card' | 'transfer'
+/** gift-card: tutarın tamamı hediye kartıyla ödendi */
+export type PaymentMethod = 'card' | 'transfer' | 'gift-card'
 
 /** Siparişe kaydedilen ödeme özeti — kart numarası / CVV ASLA saklanmaz */
 export interface PaymentSummary {
@@ -145,6 +176,8 @@ export interface Order {
   payment: PaymentSummary
   totals: CartTotals
   couponCode: string | null
+  /** Ödemede kullanılan hediye kartı kodu (varsa) */
+  giftCardCode?: string | null
   status: OrderStatus
   timeline: OrderTimelineEvent[]
   trackingNo: string | null

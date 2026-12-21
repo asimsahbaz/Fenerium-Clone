@@ -1,6 +1,6 @@
 /**
  * Firebase Authentication + Cloud Firestore servisleri.
- * Koleksiyonlar: users, carts, favorites, addresses, orders, reviews
+ * Koleksiyonlar: users, carts, favorites, addresses, orders, reviews, giftCards
  * Güvenlik kuralları: firestore.rules (kullanıcı yalnızca kendi verisine erişir).
  *
  * Bileşik indeks gerektirmemek için sorgular tek alan filtresiyle yapılır, sıralama istemcide uygulanır.
@@ -35,6 +35,7 @@ import {
   getDocs,
   getFirestore,
   query,
+  runTransaction,
   setDoc,
   where,
 } from 'firebase/firestore'
@@ -45,6 +46,7 @@ import type {
   AppUser,
   AuthService,
   CartItem,
+  GiftCard,
   Order,
   OrderInput,
   RegisterInput,
@@ -52,7 +54,8 @@ import type {
   UserDataService,
   UserProfile,
 } from '~/types'
-import { toAppError } from '~/utils/app-error'
+import { AppError, toAppError } from '~/utils/app-error'
+import { normalizeGiftCode } from '~/utils/gift-card'
 
 export interface FirebasePublicConfig {
   apiKey: string
@@ -262,6 +265,34 @@ export class FirestoreDataService implements UserDataService {
 
   deleteReview(_uid: string, id: string) {
     return guard(() => deleteDoc(doc(this.db, 'reviews', id)))
+  }
+
+  issueGiftCards(cards: GiftCard[]) {
+    return guard(async () => {
+      await Promise.all(cards.map(card => setDoc(doc(this.db, 'giftCards', card.code), clean(card))))
+    })
+  }
+
+  getGiftCard(code: string) {
+    return guard(async () => {
+      const snap = await getDoc(doc(this.db, 'giftCards', normalizeGiftCode(code)))
+      return snap.exists() ? (snap.data() as GiftCard) : null
+    })
+  }
+
+  /** Bakiye düşümü transaction içinde yapılır (aynı kartın aynı anda iki kez kullanılması önlenir) */
+  redeemGiftCard(code: string, amount: number) {
+    return guard(() => runTransaction(this.db, async (tx) => {
+      const ref = doc(this.db, 'giftCards', normalizeGiftCode(code))
+      const snap = await tx.get(ref)
+      const card = snap.exists() ? (snap.data() as GiftCard) : null
+      if (!card || amount <= 0 || card.balance < amount || card.expiresAt < new Date().toISOString()) {
+        throw new AppError('data/gift-card-balance')
+      }
+      const balance = Math.round((card.balance - amount) * 100) / 100
+      tx.update(ref, { balance })
+      return balance
+    }))
   }
 }
 

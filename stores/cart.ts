@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { CartItem, Coupon, Customization, Product, ProductListResult } from '~/types'
+import type { CartItem, Coupon, Customization, GiftCardDetails, Product, ProductListResult } from '~/types'
 
 export interface AddToCartInput {
   product: Pick<Product, 'id' | 'slug' | 'name' | 'image' | 'brandName' | 'price' | 'oldPrice' | 'cartDiscountRate' | 'campaignSlugs' | 'color' | 'sizes'>
@@ -12,7 +12,7 @@ export type AddToCartResult =
   | { ok: true, item: CartItem }
   | { ok: false, reason: 'max-quantity' | 'out-of-stock' | 'size-required' }
 
-export type CouponResult = 'applied' | 'invalid' | 'min-total'
+export type CouponResult = 'applied' | 'invalid' | 'min-total' | 'first-order'
 
 function isCartItemArray(value: unknown): value is CartItem[] {
   return Array.isArray(value) && value.every(v => typeof v === 'object' && v !== null && 'id' in v && 'quantity' in v && 'campaignSlugs' in v)
@@ -71,6 +71,48 @@ export const useCartStore = defineStore('cart', () => {
     return { ok: true, item }
   }
 
+  /**
+   * Hediye kartını sepete ekler. Kod burada ÜRETİLMEZ: kart dijital bir üründür ve kodu ancak ödeme
+   * tamamlanınca (checkout.placeOrder) oluşturulup siparişe yazılır.
+   */
+  function addGiftCard(details: GiftCardDetails, quantity = 1): AddToCartResult {
+    const clean: GiftCardDetails = {
+      amount: details.amount,
+      design: details.design,
+      recipient: details.recipient.trim(),
+      sender: details.sender.trim(),
+      message: details.message.trim(),
+    }
+    const id = `${GIFT_CARD_PRODUCT_ID}|${clean.amount}|${clean.design}|${clean.recipient.toLocaleLowerCase('tr-TR')}|${clean.sender.toLocaleLowerCase('tr-TR')}|${clean.message}`
+    const existing = items.value.find(i => i.id === id)
+    if (existing) {
+      if (existing.quantity + quantity > existing.maxQuantity) return { ok: false, reason: 'max-quantity' }
+      existing.quantity += quantity
+      return { ok: true, item: existing }
+    }
+    const item: CartItem = {
+      id,
+      productId: GIFT_CARD_PRODUCT_ID,
+      slug: 'hediye-karti',
+      name: 'Hediye Kartı',
+      image: giftCardImage(clean.design),
+      brandName: 'Fener Store',
+      price: clean.amount,
+      oldPrice: null,
+      cartDiscountRate: 0,
+      campaignSlugs: [],
+      size: null,
+      colorName: '',
+      quantity,
+      maxQuantity: 5,
+      customization: null,
+      giftCard: clean,
+      addedAt: new Date().toISOString(),
+    }
+    items.value.push(item)
+    return { ok: true, item }
+  }
+
   function updateQuantity(id: string, quantity: number) {
     const item = items.value.find(i => i.id === id)
     if (!item) return
@@ -99,14 +141,25 @@ export const useCartStore = defineStore('cart', () => {
     const api = useApi()
     try {
       const found = await api.get<Coupon>(`/coupons/${encodeURIComponent(code.trim())}`)
-      const afterCampaign = totals.value.subtotal - totals.value.campaignDiscount
+      // Kupon yalnızca fiziksel ürünlere uygulanır (hediye kartı satırları hariç)
+      const giftLines = items.value.reduce((s, i) => s + (i.giftCard ? i.price * i.quantity : 0), 0)
+      const afterCampaign = totals.value.subtotal - giftLines - totals.value.campaignDiscount
       if (afterCampaign < found.minTotal) return { status: 'min-total', minTotal: found.minTotal }
+      if (found.firstOrderOnly && (await hasPreviousOrders())) return { status: 'first-order' }
       coupon.value = found
       return { status: 'applied' }
     }
     catch {
       return { status: 'invalid' }
     }
+  }
+
+  /** "İlk siparişe özel" kupon kontrolü — misafirse ödeme adımında (girişten sonra) tekrar denetlenir */
+  async function hasPreviousOrders(): Promise<boolean> {
+    const auth = useAuthStore()
+    if (!auth.isLoggedIn) return false
+    const orders = await useAccountStore().loadOrders()
+    return orders.length > 0
   }
 
   function removeCoupon() {
@@ -139,8 +192,15 @@ export const useCartStore = defineStore('cart', () => {
 
   /** Dil değişince sepetteki ürün adı/marka/renk metinlerini yeni dilde günceller (fiyat ve adet dokunulmaz) */
   async function relocalize() {
-    if (!items.value.length) return
-    const ids = [...new Set(items.value.map(i => i.productId))]
+    if (coupon.value) {
+      const code = coupon.value.code
+      useApi().get<Coupon>(`/coupons/${encodeURIComponent(code)}`).then((c) => {
+        if (coupon.value?.code === code) coupon.value = c
+      }).catch(() => {})
+    }
+    const products = items.value.filter(i => !i.giftCard)
+    if (!products.length) return
+    const ids = [...new Set(products.map(i => i.productId))]
     const res = await useApi().get<ProductListResult>('/products', { ids: ids.join(','), limit: 60 })
     const byId = new Map(res.items.map(p => [p.id, p]))
     for (const item of items.value) {
@@ -165,10 +225,12 @@ export const useCartStore = defineStore('cart', () => {
     updateQuantity,
     removeItem,
     restoreItem,
+    addGiftCard,
     clear,
     applyCoupon,
     removeCoupon,
     merge,
+    hasPreviousOrders,
     persistLocal,
     ensureRestored,
   }

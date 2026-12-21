@@ -8,8 +8,10 @@ import type { Coupon } from '~/types'
 import { type AddToCartInput, useCartStore } from '~/stores/cart'
 import { useFavoritesStore } from '~/stores/favorites'
 
-const { apiGet } = vi.hoisted(() => ({ apiGet: vi.fn() }))
+const { apiGet, session } = vi.hoisted(() => ({ apiGet: vi.fn(), session: { loggedIn: false, orders: 0 } }))
 mockNuxtImport('useApi', () => () => ({ get: apiGet }))
+mockNuxtImport('useAuthStore', () => () => ({ isLoggedIn: session.loggedIn }))
+mockNuxtImport('useAccountStore', () => () => ({ loadOrders: async () => Array.from({ length: session.orders }) }))
 
 function product(overrides: Partial<AddToCartInput['product']> = {}): AddToCartInput['product'] {
   return {
@@ -119,5 +121,38 @@ describe('favorites store', () => {
     expect(favorites.count).toBe(1)
     expect(favorites.toggle('p1')).toBe(false)
     expect(favorites.count).toBe(0)
+  })
+})
+
+describe('hediye kartı sepette', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    apiGet.mockReset()
+  })
+
+  it('hediye kartı sepete KODSUZ eklenir; aynı kart tekrar eklenince adet artar', () => {
+    const cart = useCartStore()
+    const details = { amount: 500, design: 'sari' as const, recipient: ' Ali ', sender: 'Ayşe', message: '' }
+    const first = cart.addGiftCard(details)
+    expect(first.ok).toBe(true)
+    expect(cart.items[0]).toMatchObject({ productId: 'gift-card', price: 500, giftCard: { recipient: 'Ali' } })
+    expect(JSON.stringify(cart.items)).not.toMatch(/FNR-/)
+    cart.addGiftCard(details)
+    expect(cart.items).toHaveLength(1)
+    expect(cart.items[0]!.quantity).toBe(2)
+  })
+
+  it('ilk siparişe özel kupon yalnızca hiç siparişi olmayan kullanıcıya uygulanır', async () => {
+    const cart = useCartStore()
+    cart.addItem({ product: product({ price: 2000 }), size: 'M' })
+    apiGet.mockResolvedValue({ code: 'HOSGELDIN150', type: 'fixed', value: 150, minTotal: 1000, firstOrderOnly: true, description: '' })
+
+    Object.assign(session, { loggedIn: true, orders: 2 })
+    expect((await cart.applyCoupon('HOSGELDIN150')).status).toBe('first-order')
+    expect(cart.coupon).toBeNull()
+
+    Object.assign(session, { loggedIn: true, orders: 0 })
+    expect((await cart.applyCoupon('HOSGELDIN150')).status).toBe('applied')
+    Object.assign(session, { loggedIn: false, orders: 0 })
   })
 })

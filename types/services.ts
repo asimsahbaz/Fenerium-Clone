@@ -3,6 +3,7 @@ import type {
   AddressInput,
   AppUser,
   CartItem,
+  GiftCard,
   Order,
   OrderInput,
   RegisterInput,
@@ -50,6 +51,12 @@ export interface UserDataService {
   listUserReviews(uid: string): Promise<Review[]>
   addReview(review: Omit<Review, 'id' | 'createdAt'>): Promise<Review>
   deleteReview(uid: string, id: string): Promise<void>
+  /** Ödenmiş siparişin hediye kartlarını kaydeder */
+  issueGiftCards(cards: GiftCard[]): Promise<void>
+  /** Koda göre hediye kartı (yoksa null) */
+  getGiftCard(code: string): Promise<GiftCard | null>
+  /** Bakiyeden düşer; yeni bakiyeyi döndürür (yetersizse data/gift-card-balance) */
+  redeemGiftCard(code: string, amount: number): Promise<number>
 }
 
 /** Bir işlemin tipli hata kodu (Firebase hata kodları buna eşlenir) */
@@ -62,4 +69,6 @@ export type AppErrorCode =
   | 'auth/network'
   | 'data/permission-denied'
   | 'data/not-found'
+  | 'data/gift-card-balance'
+  | 'data/coupon-first-order'
   | 'unknown'

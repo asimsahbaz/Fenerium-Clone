@@ -2,7 +2,7 @@ rules_version = '2';
 
 // Tribün Store — Firestore güvenlik kuralları
 // İlke: Her kullanıcı yalnızca KENDİ verisine erişir. Ürün yorumları herkese açık okunur.
-// Koleksiyonlar: users, carts, favorites, addresses, orders, reviews
+// Koleksiyonlar: users, carts, favorites, addresses, orders, reviews, giftCards
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -101,6 +101,29 @@ service cloud.firestore {
         && isShortString(request.resource.data.comment, 1000);
       allow delete: if ownsExisting();
       allow update: if false;
+    }
+
+    // giftCards/{code} — satın alınmış hediye kartları (belge kimliği = kart kodu)
+    // - Kodu bilen giriş yapmış kullanıcı tek kartı okuyabilir (get); listeleme (list) kapalı → kodlar taranamaz.
+    // - Kartı yalnızca satın alan kişi, kendi siparişine bağlı ve bakiye = tutar olacak şekilde oluşturur.
+    // - Güncellemede yalnızca bakiye değişebilir ve yalnızca azalabilir (harcama).
+    // Not: Gerçek sistemde kart, ödeme sağlayıcısının onayından sonra sunucuda (Cloud Functions) üretilmelidir.
+    match /giftCards/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.purchaserId == request.auth.uid
+        && request.resource.data.code == code
+        && request.resource.data.amount in [250, 500, 1000, 2500]
+        && request.resource.data.balance == request.resource.data.amount
+        && exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance'])
+        && request.resource.data.balance is number
+        && request.resource.data.balance >= 0
+        && request.resource.data.balance < resource.data.balance;
+      allow delete: if false;
     }
 
     // Tanımlanmamış her yol kapalı

@@ -57,5 +57,7 @@ export interface Coupon {
   type: 'percent' | 'fixed'
   value: number
   minTotal: number
+  /** Yalnızca hiç siparişi olmayan kullanıcı kullanabilir */
+  firstOrderOnly?: boolean
   description: string
 }
