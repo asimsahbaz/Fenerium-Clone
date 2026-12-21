@@ -190,7 +190,7 @@ function onTouchEnd(e: TouchEvent) {
 .hero__visual { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
 .hero__image { width: auto; height: 78%; max-height: 380px; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 35%)); }
 .hero__prices { display: flex; gap: 18px; margin-top: -8px; }
-.hero__prices li { display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); line-height: 1; }
+.hero__prices li { display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); line-height: 1; white-space: nowrap; }
 .hero__price-label { font-size: 28px; color: #fff; }
 .hero__price-sub { font-size: 14px; letter-spacing: 0.04em; color: #fff; }
 .hero__price-value { margin-top: 4px; font-size: 30px; color: var(--c-yellow); }
@@ -218,10 +218,11 @@ function onTouchEnd(e: TouchEvent) {
 .hero__dot.is-active { background: var(--c-yellow); }
 
 @media (max-width: 767px) {
-  .hero__track { aspect-ratio: 4 / 5; min-height: 0; }
-  .hero__slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; padding: 28px 22px 40px; text-align: left; }
-  .hero__visual { justify-content: flex-end; }
-  .hero__image { height: auto; max-height: 230px; }
+  .hero__track { aspect-ratio: 3 / 4; min-height: 0; }
+  .hero__slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; padding: 24px 22px 44px; text-align: left; }
+  .hero__subtitle { display: none; }
+  .hero__visual { justify-content: flex-end; min-height: 0; }
+  .hero__image { height: auto; max-height: 190px; }
   .hero__prices { gap: 10px; }
   .hero__price-label { font-size: 20px; }
   .hero__price-value { font-size: 22px; }
