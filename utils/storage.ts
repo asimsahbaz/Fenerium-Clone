@@ -37,13 +37,13 @@ export function removeStorage(key: string): void {
 }
 
 export const STORAGE_KEYS = {
-  cart: 'tribun:cart',
-  favorites: 'tribun:favorites',
-  coupon: 'tribun:coupon',
-  recent: 'tribun:recently-viewed',
-  theme: 'tribun:theme',
-  cookieConsent: 'tribun:cookie-consent',
-  checkout: 'tribun:checkout',
-  localDb: 'tribun:local-db',
-  localSession: 'tribun:local-session',
+  cart: 'fener:cart',
+  favorites: 'fener:favorites',
+  coupon: 'fener:coupon',
+  recent: 'fener:recently-viewed',
+  theme: 'fener:theme',
+  cookieConsent: 'fener:cookie-consent',
+  checkout: 'fener:checkout',
+  localDb: 'fener:local-db',
+  localSession: 'fener:local-session',
 } as const

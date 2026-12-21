@@ -55,8 +55,8 @@ describe('useFormValidation', () => {
 
   it('geçerli değerlerle doğrulama başarılı olur', () => {
     const form = createLoginForm()
-    form.values.email = 'test@tribun.dev'
-    form.values.password = 'Tribun2026'
+    form.values.email = 'test@fenerstore.dev'
+    form.values.password = 'Fener2026'
     expect(form.validate()).toBe(true)
     expect(form.isValid.value).toBe(true)
   })
@@ -65,7 +65,7 @@ describe('useFormValidation', () => {
     const form = createLoginForm()
     form.touch('email')
     expect(form.errors.email).toBeDefined()
-    form.values.email = 'test@tribun.dev'
+    form.values.email = 'test@fenerstore.dev'
     await nextTick()
     expect(form.errors.email).toBeUndefined()
   })

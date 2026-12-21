@@ -39,7 +39,7 @@ if (!config.apiKey || !config.projectId) {
   fail('NUXT_PUBLIC_FIREBASE_API_KEY ve NUXT_PUBLIC_FIREBASE_PROJECT_ID .env dosyasında tanımlı olmalı (bkz. .env.example).')
 }
 
-const email = env('SEED_USER_EMAIL') || 'test@tribun.dev'
+const email = env('SEED_USER_EMAIL') || 'test@fenerstore.dev'
 const password = env('SEED_USER_PASSWORD')
 const [firstName = 'Test', ...rest] = (env('SEED_USER_NAME') || 'Test Kullanıcı').split(' ')
 const lastName = rest.join(' ') || 'Kullanıcı'

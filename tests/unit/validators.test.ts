@@ -55,10 +55,10 @@ describe('kart doğrulama', () => {
 
 describe('kişisel bilgi doğrulama', () => {
   it('e-posta', () => {
-    expect(isEmail('test@tribun.dev')).toBe(true)
-    expect(isEmail(' test@tribun.dev ')).toBe(true)
-    expect(isEmail('test@tribun')).toBe(false)
-    expect(isEmail('test tribun.dev')).toBe(false)
+    expect(isEmail('test@fenerstore.dev')).toBe(true)
+    expect(isEmail(' test@fenerstore.dev ')).toBe(true)
+    expect(isEmail('test@fener')).toBe(false)
+    expect(isEmail('test fenerstore.dev')).toBe(false)
   })
 
   it.each(['5321234567', '05321234567', '+90 532 123 45 67', '(532) 123 45 67'])('geçerli cep telefonu: %s', (value) => {
@@ -70,7 +70,7 @@ describe('kişisel bilgi doğrulama', () => {
   })
 
   it('güçlü şifre en az 8 karakter, harf ve rakam içerir', () => {
-    expect(isStrongPassword('Tribun2026')).toBe(true)
+    expect(isStrongPassword('Fener2026')).toBe(true)
     expect(isStrongPassword('şifre1234')).toBe(true)
     expect(isStrongPassword('kısa1')).toBe(false)
     expect(isStrongPassword('sadeceharf')).toBe(false)

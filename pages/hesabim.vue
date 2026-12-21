@@ -7,7 +7,7 @@
  */
 definePageMeta({ layout: 'account', middleware: 'auth' })
 const { t } = useLocale()
-useHead({ titleTemplate: `%s | ${t('account.title')} | Tribün Store`, meta: [{ name: 'robots', content: 'noindex' }] })
+useHead({ titleTemplate: `%s | ${t('account.title')} | Fener Store`, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 
 <template>

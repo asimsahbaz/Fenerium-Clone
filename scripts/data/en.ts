@@ -243,7 +243,7 @@ export const CATEGORY_EN: Record<string, [name: string, description: string]> = 
 
 export const BRAND_EN: Record<string, { tagline: string, description: string }> = {
   'arena-pro': { tagline: 'Technical performance on the pitch and in the stands', description: 'The fictional technical sponsor of the match and training kits. All of the season\'s jerseys, with breathable fabrics and lightweight cuts.' },
-  'tribun-originals': { tagline: 'Everyday style from the stands to the street', description: 'A casual wear line inspired by supporter culture: sweatshirts, hoodies and t-shirts.' },
+  'fener-originals': { tagline: 'Everyday style from the stands to the street', description: 'A casual wear line inspired by supporter culture: sweatshirts, hoodies and t-shirts.' },
   'lacivert-line': { tagline: 'Timeless navy collections', description: 'Jackets, coats and polos for those looking for smarter cuts and premium fabrics.' },
   'sari-seri': { tagline: 'Retro spirit, modern touch', description: 'A retro jersey and accessory series inspired by designs from past seasons.' },
   'derbi-wear': { tagline: 'Match-day accessories', description: 'Match-day essentials such as scarves, beanies, flags and caps.' },
@@ -366,7 +366,7 @@ export const SHIPPING_EN: Record<string, { title: string, description: string, e
 }
 
 export const COUPON_EN: Record<string, string> = {
-  TRIBUN10: '10% off baskets of 500 TL and above',
+  FENER10: '10% off baskets of 500 TL and above',
   HOSGELDIN150: '150 TL off your first order of 1,000 TL and above',
 }
 

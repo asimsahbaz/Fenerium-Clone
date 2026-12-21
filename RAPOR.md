@@ -1,4 +1,4 @@
-# Proje Raporu — Tribün Store (fenerium.com arayüz klonu)
+# Proje Raporu — Fener Store (fenerium.com arayüz klonu)
 
 > **Taslak:** Bu rapor yapay zeka desteğiyle hazırlandı. Teslimden önce kendi deneyiminize göre gözden geçirip düzenleyin.
 
@@ -9,7 +9,7 @@
 fenerium.com'un ön yüzü; Nuxt 3 (Composition API, TypeScript strict), Pinia, Express 5 ile yazılmış yerel bir katalog
 API'si ve Firebase (Authentication + Firestore) kullanılarak yeniden oluşturuldu. Arayüz Atomic Design'a göre
 19 atom, 38 molecule, 38 organism ve 5 şablondan oluşuyor; 24 sayfa türü ve 11 pencere var. Marka, görsel ve
-metinler kurgusaldır (Tribün Store), hedef siteden içerik kopyalanmadı.
+metinler kurgusaldır (Fener Store), hedef siteden içerik kopyalanmadı.
 
 ## 2. Karşılaşılan zorluklar ve çözümler
 

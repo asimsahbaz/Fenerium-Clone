@@ -52,7 +52,7 @@ function starPoints(cx: number, cy: number, r: number): string {
   return pts.join(' ')
 }
 
-/** Kurgusal "Tribün" arması: kalkan + yıldız */
+/** Kurgusal arma: kalkan + yıldız (gerçek bir kulüp logosu değildir) */
 export function shield(cx: number, cy: number, scale: number, fill: string, starFill: string): string {
   return `<g transform="translate(${cx} ${cy}) scale(${scale})">
   <path d="M0 -22 L19 -15 L17 6 Q13 19 0 25 Q-13 19 -17 6 L-19 -15 Z" fill="${fill}" stroke="${starFill}" stroke-width="2.5"/>
@@ -116,7 +116,7 @@ function jersey(p: Palette, o: DrawOptions, shape: 'shortSleeve' | 'longSleeve' 
   else {
     const numberFill = p.stripe ? '#FFFFFF' : p.trim
     const numberStroke = p.stripe ? NAVY : 'none'
-    const label = (o.name ?? 'TRİBÜN').toLocaleUpperCase('tr-TR')
+    const label = (o.name ?? 'FENER').toLocaleUpperCase('tr-TR')
     if (p.stripe) {
       const plateWidth = Math.max(150, label.length * 24 + 40)
       s += `<rect x="${300 - plateWidth / 2}" y="262" width="${plateWidth}" height="50" rx="8" fill="${NAVY}"/>`
@@ -137,7 +137,7 @@ function tshirt(p: Palette, o: DrawOptions): string {
   }
   else if (!o.back) {
     s += shield(300, 268, 1.8, p.trim, contrastOn(p))
-    s += `<text x="300" y="348" text-anchor="middle" font-family="${FONT}" font-size="30" letter-spacing="6" fill="${p.trim}">TRİBÜN</text>`
+    s += `<text x="300" y="348" text-anchor="middle" font-family="${FONT}" font-size="30" letter-spacing="6" fill="${p.trim}">FENER</text>`
   }
   return s
 }
@@ -170,10 +170,10 @@ function longTop(p: Palette, o: DrawOptions, kind: 'sweatshirt' | 'hoodie' | 'ja
     s += `<path d="M232 148 Q300 196 368 148" fill="none" stroke="${shade(p.base, -0.2)}" stroke-width="18"/>`
     if (!o.back) {
       s += shield(300, 290, 2, p.trim, contrastOn(p))
-      if (o.variant === 'college') s += `<text x="300" y="400" text-anchor="middle" font-family="${FONT}" font-size="56" letter-spacing="4" fill="${p.trim}">TRİBÜN</text>`
+      if (o.variant === 'college') s += `<text x="300" y="400" text-anchor="middle" font-family="${FONT}" font-size="56" letter-spacing="4" fill="${p.trim}">FENER</text>`
     }
   }
-  if (o.back && kind !== 'hoodie') s += `<text x="300" y="320" text-anchor="middle" font-family="${FONT}" font-size="46" letter-spacing="8" fill="${p.trim}">TRİBÜN</text>`
+  if (o.back && kind !== 'hoodie') s += `<text x="300" y="320" text-anchor="middle" font-family="${FONT}" font-size="46" letter-spacing="8" fill="${p.trim}">FENER</text>`
   return s
 }
 
@@ -197,7 +197,7 @@ function scarf(p: Palette, o: DrawOptions): string {
   for (let y = 100; y < 700; y += 120) blocks += `<rect x="248" y="${y}" width="104" height="40" fill="${p.trim}"/>`
   let fringe = ''
   for (let x = 252; x <= 348; x += 12) fringe += `<line x1="${x}" y1="40" x2="${x}" y2="60" stroke="${p.base}" stroke-width="5"/><line x1="${x}" y1="740" x2="${x}" y2="760" stroke="${p.base}" stroke-width="5"/>`
-  const text = `<text transform="translate(312 400) rotate(90)" text-anchor="middle" font-family="${FONT}" font-size="46" letter-spacing="8" fill="${p.stripe ? NAVY : p.trim}">${o.variant === 'retro' ? 'EFSANE' : 'TRİBÜN'}</text>`
+  const text = `<text transform="translate(312 400) rotate(90)" text-anchor="middle" font-family="${FONT}" font-size="46" letter-spacing="8" fill="${p.stripe ? NAVY : p.trim}">${o.variant === 'retro' ? 'EFSANE' : 'FENER'}</text>`
   return `<g transform="rotate(-24 300 400)">${fringe}<rect x="248" y="60" width="104" height="680" rx="6" fill="${p.base}" stroke="${p.stroke}" stroke-width="3"/>${p.stripe ? `<rect x="262" y="60" width="16" height="680" fill="${p.stripe}"/><rect x="322" y="60" width="16" height="680" fill="${p.stripe}"/>` : ''}${blocks}${text}</g>`
 }
 

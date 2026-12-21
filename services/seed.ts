@@ -5,8 +5,8 @@
 import type { Address, Order, OrderItem, Review, UserProfile } from '~/types'
 
 export const DEMO_USER = {
-  email: 'test@tribun.dev',
-  password: 'Tribun2026',
+  email: 'test@fenerstore.dev',
+  password: 'Fener2026',
   firstName: 'Test',
   lastName: 'Kullanıcı',
 }

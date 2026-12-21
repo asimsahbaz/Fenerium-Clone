@@ -4,7 +4,7 @@ import { sizeLabel } from '~/utils/sizes'
 import type { MessageKey, MessageParams } from '~/locales'
 import type { Locale } from '~/types'
 
-const COOKIE = 'tribun_locale'
+const COOKIE = 'fener_locale'
 
 /**
  * Hafif, tip güvenli i18n (bonus: çoklu dil).

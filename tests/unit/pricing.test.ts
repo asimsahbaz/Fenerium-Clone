@@ -11,7 +11,7 @@ import {
 } from '~/utils/pricing'
 import { cartItem } from '../fixtures'
 
-const percent10: Coupon = { code: 'TRIBUN10', type: 'percent', value: 10, minTotal: 500, description: '' }
+const percent10: Coupon = { code: 'FENER10', type: 'percent', value: 10, minTotal: 500, description: '' }
 const fixed150: Coupon = { code: 'HOSGELDIN150', type: 'fixed', value: 150, minTotal: 1000, description: '' }
 
 describe('computeCartTotals', () => {

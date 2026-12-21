@@ -25,10 +25,10 @@ export const INFO_PAGES_CONTENT: Record<string, InfoPage> = {
     slug: 'hakkimizda',
     titleStrong: 'Hakkımızda',
     titleRest: '',
-    description: 'Tribün Store, taraftar kültürünü günlük hayata taşıyan kurgusal bir lisanslı ürün mağazasıdır.',
+    description: 'Fener Store, taraftar kültürünü günlük hayata taşıyan kurgusal bir mağazadır; resmî bir kulüp mağazası değildir.',
     updatedAt: '2026-12-01',
     sections: [
-      { heading: 'Biz Kimiz?', paragraphs: ['Tribün Store; forma, antrenman ürünleri, aksesuar ve hediyelik eşyalarla taraftarları bir araya getiren kurgusal bir mağaza markasıdır. Bu site, fenerium.com ön yüzünün eğitim amaçlı bir arayüz klonu olarak geliştirilmiştir.', 'Mağazalarımızda ve online kanalımızda sunduğumuz tüm ürünler bu projede örnek veri olarak üretilmiştir.'] },
+      { heading: 'Biz Kimiz?', paragraphs: ['Fener Store; forma, antrenman ürünleri, aksesuar ve hediyelik eşyalarla taraftarları bir araya getiren kurgusal bir mağaza markasıdır. Bu site, fenerium.com ön yüzünün eğitim amaçlı bir arayüz klonu olarak geliştirilmiştir; herhangi bir kulüp veya şirketle bağlantısı yoktur, kulüp logosu ve ürün fotoğrafı kullanılmamıştır.', 'Mağazalarımızda ve online kanalımızda sunduğumuz tüm ürünler bu projede örnek veri olarak üretilmiştir.'] },
       { heading: 'Neler Sunuyoruz?', paragraphs: ['Sezonun maç formalarından günlük giyime, evinizi süsleyecek dekorasyon ürünlerinden patili dostlarınız için aksesuarlara kadar geniş bir ürün yelpazesi sunuyoruz.'], list: ['İsim ve numara baskılı kişiye özel formalar', 'Kampanyalı ve outlet ürünler', 'Mağazadan teslim alma seçeneği', 'Kolay iade ve değişim süreci'] },
       { heading: 'Proje Notu', paragraphs: [DEMO_NOTE] },
     ],
@@ -41,7 +41,7 @@ export const INFO_PAGES_CONTENT: Record<string, InfoPage> = {
     updatedAt: '2026-11-20',
     sections: [
       { heading: 'Evden İade', paragraphs: ['Satın aldığınız ürünü, teslim tarihinden itibaren 14 gün içinde iade edebilirsiniz. İade talebinizi Hesabım > Siparişlerim sayfasından ilgili siparişi seçerek oluşturabilirsiniz.', 'Talebiniz onaylandığında size bir iade kodu verilir; ürünü orijinal ambalajı ve etiketiyle birlikte anlaşmalı kargo şubesine teslim etmeniz yeterlidir.'] },
-      { heading: 'Mağazadan Değişim', paragraphs: ['Online satın aldığınız ürünleri fatura veya sipariş numarasıyla tüm Tribün Store mağazalarında beden ya da renk değişimi için kullanabilirsiniz.'] },
+      { heading: 'Mağazadan Değişim', paragraphs: ['Online satın aldığınız ürünleri fatura veya sipariş numarasıyla tüm Fener Store mağazalarında beden ya da renk değişimi için kullanabilirsiniz.'] },
       { heading: 'İade Edilemeyen Ürünler', paragraphs: ['Aşağıdaki ürünler hijyen ve kişiselleştirme nedeniyle iade ve değişim kapsamı dışındadır:'], list: ['İsim / numara baskısı yapılmış formalar', 'Ambalajı açılmış kişisel bakım ürünleri', 'Kullanılmış veya etiketi çıkarılmış ürünler'] },
       { heading: 'Ücret İadesi', paragraphs: ['İade edilen ürün depomuza ulaşıp kontrol edildikten sonra ücret iadesi, ödemede kullandığınız yönteme 3 iş günü içinde yapılır. Bankanıza bağlı olarak hesabınıza yansıması birkaç gün sürebilir.', DEMO_NOTE] },
     ],
@@ -114,7 +114,7 @@ export const INFO_PAGES_CONTENT: Record<string, InfoPage> = {
     description: 'Üyelik koşulları ve tarafların hak ve yükümlülükleri (örnek metin).',
     updatedAt: '2026-11-01',
     sections: [
-      { heading: 'Taraflar', paragraphs: ['Bu sözleşme, Tribün Store (kurgusal) ile siteye üye olan kullanıcı arasında, üyeliğin kurulmasıyla yürürlüğe girer.'] },
+      { heading: 'Taraflar', paragraphs: ['Bu sözleşme, Fener Store (kurgusal) ile siteye üye olan kullanıcı arasında, üyeliğin kurulmasıyla yürürlüğe girer.'] },
       { heading: 'Üyenin Yükümlülükleri', paragraphs: ['Üye, kayıt sırasında doğru bilgi vermeyi ve şifresini üçüncü kişilerle paylaşmamayı kabul eder.'] },
       { heading: 'Sona Erme', paragraphs: ['Üye dilediği zaman üyeliğini sonlandırabilir.', DEMO_NOTE] },
     ],
@@ -138,7 +138,7 @@ export const INFO_PAGES_CONTENT: Record<string, InfoPage> = {
     description: 'Mesafeli satış öncesi bilgilendirme (örnek metin).',
     updatedAt: '2026-11-01',
     sections: [
-      { heading: 'Satıcı Bilgileri', paragraphs: ['Unvan: Tribün Store (kurgusal) — Adres: Örnek Cad. No: 12, İstanbul — Telefon: 0850 000 00 00'] },
+      { heading: 'Satıcı Bilgileri', paragraphs: ['Unvan: Fener Store (kurgusal) — Adres: Örnek Cad. No: 12, İstanbul — Telefon: 0850 000 00 00'] },
       { heading: 'Ürün ve Ödeme', paragraphs: ['Sipariş edilen ürünlerin temel nitelikleri, vergiler dahil toplam fiyatı ve ödeme şekli ödeme adımındaki sipariş özetinde gösterilir.'] },
       { heading: 'Cayma Hakkı', paragraphs: ['Teslimattan itibaren 14 gün içinde cayma hakkınızı kullanabilirsiniz; kişiselleştirilmiş ürünler bu hakkın kapsamı dışındadır.', DEMO_NOTE] },
     ],

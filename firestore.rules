@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Tribün Store — Firestore güvenlik kuralları
+// Fener Store — Firestore güvenlik kuralları
 // İlke: Her kullanıcı yalnızca KENDİ verisine erişir. Ürün yorumları herkese açık okunur.
 // Koleksiyonlar: users, carts, favorites, addresses, orders, reviews, giftCards
 service cloud.firestore {

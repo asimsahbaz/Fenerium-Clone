@@ -29,7 +29,7 @@ export const COLORS: Record<string, ColorOption> = {
 
 export const BRANDS: Brand[] = [
   { slug: 'arena-pro', name: 'Arena Pro', logoText: 'ARENA PRO', color: '#1D3075', founded: 1998, tagline: 'Sahada ve tribünde teknik performans', description: 'Maç ve antrenman formalarının kurgusal teknik sponsoru. Nefes alan kumaşlar ve hafif kesimlerle sezonun tüm formaları bu markada.' },
-  { slug: 'tribun-originals', name: 'Tribün Originals', logoText: 'TRİBÜN', color: '#24326D', founded: 2010, tagline: 'Tribünden sokağa günlük stil', description: 'Taraftar kültüründen ilham alan günlük giyim serisi: sweatshirt, kapüşonlu ve tişörtler.' },
+  { slug: 'fener-originals', name: 'Fener Originals', logoText: 'FENER', color: '#24326D', founded: 2010, tagline: 'Tribünden sokağa günlük stil', description: 'Taraftar kültüründen ilham alan günlük giyim serisi: sweatshirt, kapüşonlu ve tişörtler.' },
   { slug: 'lacivert-line', name: 'Lacivert Line', logoText: 'LACİVERT LINE', color: '#1A2552', founded: 2004, tagline: 'Zamansız lacivert koleksiyonlar', description: 'Daha şık kesimler ve premium kumaşlar arayanlar için ceket, mont ve polo seçenekleri.' },
   { slug: 'sari-seri', name: 'Sarı Seri', logoText: 'SARI SERİ', color: '#B8A800', founded: 2015, tagline: 'Retro ruh, modern dokunuş', description: 'Eski sezonların tasarımlarından ilham alan retro forma ve aksesuar serisi.' },
   { slug: 'derbi-wear', name: 'Derbi Wear', logoText: 'DERBİ', color: '#366CE0', founded: 2012, tagline: 'Maç günü aksesuarları', description: 'Atkı, bere, bayrak ve şapka gibi maç günü vazgeçilmezleri.' },
@@ -272,7 +272,7 @@ export const BANNERS: Banner[] = [
 export const COLLECTIONS: Collection[] = [
   { slug: 'yildonumu', title: 'Yıldönümü Koleksiyonu', to: '/kategori/erkek/giyim/ust-giyim', image: '/images/collections/yildonumu.svg' },
   { slug: 'antrenman', title: 'Antrenman Ürünleri', to: '/kategori/erkek/futbol/antrenman', image: '/images/collections/antrenman.svg' },
-  { slug: 'tribun', title: 'Tribün Ürünleri', to: '/marka/tribun-originals', image: '/images/collections/tribun.svg' },
+  { slug: 'tribun', title: 'Tribün Ürünleri', to: '/marka/fener-originals', image: '/images/collections/tribun.svg' },
   { slug: 'retro', title: 'Retro Koleksiyon', to: '/marka/sari-seri', image: '/images/collections/retro.svg' },
   { slug: 'basketbol', title: 'Basketbol', to: '/kategori/erkek/basketbol', image: '/images/collections/basketbol.svg' },
   { slug: 'kis', title: 'Kış Aksesuarları', to: '/kategori/aksesuar/bere-sapka', image: '/images/collections/kis.svg' },
@@ -296,16 +296,16 @@ const map = (lon: number, lat: number) => {
 }
 
 export const STORES: StoreLocation[] = [
-  { id: 's1', name: 'Tribün Store Kadıköy', city: 'İstanbul', district: 'Kadıköy', address: 'Örnek Cad. No: 12', phone: '0850 000 00 01', hours: '10:00 - 22:00', type: 'magaza', ...map(29.03, 40.99) },
-  { id: 's2', name: 'Tribün Store Stadyum', city: 'İstanbul', district: 'Kadıköy', address: 'Stadyum Sok. No: 1 (Kapı 3)', phone: '0850 000 00 02', hours: 'Maç günleri 09:00 - 23:00', type: 'stadyum', ...map(29.05, 40.98) },
-  { id: 's3', name: 'Tribün Store Ataşehir AVM', city: 'İstanbul', district: 'Ataşehir', address: 'Deneme AVM, Kat 2', phone: '0850 000 00 03', hours: '10:00 - 22:00', type: 'avm', ...map(29.12, 40.99) },
-  { id: 's4', name: 'Tribün Store Ankara', city: 'Ankara', district: 'Çankaya', address: 'Temsili Bulvarı No: 45', phone: '0850 000 00 04', hours: '10:00 - 21:00', type: 'magaza', ...map(32.86, 39.93) },
-  { id: 's5', name: 'Tribün Store İzmir', city: 'İzmir', district: 'Konak', address: 'Kordon Örnek Sok. No: 8', phone: '0850 000 00 05', hours: '10:00 - 21:00', type: 'magaza', ...map(27.14, 38.42) },
-  { id: 's6', name: 'Tribün Store Bursa AVM', city: 'Bursa', district: 'Nilüfer', address: 'Örnek AVM, Kat 1', phone: '0850 000 00 06', hours: '10:00 - 22:00', type: 'avm', ...map(28.95, 40.21) },
-  { id: 's7', name: 'Tribün Store Antalya', city: 'Antalya', district: 'Muratpaşa', address: 'Sahil Örnek Cad. No: 21', phone: '0850 000 00 07', hours: '10:00 - 22:00', type: 'magaza', ...map(30.71, 36.89) },
-  { id: 's8', name: 'Tribün Store Trabzon', city: 'Trabzon', district: 'Ortahisar', address: 'Meydan Örnek Sok. No: 3', phone: '0850 000 00 08', hours: '10:00 - 21:00', type: 'magaza', ...map(39.72, 41.0) },
-  { id: 's9', name: 'Tribün Store Eskişehir AVM', city: 'Eskişehir', district: 'Tepebaşı', address: 'Deneme AVM, Kat 0', phone: '0850 000 00 09', hours: '10:00 - 22:00', type: 'avm', ...map(30.52, 39.78) },
-  { id: 's10', name: 'Tribün Store Adana', city: 'Adana', district: 'Seyhan', address: 'Örnek Bulvarı No: 77', phone: '0850 000 00 10', hours: '10:00 - 21:00', type: 'magaza', ...map(35.32, 37.0) },
+  { id: 's1', name: 'Fener Store Kadıköy', city: 'İstanbul', district: 'Kadıköy', address: 'Örnek Cad. No: 12', phone: '0850 000 00 01', hours: '10:00 - 22:00', type: 'magaza', ...map(29.03, 40.99) },
+  { id: 's2', name: 'Fener Store Stadyum', city: 'İstanbul', district: 'Kadıköy', address: 'Stadyum Sok. No: 1 (Kapı 3)', phone: '0850 000 00 02', hours: 'Maç günleri 09:00 - 23:00', type: 'stadyum', ...map(29.05, 40.98) },
+  { id: 's3', name: 'Fener Store Ataşehir AVM', city: 'İstanbul', district: 'Ataşehir', address: 'Deneme AVM, Kat 2', phone: '0850 000 00 03', hours: '10:00 - 22:00', type: 'avm', ...map(29.12, 40.99) },
+  { id: 's4', name: 'Fener Store Ankara', city: 'Ankara', district: 'Çankaya', address: 'Temsili Bulvarı No: 45', phone: '0850 000 00 04', hours: '10:00 - 21:00', type: 'magaza', ...map(32.86, 39.93) },
+  { id: 's5', name: 'Fener Store İzmir', city: 'İzmir', district: 'Konak', address: 'Kordon Örnek Sok. No: 8', phone: '0850 000 00 05', hours: '10:00 - 21:00', type: 'magaza', ...map(27.14, 38.42) },
+  { id: 's6', name: 'Fener Store Bursa AVM', city: 'Bursa', district: 'Nilüfer', address: 'Örnek AVM, Kat 1', phone: '0850 000 00 06', hours: '10:00 - 22:00', type: 'avm', ...map(28.95, 40.21) },
+  { id: 's7', name: 'Fener Store Antalya', city: 'Antalya', district: 'Muratpaşa', address: 'Sahil Örnek Cad. No: 21', phone: '0850 000 00 07', hours: '10:00 - 22:00', type: 'magaza', ...map(30.71, 36.89) },
+  { id: 's8', name: 'Fener Store Trabzon', city: 'Trabzon', district: 'Ortahisar', address: 'Meydan Örnek Sok. No: 3', phone: '0850 000 00 08', hours: '10:00 - 21:00', type: 'magaza', ...map(39.72, 41.0) },
+  { id: 's9', name: 'Fener Store Eskişehir AVM', city: 'Eskişehir', district: 'Tepebaşı', address: 'Deneme AVM, Kat 0', phone: '0850 000 00 09', hours: '10:00 - 22:00', type: 'avm', ...map(30.52, 39.78) },
+  { id: 's10', name: 'Fener Store Adana', city: 'Adana', district: 'Seyhan', address: 'Örnek Bulvarı No: 77', phone: '0850 000 00 10', hours: '10:00 - 21:00', type: 'magaza', ...map(35.32, 37.0) },
 ]
 
 export const FAQ: FaqItem[] = [
@@ -330,7 +330,7 @@ export const SHIPPING_OPTIONS: ShippingOption[] = [
 ]
 
 export const COUPONS: Coupon[] = [
-  { code: 'TRIBUN10', type: 'percent', value: 10, minTotal: 500, description: '500 TL ve üzeri sepette %10 indirim' },
+  { code: 'FENER10', type: 'percent', value: 10, minTotal: 500, description: '500 TL ve üzeri sepette %10 indirim' },
   { code: 'HOSGELDIN150', type: 'fixed', value: 150, minTotal: 1000, firstOrderOnly: true, description: '1.000 TL ve üzeri ilk siparişe 150 TL indirim' },
 ]
 

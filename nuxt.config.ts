@@ -83,7 +83,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'tr' },
-      titleTemplate: '%s | Tribün Store',
+      titleTemplate: '%s | Fener Store',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

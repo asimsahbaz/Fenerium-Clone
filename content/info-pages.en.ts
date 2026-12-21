@@ -11,10 +11,10 @@ export const INFO_PAGES_CONTENT_EN: Record<string, InfoPage> = {
     slug: 'hakkimizda',
     titleStrong: 'About',
     titleRest: 'Us',
-    description: 'Tribün Store is a fictional licensed merchandise store that brings fan culture into everyday life.',
+    description: 'Fener Store is a fictional store that brings fan culture into everyday life; it is not an official club store.',
     updatedAt: '2026-12-01',
     sections: [
-      { heading: 'Who Are We?', paragraphs: ['Tribün Store is a fictional store brand that brings fans together with jerseys, training gear, accessories and gifts. This site was developed as an educational interface clone of the fenerium.com front end.', 'All products offered in our stores and online channel were generated as sample data for this project.'] },
+      { heading: 'Who Are We?', paragraphs: ['Fener Store is a fictional store brand that brings fans together with jerseys, training gear, accessories and gifts. This site was developed as an educational interface clone of the fenerium.com front end; it is not affiliated with any club or company, and no club logos or product photos are used.', 'All products offered in our stores and online channel were generated as sample data for this project.'] },
       { heading: 'What Do We Offer?', paragraphs: ['We offer a wide range of products, from this season\'s match jerseys to everyday clothing, and from home décor to accessories for your furry friends.'], list: ['Personalised jerseys with name and number prints', 'Campaign and outlet products', 'Click & collect from our stores', 'Easy returns and exchanges'] },
       { heading: 'Project Note', paragraphs: [DEMO_NOTE] },
     ],
@@ -27,7 +27,7 @@ export const INFO_PAGES_CONTENT_EN: Record<string, InfoPage> = {
     updatedAt: '2026-11-20',
     sections: [
       { heading: 'Returns from Home', paragraphs: ['You can return a purchased product within 14 days of delivery. Create your return request from My Account > My Orders by selecting the relevant order.', 'Once your request is approved you receive a return code; simply hand the product, in its original packaging and with its tags, to a partner courier branch.'] },
-      { heading: 'In-Store Exchange', paragraphs: ['Products bought online can be exchanged for another size or colour at any Tribün Store with your invoice or order number.'] },
+      { heading: 'In-Store Exchange', paragraphs: ['Products bought online can be exchanged for another size or colour at any Fener Store with your invoice or order number.'] },
       { heading: 'Non-Returnable Products', paragraphs: ['For hygiene and personalisation reasons, the following products cannot be returned or exchanged:'], list: ['Jerseys printed with a name / number', 'Personal care products with opened packaging', 'Used products or products with removed tags'] },
       { heading: 'Refunds', paragraphs: ['Once the returned product reaches our warehouse and is checked, the refund is issued to your original payment method within 3 business days. Depending on your bank, it may take a few more days to appear in your account.', DEMO_NOTE] },
     ],
@@ -100,7 +100,7 @@ export const INFO_PAGES_CONTENT_EN: Record<string, InfoPage> = {
     description: 'Membership terms and the rights and obligations of the parties (sample text).',
     updatedAt: '2026-11-01',
     sections: [
-      { heading: 'Parties', paragraphs: ['This agreement takes effect between Tribün Store (fictional) and the user who signs up to the site, once the membership is created.'] },
+      { heading: 'Parties', paragraphs: ['This agreement takes effect between Fener Store (fictional) and the user who signs up to the site, once the membership is created.'] },
       { heading: 'Member Obligations', paragraphs: ['The member agrees to provide accurate information during registration and not to share their password with third parties.'] },
       { heading: 'Termination', paragraphs: ['The member may end their membership at any time.', DEMO_NOTE] },
     ],
@@ -124,7 +124,7 @@ export const INFO_PAGES_CONTENT_EN: Record<string, InfoPage> = {
     description: 'Information before a distance sale (sample text).',
     updatedAt: '2026-11-01',
     sections: [
-      { heading: 'Seller Information', paragraphs: ['Title: Tribün Store (fictional) — Address: Örnek Cad. No: 12, Istanbul — Phone: 0850 000 00 00'] },
+      { heading: 'Seller Information', paragraphs: ['Title: Fener Store (fictional) — Address: Örnek Cad. No: 12, Istanbul — Phone: 0850 000 00 00'] },
       { heading: 'Product and Payment', paragraphs: ['The key features of the ordered products, the total price including taxes and the payment method are shown in the order summary at checkout.'] },
       { heading: 'Right of Withdrawal', paragraphs: ['You can exercise your right of withdrawal within 14 days of delivery; personalised products are excluded from this right.', DEMO_NOTE] },
     ],

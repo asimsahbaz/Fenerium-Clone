@@ -66,9 +66,9 @@ describe('diğer uç noktalar', () => {
   })
 
   it('kupon kodu büyük/küçük harf duyarsızdır, geçersiz kod 404 döner', async () => {
-    const ok = await request(app).get('/api/coupons/tribun10')
+    const ok = await request(app).get('/api/coupons/fener10')
     expect(ok.status).toBe(200)
-    expect(ok.body.data).toMatchObject({ code: 'TRIBUN10', type: 'percent' })
+    expect(ok.body.data).toMatchObject({ code: 'FENER10', type: 'percent' })
     expect((await request(app).get('/api/coupons/YOKBOYLE')).status).toBe(404)
   })
 

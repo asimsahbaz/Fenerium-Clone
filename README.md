@@ -1,10 +1,10 @@
-# Tribün Store — fenerium.com Arayüz Klonu
+# Fener Store — fenerium.com Arayüz Klonu
 
 Web Programlama dersi dönem projesi. [fenerium.com](https://fenerium.com/) e-ticaret sitesinin ön yüzü
 **Nuxt 3 + TypeScript + Pinia + Express + Firebase** ile, Atomic Design ilkelerine göre yeniden yazılmıştır.
 
 > **Etik not:** Bu bir eğitim projesidir. Arayüzde gerçek marka kullanılmaz; mağaza adı kurgusal
-> **"Tribün Store"**dur. Hedef sitenin logosu, fotoğrafları ve metinleri kopyalanmamış, siteden veri
+> **"Fener Store"**dur. Hedef sitenin logosu, fotoğrafları ve metinleri kopyalanmamış, siteden veri
 > kazınmamıştır (scraping yok). Ürün görselleri `scripts/generate-data.ts` ile üretilen SVG çizimlerdir;
 > ürün, marka, oyuncu ve mağaza adları uydurmadır. Site arama motorlarına kapalıdır (`noindex`, `robots.txt`).
 
@@ -63,13 +63,13 @@ npm run dev   # Nuxt → http://localhost:3000
 
 | E-posta | Şifre |
 | --- | --- |
-| `test@tribun.dev` | `Tribun2026` |
+| `test@fenerstore.dev` | `Fener2026` |
 
 Bu hesapta 2 adres, 2 örnek sipariş ve yorumlar hazır gelir. Firebase'e bağlanmak için
-[8. bölüme](#8-firebase-auth--firestore) bakın. **Not:** `Tribun2026` yalnızca tarayıcıda çalışan yerel demo
+[8. bölüme](#8-firebase-auth--firestore) bakın. **Not:** `Fener2026` yalnızca tarayıcıda çalışan yerel demo
 veritabanının test şifresidir; gerçek bir hesaba ait değildir. Firebase test kullanıcısının şifresi `.env` ile verilir ve depoya girmez.
 
-Kupon kodları: `TRIBUN10` (%10, en az 500 TL), `HOSGELDIN150` (150 TL, en az 1.000 TL).
+Kupon kodları: `FENER10` (%10, en az 500 TL), `HOSGELDIN150` (150 TL, en az 1.000 TL).
 Test kartı: `4111 1111 1111 1111`, ileri bir tarih, CVV `123` (ödeme **simülasyondur**, kart bilgisi hiçbir yere kaydedilmez).
 
 ## 3. Komutlar

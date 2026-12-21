@@ -4,7 +4,7 @@
 # aşağıdaki URL'leri kendi adreslerinizle güncelleyin. Firebase değerleri panelden girilir (sync: false).
 services:
   - type: web
-    name: tribun-api
+    name: fener-store-api
     runtime: node
     plan: free
     buildCommand: npm ci
@@ -14,10 +14,10 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: API_CORS_ORIGINS
-        value: https://tribun-web.onrender.com
+        value: https://fener-store-web.onrender.com
 
   - type: web
-    name: tribun-web
+    name: fener-store-web
     runtime: node
     plan: free
     # build sırasında SSG sayfaları için API yerelde geçici olarak başlatılır (scripts/run-with-api.mjs)
@@ -27,9 +27,9 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: NUXT_PUBLIC_API_BASE
-        value: https://tribun-api.onrender.com/api
+        value: https://fener-store-api.onrender.com/api
       - key: NUXT_PUBLIC_SITE_URL
-        value: https://tribun-web.onrender.com
+        value: https://fener-store-web.onrender.com
       - key: NUXT_PUBLIC_NOINDEX
         value: "true"
       - key: NUXT_PUBLIC_FIREBASE_API_KEY

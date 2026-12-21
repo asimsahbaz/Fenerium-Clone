@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Atom: Kurgusal "Tribün Store" logosu (arma + ayraç + yazı).
+ * Atom: Kurgusal "Fener Store" logosu (arma + ayraç + yazı).
  * Hedef sitenin logosu kopyalanmamıştır; yalnızca yerleşim (arma | ayraç | yazı) benzetilmiştir.
  */
 withDefaults(defineProps<{ compact?: boolean, light?: boolean }>(), { compact: false, light: false })
@@ -16,9 +16,9 @@ withDefaults(defineProps<{ compact?: boolean, light?: boolean }>(), { compact: f
     </svg>
     <template v-if="!compact">
       <span class="logo__sep" aria-hidden="true" />
-      <span class="logo__word">TRİBÜN<span class="logo__store">STORE</span></span>
+      <span class="logo__word">FENER<span class="logo__store">STORE</span></span>
     </template>
-    <span class="sr-only">Tribün Store</span>
+    <span class="sr-only">Fener Store</span>
   </span>
 </template>
 

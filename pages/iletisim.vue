@@ -73,7 +73,7 @@ usePageSeo({
         <AppIcon name="mail" :size="22" />
         <div>
           <strong>{{ t('info.emailLabel') }}</strong>
-          <a href="mailto:destek@tribunstore.example">destek@tribunstore.example</a>
+          <a href="mailto:destek@fenerstore.example">destek@fenerstore.example</a>
         </div>
       </li>
       <li>

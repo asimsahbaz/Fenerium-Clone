@@ -6,7 +6,7 @@ interface CheckoutDraft {
   shippingMethod: ShippingMethod | null
 }
 
-const DRAFT_KEY = 'tribun:checkout-draft'
+const DRAFT_KEY = 'fener:checkout-draft'
 
 function readDraft(): CheckoutDraft {
   if (!import.meta.client) return { addressId: null, shippingMethod: null }

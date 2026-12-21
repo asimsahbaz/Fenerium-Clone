@@ -1,7 +1,7 @@
 [
   {
     "id": "s1",
-    "name": "Tribün Store Kadıköy",
+    "name": "Fener Store Kadıköy",
     "city": "İstanbul",
     "district": "Kadıköy",
     "address": "Örnek Cad. No: 12",
@@ -19,7 +19,7 @@
   },
   {
     "id": "s2",
-    "name": "Tribün Store Stadyum",
+    "name": "Fener Store Stadyum",
     "city": "İstanbul",
     "district": "Kadıköy",
     "address": "Stadyum Sok. No: 1 (Kapı 3)",
@@ -37,7 +37,7 @@
   },
   {
     "id": "s3",
-    "name": "Tribün Store Ataşehir AVM",
+    "name": "Fener Store Ataşehir AVM",
     "city": "İstanbul",
     "district": "Ataşehir",
     "address": "Deneme AVM, Kat 2",
@@ -55,7 +55,7 @@
   },
   {
     "id": "s4",
-    "name": "Tribün Store Ankara",
+    "name": "Fener Store Ankara",
     "city": "Ankara",
     "district": "Çankaya",
     "address": "Temsili Bulvarı No: 45",
@@ -73,7 +73,7 @@
   },
   {
     "id": "s5",
-    "name": "Tribün Store İzmir",
+    "name": "Fener Store İzmir",
     "city": "İzmir",
     "district": "Konak",
     "address": "Kordon Örnek Sok. No: 8",
@@ -91,7 +91,7 @@
   },
   {
     "id": "s6",
-    "name": "Tribün Store Bursa AVM",
+    "name": "Fener Store Bursa AVM",
     "city": "Bursa",
     "district": "Nilüfer",
     "address": "Örnek AVM, Kat 1",
@@ -109,7 +109,7 @@
   },
   {
     "id": "s7",
-    "name": "Tribün Store Antalya",
+    "name": "Fener Store Antalya",
     "city": "Antalya",
     "district": "Muratpaşa",
     "address": "Sahil Örnek Cad. No: 21",
@@ -127,7 +127,7 @@
   },
   {
     "id": "s8",
-    "name": "Tribün Store Trabzon",
+    "name": "Fener Store Trabzon",
     "city": "Trabzon",
     "district": "Ortahisar",
     "address": "Meydan Örnek Sok. No: 3",
@@ -145,7 +145,7 @@
   },
   {
     "id": "s9",
-    "name": "Tribün Store Eskişehir AVM",
+    "name": "Fener Store Eskişehir AVM",
     "city": "Eskişehir",
     "district": "Tepebaşı",
     "address": "Deneme AVM, Kat 0",
@@ -163,7 +163,7 @@
   },
   {
     "id": "s10",
-    "name": "Tribün Store Adana",
+    "name": "Fener Store Adana",
     "city": "Adana",
     "district": "Seyhan",
     "address": "Örnek Bulvarı No: 77",

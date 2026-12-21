@@ -1,5 +1,5 @@
 /**
- * Tribün Store katalog API'si (Express 5).
+ * Fener Store katalog API'si (Express 5).
  *   npm run api        -> geliştirme (dosya değişince yeniden başlar)
  *   npm run api:start  -> tek seferlik çalıştırma
  */
@@ -26,5 +26,5 @@ const app = createApp({
 })
 
 app.listen(port, () => {
-  console.info(`[api] Tribün Store API http://localhost:${port}/api (CORS: ${corsOrigins.join(', ')})`)
+  console.info(`[api] Fener Store API http://localhost:${port}/api (CORS: ${corsOrigins.join(', ')})`)
 })

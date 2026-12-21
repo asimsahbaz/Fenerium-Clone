@@ -7,7 +7,7 @@ kod üretmez. Kurallar ile görev çelişirse ajan durur ve öğrenciye sorar.
 ## 1. Proje özeti
 
 - **Ne:** fenerium.com ön yüzünün eğitim amaçlı klonu (Web Programlama dönem projesi).
-- **Marka:** Arayüzde gerçek marka kullanılmaz. Mağaza adı **"Tribün Store"** (kurgusal).
+- **Marka:** Arayüzde gerçek marka kullanılmaz. Mağaza adı **"Fener Store"** (kurgusal).
   Logo, ürün fotoğrafı ve metinler hedef siteden **kopyalanmaz**; görseller
   `scripts/generate-data.ts` ile üretilen SVG'lerdir, ürün verisi örnek veridir.
 - **Scraping yasak:** Hedef sitenin API'lerine veya sayfalarına otomatik istek atan kod yazılmaz.

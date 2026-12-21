@@ -66,7 +66,7 @@ Logo, fotoğraf ve metinler alınmadı; yalnızca yerleşim ve ölçüler not ed
 
 ## 4. Bilinçli farklılıklar
 
-- **Marka:** gerçek kulüp adı, arma ve logo yerine kurgusal "Tribün Store" arması (kalkan + yıldız) çizildi.
+- **Marka:** gerçek kulüp adı, arma ve logo yerine kurgusal "Fener Store" arması (kalkan + yıldız) çizildi.
 - **Görseller:** ürün fotoğrafları yerine kod ile üretilmiş SVG çizimler (forma, eşofman, atkı, kupa...).
 - **Metinler:** tüm metinler bu proje için yeniden yazıldı; footer'da eğitim amaçlı klon uyarısı var.
 - **Erişilebilirlik:** hedef sitedeki açık gri metinler (`#9f9f9f`) WCAG AA için koyulaştırıldı.
