@@ -10,6 +10,9 @@ export default defineNitroPlugin((nitroApp) => {
   if (import.meta.dev || import.meta.prerender) return
 
   nitroApp.hooks.hook('render:response', (response, { event }) => {
+    // Hata sayfası Nuxt tarafından iç istekle (/__nuxt_error) üretilip dış yanıta metin olarak kopyalanır;
+    // burada sıkıştırılırsa gövde bozulur. Bu yüzden hata render'ı sıkıştırılmaz.
+    if (event.path.startsWith('/__nuxt_error')) return
     if (typeof response.body !== 'string' || response.body.length < 1024) return
     const headers = response.headers ?? {}
     if (headers['content-encoding']) return

@@ -11,5 +11,11 @@ interface ErrorLike {
 export function throwPageError(error: ErrorLike | null | undefined): void {
   if (!error) return
   const statusCode = error.statusCode && error.statusCode >= 400 ? error.statusCode : 503
-  throw createError({ statusCode, statusMessage: error.statusMessage || error.message || 'Hata', fatal: true })
+  // HTTP durum satırı (statusMessage) yalnızca ASCII olmalı; Türkçe açıklama `message` alanında taşınır
+  throw createError({
+    statusCode,
+    statusMessage: statusCode === 404 ? 'Not Found' : 'Service Unavailable',
+    message: error.message || error.statusMessage || 'Hata',
+    fatal: true,
+  })
 }
