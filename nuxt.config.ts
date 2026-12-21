@@ -147,6 +147,24 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    plugins: [
+      // Geliştirme modunda (npm run dev) Vite, Nuxt'ın yalnızca sunucuda çalışan `import('#app-manifest')`
+      // satırını istemci için de çözmeye çalışıp "Failed to resolve import #app-manifest" yazıyordu
+      // (zararsız ama kafa karıştırıcı). İstemci tarafında bu modül boş bir taslakla karşılanır;
+      // sunucu tarafı ve üretim derlemesi etkilenmez.
+      {
+        name: 'fener:client-app-manifest-stub',
+        apply: 'serve',
+        enforce: 'pre',
+        resolveId(id: string, _importer: string | undefined, options?: { ssr?: boolean }) {
+          if (id === '#app-manifest' && !options?.ssr) return '\0fener-app-manifest-stub'
+          return null
+        },
+        load(id: string) {
+          return id === '\0fener-app-manifest-stub' ? 'export default { prerendered: [] }' : null
+        },
+      },
+    ],
     build: {
       rollupOptions: {
         // ~1 KB'lık çok sayıda paylaşılan JS parçası birleştirilir → ilk yüklemede daha az istek (LCP).

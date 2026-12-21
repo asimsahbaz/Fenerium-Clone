@@ -44,7 +44,7 @@ Neden bu site?
 
 ## 2. Hızlı başlangıç
 
-Gereksinim: **Node.js ≥ 20.12** (22 LTS önerilir), npm 10+.
+Gereksinim: **Node.js 22 LTS (≥ 22.12)**, npm 10+. Node 20 ile de açılır ama `npm install` çok sayıda `EBADENGINE` uyarısı verir (bazı bağımlılıklar Node 22+ ister).
 
 ```bash
 npm install            # bağımlılıklar + nuxt prepare
