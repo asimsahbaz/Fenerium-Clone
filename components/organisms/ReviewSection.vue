@@ -43,20 +43,30 @@ async function load() {
 onMounted(load)
 watch(() => props.product.id, load)
 
+/**
+ * Özet = katalogdaki toplu puan (ürün kartında görünen ortalama ve adet) + bu sitede yazılmış yorumlar.
+ * Böylece ürün kartındaki "4.9 (170)" ile detaydaki özet birbirini tutar.
+ */
 const summary = computed<RatingSummary>(() => {
-  const distribution: RatingSummary['distribution'] = [0, 0, 0, 0, 0]
+  const distribution = ratingDistribution(props.product.rating, props.product.reviewCount)
   for (const r of reviews.value) {
     const i = Math.min(5, Math.max(1, Math.round(r.rating))) - 1
     distribution[i] = (distribution[i] ?? 0) + 1
   }
-  const count = reviews.value.length
-  const average = count ? reviews.value.reduce((s, r) => s + r.rating, 0) / count : 0
-  return { average, count, distribution }
+  const count = props.product.reviewCount + reviews.value.length
+  const total = props.product.rating * props.product.reviewCount + reviews.value.reduce((s, r) => s + r.rating, 0)
+  return { average: count ? total / count : 0, count, distribution }
 })
+/** Bir kullanıcı bir ürüne bir kez yorum yazabilir */
+const alreadyReviewed = computed(() => Boolean(auth.user && reviews.value.some(r => r.userId === auth.user?.uid)))
 
 function openForm() {
   if (!auth.isLoggedIn) {
     ui.openLogin()
+    return
+  }
+  if (alreadyReviewed.value) {
+    toast.info(t('reviews.already'))
     return
   }
   formOpen.value = true
@@ -128,12 +138,12 @@ async function submit() {
       <AppSkeleton v-for="n in 2" :key="n" height="90px" />
     </div>
     <ErrorState v-else-if="failed" :message="t('common.error')" @retry="load" />
-    <EmptyState v-else-if="!reviews.length" icon="message" :title="t('reviews.empty')" compact />
     <template v-else>
-      <RatingSummary :summary="summary" />
-      <div class="reviews__list">
+      <RatingSummary v-if="summary.count" :summary="summary" />
+      <div v-if="reviews.length" class="reviews__list">
         <ReviewItem v-for="r in reviews" :key="r.id" :review="r" />
       </div>
+      <EmptyState v-else icon="message" :title="summary.count ? t('reviews.noWritten') : t('reviews.empty')" compact />
     </template>
   </section>
 </template>

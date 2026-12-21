@@ -65,3 +65,13 @@ export const isJerseyNumber = (value: string): boolean => /^\d{1,2}$/.test(value
 export const isJerseyName = (value: string): boolean => /^[a-zA-ZçğıöşüÇĞİÖŞÜ ]{1,12}$/.test(value.trim())
 
 export const isTrackingNo = (value: string): boolean => /^TS\d{10}$/i.test(value.trim())
+
+/**
+ * Giriş sonrası yönlendirme adresini güvenli hâle getirir (açık yönlendirme / open redirect önlemi):
+ * yalnızca site içi göreli yol kabul edilir; `//kotu.site`, `/\kotu.site`, `https://...` reddedilir.
+ */
+export function safeRedirect(value: unknown, fallback = '/hesabim'): string {
+  if (typeof value !== 'string') return fallback
+  if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\') || /[\r\n\t]/.test(value)) return fallback
+  return value
+}

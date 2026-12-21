@@ -37,8 +37,15 @@ export const useAccountStore = defineStore('account', () => {
   }
 
   async function deleteAddress(id: string) {
+    const wasDefault = addresses.value.find(a => a.id === id)?.isDefault ?? false
     await useServices().data.deleteAddress(uid(), id)
     addresses.value = addresses.value.filter(a => a.id !== id)
+    // Varsayılan adres silindiyse kalan ilk adres varsayılan yapılır (hesapta varsayılansız adres kalmaz)
+    const next = addresses.value[0]
+    if (wasDefault && next) await setDefaultAddress(next.id)
+    // Ödeme akışında seçili adres silindiyse seçim temizlenir
+    const checkout = useCheckoutStore()
+    if (checkout.addressId === id) checkout.addressId = null
   }
 
   async function setDefaultAddress(id: string) {

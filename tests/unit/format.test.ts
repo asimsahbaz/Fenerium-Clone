@@ -57,3 +57,16 @@ describe('şematik harita izdüşümü', () => {
     expect(path.match(/Z/g)).toHaveLength(2)
   })
 })
+
+describe('ratingDistribution', () => {
+  it('adedi ve ortalamayı korur', async () => {
+    const { ratingDistribution } = await import('~/utils/product')
+    for (const [avg, count] of [[4.9, 170], [4.3, 103], [4.5, 2], [5, 10], [3.2, 40]] as const) {
+      const d = ratingDistribution(avg, count)
+      expect(d.reduce((s, n) => s + n, 0)).toBe(count)
+      const mean = d.reduce((s, n, i) => s + n * (i + 1), 0) / count
+      expect(Math.abs(mean - avg)).toBeLessThan(0.05 + 1 / count)
+    }
+    expect(ratingDistribution(4, 0)).toEqual([0, 0, 0, 0, 0])
+  })
+})

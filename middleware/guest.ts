@@ -7,7 +7,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const auth = useAuthStore()
   await auth.whenReady()
   if (auth.isLoggedIn) {
-    const redirect = typeof to.query.redirect === 'string' && to.query.redirect.startsWith('/') ? to.query.redirect : '/hesabim'
+    const redirect = safeRedirect(to.query.redirect)
     return navigateTo(redirect)
   }
 })

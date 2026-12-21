@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  safeRedirect,
   detectCardBrand,
   isCvv,
   isEmail,
@@ -99,5 +100,15 @@ describe('ürün ve kargo doğrulama', () => {
     expect(isTrackingNo('TS2612200001')).toBe(true)
     expect(isTrackingNo('ts2612200001')).toBe(true)
     expect(isTrackingNo('TS26122')).toBe(false)
+  })
+})
+
+describe('safeRedirect', () => {
+  it('yalnızca site içi yolları kabul eder (open redirect önlemi)', () => {
+    expect(safeRedirect('/odeme/adres')).toBe('/odeme/adres')
+    expect(safeRedirect('//kotu.site')).toBe('/hesabim')
+    expect(safeRedirect('/\\kotu.site')).toBe('/hesabim')
+    expect(safeRedirect('https://kotu.site')).toBe('/hesabim')
+    expect(safeRedirect(['/a'])).toBe('/hesabim')
   })
 })

@@ -14,14 +14,14 @@ export function useAuth() {
     await auth.login(credentials)
     toast.success(t('auth.welcomeBack', { name: auth.firstName }))
     ui.closeModal()
-    if (redirect) await navigateTo(redirect)
+    if (redirect) await navigateTo(safeRedirect(redirect))
   }
 
   async function register(input: RegisterInput, redirect?: string | null) {
     await auth.register(input)
     toast.success(t('auth.registered'))
     ui.closeModal()
-    await navigateTo(redirect || '/hesabim')
+    await navigateTo(safeRedirect(redirect))
   }
 
   async function logout() {

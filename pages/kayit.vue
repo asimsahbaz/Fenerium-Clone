@@ -4,7 +4,7 @@ definePageMeta({ layout: 'auth', middleware: 'guest' })
 
 const route = useRoute()
 const { t } = useLocale()
-const redirect = computed(() => (typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/hesabim'))
+const redirect = computed(() => safeRedirect(route.query.redirect))
 
 useHead({ title: () => t('auth.registerTitle'), meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
