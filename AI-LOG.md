@@ -116,8 +116,22 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
   yalnızca istemcide yüklenen forma listesi, hidrasyon sırasında "Yükleniyor..." yazısı gösterirken sunucu "Forma seçin"
   yazmıştı. Düzeltme: yer tutucu, bileşen tarayıcıya bağlandıktan (`onMounted`) sonra değişiyor.
 
-### 17. Test ve kalite
-- 115 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
+### 17. Tam İngilizce desteği (öğrenci geri bildirimi)
+- **Öğrencinin tespiti:** dil İngilizceye alınınca kategori sayfasında yalnızca arayüz yazıları değişiyor, ürün adları,
+  kategoriler, rozetler, menü ve footer Türkçe kalıyordu. İlk sürümde ajan bunu "bilinen eksik" olarak bırakmıştı;
+  öğrenci hocanın kriterinin sitenin tamamını kapsadığını belirtti.
+- **Çözüm:** veri üretim betiği her kayda `i18n.en` ekliyor (`scripts/data/en.ts` sözlükleri; eksik çeviride betik hata
+  veriyor); API dili istek bazında seçiyor; ön yüz her isteğe `lang` ekliyor ve dil değişince veriyi yeniliyor;
+  menü, bilgilendirme sayfaları, bedenler ve görsel içi yazılar da çevrildi.
+- **Ajanın kendi hatası:** ilk denemede tembel hydrate edilen bileşenler dil değişiminden sonra hydrate olunca
+  "Hydration completed but contains mismatches" oluştu; ayrıca zorlama ve görünürlük aynı anda tetiklenince bir
+  bileşen iki kez hydrate ediliyordu. Geliştirme modunda `[Vue warn]` ayrıntıları okunarak bulundu ve
+  `useLocaleLazy` ile düzeltildi (tek seferlik hidrasyon + dil değişmeden önce zorla hidrasyon).
+- **Doğrulama:** üretim derlemesinde ~30 sayfa İngilizce açılıp aşağı kaydırıldı; sayfa metninde özel isimler dışında
+  Türkçe karakterli satır kalmadı, konsol temiz. Sepete Türkçe eklenen ürünün adı dil değişince İngilizceye döndü.
+
+### 18. Test ve kalite
+- 121 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
 

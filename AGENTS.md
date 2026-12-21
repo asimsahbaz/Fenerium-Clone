@@ -74,6 +74,15 @@ Klasörler: `components/atoms`, `components/molecules`, `components/organisms`, 
 - Kaydırmalı listelerde (`scroll-snap`) iç boşluk varsa `scroll-padding` de verilir; aksi hâlde tarayıcı ilk
   yüklemede kendiliğinden kaydırır ve Lighthouse LCP'yi ölçemez.
 
+## 5.2 Çeviri kuralları (i18n)
+
+- Ekranda görünen hiçbir metin koda sabit yazılmaz: arayüz → `t('anahtar')`, menü etiketi → `tp('Türkçe etiket')`
+  (`locales/phrases.ts`), beden → `size(...)`. Yeni katalog verisi `scripts/data/en.ts` sözlüğüne de eklenir.
+- API'den gelen içerik `useApi` ile çekilir (dil parametresi otomatik eklenir); veri yerelde önbelleğe alınıyorsa dil
+  değişiminde `plugins/locale.client.ts` içinde yenilenir.
+- Tembel hydrate edilecek bileşen `Lazy... hydrate-on-*` yerine `defineLocaleLazy()` ile tanımlanır (aksi hâlde dil
+  değişince hidrasyon uyuşmazlığı olur).
+
 ## 6. Render stratejisi
 
 `nuxt.config.ts > routeRules` tek doğruluk kaynağıdır. Yeni sayfa eklenince bu dosyada sınıflandırılır:

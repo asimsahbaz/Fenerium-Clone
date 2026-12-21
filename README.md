@@ -81,7 +81,7 @@ Test kartı: `4111 1111 1111 1111`, ileri bir tarih, CVV `123` (ödeme **simüla
 | `npm run build` | Üretim derlemesi (`nuxt build`). SSG sayfaları için API'yi otomatik başlatır/kapatır |
 | `npm run start` | Derlenmiş SSR sunucusunu çalıştırır (`.output/server/index.mjs`) — API ayrıca çalışmalı |
 | `npm run generate` | Statik çıktı (`nuxt generate`) → `.output/public` |
-| `npm run test` | Vitest — 115 test (birim, API entegrasyon, Pinia store, bileşen) |
+| `npm run test` | Vitest — 121 test (birim, API entegrasyon, Pinia store, bileşen) |
 | `npm run lint` | ESLint (`no-explicit-any: error`) |
 | `npm run typecheck` | `nuxt typecheck` + Express ve Nitro için `tsc` |
 | `npm run data:generate` | Örnek katalog verisini ve SVG görselleri yeniden üretir |
@@ -268,7 +268,7 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 
 ## 11. Bonuslar
 
-- **Vitest birim testleri:** 115 test, 12 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
+- **Vitest birim testleri:** 121 test, 12 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
   form doğrulama, URL filtre senkronu, i18n anahtar eşitliği, katalog veri bütünlüğü, filtre/facet mantığı,
   **supertest** ile API uç noktaları, Pinia sepet/favori store'ları ve **@nuxt/test-utils** ile bileşen testleri.
 - **Lighthouse (performans ≥ 80):** üretim derlemesinde (`npm run build && npm run start`) ölçüldü. Raporlar: `docs/lighthouse/`.
@@ -292,8 +292,20 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 - **Erişilebilirlik:** "İçeriğe geç" bağlantısı, tüm pencerelerde odak tuzağı + `Esc`, `aria-*` etiketleri,
   canlı bölgeler (`aria-live`), klavye ile kullanılabilir radyo/kart seçimleri, WCAG AA kontrast (#6f6f6f metin grisi),
   mantıklı başlık hiyerarşisi, `prefers-reduced-motion` desteği, form hatalarının `aria-describedby` ile bağlanması.
-- **Çoklu dil (i18n):** Türkçe / İngilizce, tip güvenli mesaj anahtarları (eksik anahtar derleme hatası verir),
-  çerezle hatırlanır, SSR'da doğru dilde render edilir, fiyat/tarih biçimi dile göre değişir.
+- **Çoklu dil (i18n):** Türkçe / İngilizce — sitenin **tamamı** çevrilir:
+  - Arayüz metinleri: tip güvenli mesaj anahtarları (`locales/tr.ts`, `en.ts`; eksik anahtar derleme hatası verir).
+  - Katalog içeriği: ürün adları, açıklamalar, renkler, rozetler, kategoriler, markalar, kampanyalar, banner'lar,
+    koleksiyonlar, SSS, mağaza saatleri, kargo seçenekleri. Her veri kaydında `i18n.en` alanı var; Express API
+    isteğin `?lang=en` parametresine göre (AsyncLocalStorage ile istek bazında) birleştirip döndürür. `useApi` bu
+    parametreyi her isteğe otomatik ekler.
+  - Menü/footer etiketleri (`locales/phrases.ts`), bilgilendirme sayfaları (`content/info-pages.en.ts`),
+    beden etiketleri (`5-6 Yaş` → `5-6 yrs`, `utils/sizes.ts`) ve banner/koleksiyon görsellerindeki yazılar (`*.en.svg`).
+  - Dil değişince veriler yeni dilde yeniden çekilir, sepet ve "son gezdiklerin" metinleri güncellenir.
+    SSG sayfalarında dil, gecikmeli hydrate edilen bölümler (footer, mega menü) önce hydrate edildikten sonra
+    değiştirilir (`composables/useLocaleLazy.ts`) — böylece hidrasyon uyuşmazlığı oluşmaz.
+  - Çerezle hatırlanır, SSR'da doğru dilde render edilir, fiyat/tarih biçimi dile göre değişir.
+  - Testler: menüdeki her etiketin ve her bilgilendirme sayfasının İngilizcesi olduğu, API'nin İngilizce yanıtında
+    Türkçe metin kalmadığı otomatik denetlenir.
 - **Karanlık tema:** sistem tercihine uyar, elle değiştirilebilir, ilk boyamadan önce uygulanır (yanıp sönme yok).
 
   ![Mobil karanlık tema](docs/ekran-goruntuleri/09-mobil-karanlik.jpg)
@@ -305,7 +317,9 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 
 - Ödeme, kargo, stok düşümü ve hediye kartı **simülasyondur**; gerçek ödeme altyapısı yoktur.
 - Sipariş tutarı istemcide hesaplanır; gerçek bir sistemde sunucuda (ör. Cloud Functions) yeniden hesaplanmalıdır.
-- i18n arayüz metinlerini kapsar; katalog içeriği (ürün adları, kategoriler, bilgilendirme metinleri) yalnızca Türkçedir.
+- Özel isimler (marka adları, kurgusal oyuncu ve mağaza/semt adları) ile kullanıcının yazdığı içerik (yorumlar,
+  adres başlıkları, forma üzerindeki isim) çevrilmez. Geliştiriciye yönelik API hata mesajları Türkçedir;
+  arayüz bunları kullanıcıya kendi çeviri anahtarlarıyla gösterir.
 - Firebase modu, bu ortamda Google sunucularına erişilemediği için **gerçek bir projeyle uçtan uca denenmedi**;
   kod Firebase modüler SDK API'sine göre yazıldı ve tip denetiminden geçti, yerel demo modu ise uçtan uca test edildi.
   Teslimden önce kendi Firebase projenizle bir kez denenmelidir (bkz. 8. bölüm).
