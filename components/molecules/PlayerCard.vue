@@ -4,11 +4,12 @@ import type { Player } from '~/types'
 
 const props = defineProps<{ player: Player }>()
 const to = computed(() => `/kisiye-ozel?isim=${encodeURIComponent(props.player.name.split(' ').slice(-1)[0] ?? '')}&numara=${props.player.number}&brans=${props.player.branch}`)
+const { t } = useLocale()
 </script>
 
 <template>
   <NuxtLink :to="to" class="player-card" :aria-label="`${player.name} · ${player.number}`">
-    <AppImage :src="player.image" :alt="`${player.name} forma görseli`" />
+    <AppImage :src="player.image" :alt="t('a11y.playerJersey', { name: player.name })" />
     <span class="player-card__name" aria-hidden="true">{{ player.name }}</span>
     <span class="player-card__meta">{{ player.position }} · #{{ player.number }}</span>
   </NuxtLink>

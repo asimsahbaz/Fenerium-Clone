@@ -6,11 +6,12 @@ const props = withDefaults(defineProps<{ name: string, number: string, striped?:
   trim: '#1D3075',
 })
 
-const label = computed(() => (props.name.trim() || 'İSİM').toLocaleUpperCase('tr-TR').slice(0, 12))
+const label = computed(() => (props.name.trim() || t('customizer.previewName')).toLocaleUpperCase('tr-TR').slice(0, 12))
 const num = computed(() => props.number.trim() || '00')
 const SHAPE = 'M232 148 L162 172 L84 262 L146 318 L176 296 L176 682 L424 682 L424 296 L454 318 L516 262 L438 172 L368 148 Q300 170 232 148 Z'
 const clipId = useId()
 const stripes = Array.from({ length: 6 }, (_, i) => 188 + i * 48)
+const { t } = useLocale()
 </script>
 
 <template>

@@ -33,6 +33,10 @@ export const en: Messages = {
     copied: 'Copied',
   },
   a11y: {
+    homeLink: 'Tribün Store — Home',
+    zoomImage: '{alt} — enlarge',
+    playerJersey: '{name} jersey image',
+    remove: 'Remove',
     skip: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -252,6 +256,11 @@ export const en: Messages = {
     cardNotStored: 'Your card details are never stored.',
   },
   order: {
+    shippingNames: {
+      'standard': 'Standard Delivery',
+      'express': 'Express Delivery',
+      'store-pickup': 'Click & Collect',
+    },
     confirmed: 'Your Order Has Been Received!',
     thanks: 'Thank you, {name}. Your order summary is below.',
     number: 'Order No',
@@ -414,6 +423,8 @@ export const en: Messages = {
     isDefault: 'Save as default address',
   },
   footer: {
+    paymentMethods: 'Payment methods',
+    infoPages: 'Information pages',
     help: 'HELP',
     company: 'TRİBÜN STORE',
     legal: 'DATA PROTECTION',
@@ -443,6 +454,7 @@ export const en: Messages = {
     seoDescription: 'Jerseys, training gear, accessories and gifts. An educational fenerium.com front-end clone.',
   },
   customizer: {
+    previewName: 'NAME',
     title: 'Create Your Jersey',
     subtitle: 'Choose your sport and jersey, add your name and number.',
     branch: 'Sport',
@@ -551,7 +563,7 @@ export const en: Messages = {
     description: 'Last season favorites with up to 60% off.',
   },
   info: {
-    turkishOnly: 'This content is available in Turkish only.',
+    faqDescription: 'Frequently asked questions about orders, shipping, returns, payment and personalised products.',
     lastUpdated: 'Last updated: {date}',
     contactForm: 'Write to Us',
     subject: 'Subject',

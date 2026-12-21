@@ -2,7 +2,15 @@
 /**
  * Ana sayfa — SSR. Tüm vitrin bölümleri tek istekle (/api/home) sunucuda çekilir.
  */
+import { hydrateOnVisible } from 'vue'
+
 const { t } = useLocale()
+// Görününce hidrasyona giren vitrin bölümleri (dil değişiminde önce hidrasyona zorlanır — bkz. useLocaleLazy)
+const ProductSliderLazy = defineLocaleLazy(() => import('~/components/organisms/ProductSlider.vue'), hydrateOnVisible())
+const JerseyCustomizerLazy = defineLocaleLazy(() => import('~/components/organisms/JerseyCustomizer.vue'), hydrateOnVisible())
+const PromoBannerLazy = defineLocaleLazy(() => import('~/components/organisms/PromoBanner.vue'), hydrateOnVisible())
+const CardSliderLazy = defineLocaleLazy(() => import('~/components/organisms/CardSlider.vue'), hydrateOnVisible())
+const LegendBannerLazy = defineLocaleLazy(() => import('~/components/organisms/LegendBanner.vue'), hydrateOnVisible())
 const { data, status, error, refresh } = useHomeData()
 
 usePageSeo({
@@ -31,28 +39,28 @@ usePageSeo({
 
       <ProductSlider :title="t('home.bestsellers')" :products="data.bestsellers" priority-first />
       <!-- Ekranın altında kalan bölümler görünür olduklarında hydrate edilir (Nuxt delayed hydration → daha az TBT) -->
-      <LazyProductSlider hydrate-on-visible :title="t('home.mostFavorited')" :products="data.mostFavorited" />
-      <LazyProductSlider hydrate-on-visible :title="t('home.newArrivals')" :products="data.newArrivals" />
+      <ProductSliderLazy :title="t('home.mostFavorited')" :products="data.mostFavorited" />
+      <ProductSliderLazy :title="t('home.newArrivals')" :products="data.newArrivals" />
 
       <div class="container home__customizer">
-        <LazyJerseyCustomizer hydrate-on-visible />
+        <JerseyCustomizerLazy />
       </div>
 
-      <LazyPromoBanner v-if="data.midBanner" hydrate-on-visible :banner="data.midBanner" class="home__promo" />
+      <PromoBannerLazy v-if="data.midBanner" :banner="data.midBanner" class="home__promo" />
 
-      <LazyCardSlider hydrate-on-visible :title="t('home.collections')" :items="data.collections" :per-view="3">
+      <CardSliderLazy :title="t('home.collections')" :items="data.collections" :per-view="3">
         <template #item="{ item }">
           <CollectionCard :collection="item" />
         </template>
-      </LazyCardSlider>
+      </CardSliderLazy>
 
-      <LazyCardSlider hydrate-on-visible :title="t('home.players')" :items="data.players" :per-view="3" :per-view-mobile="1.4" tone="soft">
+      <CardSliderLazy :title="t('home.players')" :items="data.players" :per-view="3" :per-view-mobile="1.4" tone="soft">
         <template #item="{ item }">
           <PlayerCard :player="item" />
         </template>
-      </LazyCardSlider>
+      </CardSliderLazy>
 
-      <LazyLegendBanner hydrate-on-visible />
+      <LegendBannerLazy />
 
       <section class="container home__brands" :aria-label="t('home.brandsTitle')">
         <ul class="home__brand-list no-scrollbar">

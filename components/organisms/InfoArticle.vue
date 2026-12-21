@@ -3,7 +3,7 @@
 import type { InfoPage } from '~/content/info-pages'
 
 defineProps<{ page: InfoPage }>()
-const { t, locale, date } = useLocale()
+const { t, date } = useLocale()
 </script>
 
 <template>
@@ -11,9 +11,6 @@ const { t, locale, date } = useLocale()
     <h1 class="info-article__title">
       <strong>{{ page.titleStrong }}</strong> {{ page.titleRest }}
     </h1>
-    <p v-if="locale === 'en'" class="info-article__lang">
-      <AppIcon name="globe" :size="16" />{{ t('info.turkishOnly') }}
-    </p>
     <div class="prose">
       <p class="info-article__lead">
         {{ page.description }}
@@ -40,7 +37,6 @@ const { t, locale, date } = useLocale()
 <style scoped>
 .info-article__title { margin-bottom: 24px; font-size: 40px; font-weight: 400; line-height: 1.15; }
 .info-article__title strong { font-weight: 700; }
-.info-article__lang { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 10px 12px; border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-sm); }
 .info-article__lead { font-size: var(--fs-md); color: var(--text-2); }
 .info-article__updated { margin-top: 32px; font-size: var(--fs-xs); color: var(--text-subtle); }
 

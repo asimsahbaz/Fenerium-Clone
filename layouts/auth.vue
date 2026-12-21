@@ -14,7 +14,7 @@ const year = new Date().getFullYear()
         <NuxtLink to="/" class="auth-layout__back">
           <AppIcon name="arrow-left" :size="18" />{{ t('common.home') }}
         </NuxtLink>
-        <NuxtLink to="/" aria-label="Tribün Store — Anasayfa">
+        <NuxtLink to="/" :aria-label="t('a11y.homeLink')">
           <AppLogo />
         </NuxtLink>
         <span class="auth-layout__secure"><AppIcon name="lock" :size="16" />SSL</span>

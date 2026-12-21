@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { CartItem, Coupon, Customization, Product } from '~/types'
+import type { CartItem, Coupon, Customization, Product, ProductListResult } from '~/types'
 
 export interface AddToCartInput {
   product: Pick<Product, 'id' | 'slug' | 'name' | 'image' | 'brandName' | 'price' | 'oldPrice' | 'cartDiscountRate' | 'campaignSlugs' | 'color' | 'sizes'>
@@ -137,9 +137,26 @@ export const useCartStore = defineStore('cart', () => {
     coupon.value = readStorage<Coupon | null>(STORAGE_KEYS.coupon, null)
   }
 
+  /** Dil değişince sepetteki ürün adı/marka/renk metinlerini yeni dilde günceller (fiyat ve adet dokunulmaz) */
+  async function relocalize() {
+    if (!items.value.length) return
+    const ids = [...new Set(items.value.map(i => i.productId))]
+    const res = await useApi().get<ProductListResult>('/products', { ids: ids.join(','), limit: 60 })
+    const byId = new Map(res.items.map(p => [p.id, p]))
+    for (const item of items.value) {
+      const p = byId.get(item.productId)
+      if (!p) continue
+      item.name = p.name
+      item.brandName = p.brandName
+      item.colorName = p.color.name
+    }
+    persistLocal()
+  }
+
   return {
     items,
     coupon,
+    relocalize,
     restored,
     totals,
     count,

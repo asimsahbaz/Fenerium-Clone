@@ -1,4 +1,4 @@
-import type { ApiFailure, ApiResponse } from '~/types'
+import type { ApiFailure, ApiResponse, Locale } from '~/types'
 
 type QueryValue = string | number | boolean | string[] | null | undefined
 export type ApiQuery = Record<string, QueryValue>
@@ -47,10 +47,12 @@ function isApiFailure(value: unknown): value is ApiFailure {
 export function useApi() {
   const config = useRuntimeConfig()
   const baseURL = config.public.apiBase
+  // İçerik dili: API ürün/kategori/kampanya metinlerini bu dilde döndürür
+  const locale = useState<Locale>('locale', () => 'tr')
 
   async function get<T>(path: string, query?: ApiQuery): Promise<T> {
     try {
-      const res = await $fetch<ApiResponse<T>>(path, { baseURL, query: cleanQuery(query), retry: 1, timeout: 10000 })
+      const res = await $fetch<ApiResponse<T>>(path, { baseURL, query: { ...cleanQuery(query), lang: locale.value }, retry: 1, timeout: 10000 })
       if (!res.success) throw new ApiRequestError(400, res, 'İstek başarısız')
       return res.data
     }

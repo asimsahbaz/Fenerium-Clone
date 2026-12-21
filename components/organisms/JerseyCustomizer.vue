@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{
   headingLevel?: 'h1' | 'h2'
 }>(), { initialName: '', initialNumber: '', initialBranch: 'futbol', headingLevel: 'h2' })
 
-const { t, price } = useLocale()
+const { t, price, size: sizeText } = useLocale()
 const api = useApi()
 const { add } = useCart()
 
@@ -43,7 +43,7 @@ const jerseyPlaceholder = computed(() => (hydrated.value && status.value === 'pe
 
 const branchOptions = computed<SelectOption<string>[]>(() => (['futbol', 'basketbol', 'voleybol'] as const).map(b => ({ value: b, label: t(`auth.branches.${b}`) })))
 const jerseyOptions = computed<SelectOption<string>[]>(() => (list.value?.items ?? []).map(p => ({ value: p.slug, label: `${p.name} — ${price(p.price)}` })))
-const sizeOptions = computed<SelectOption<string>[]>(() => (product.value?.sizes ?? []).map(s => ({ value: s.size, label: s.size, disabled: s.stock <= 0 })))
+const sizeOptions = computed<SelectOption<string>[]>(() => (product.value?.sizes ?? []).map(s => ({ value: s.size, label: sizeText(s.size), disabled: s.stock <= 0 })))
 
 const branchModel = computed<string | null>({
   get: () => branch.value,

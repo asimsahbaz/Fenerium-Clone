@@ -3,7 +3,7 @@
  * Organism: Masaüstü ana menü + açılır mega menü.
  * Panel CSS :hover / :focus-within ile açılır (JS gerektirmez, SSR uyumlu, klavyeyle gezilebilir).
  */
-const { t } = useLocale()
+const { t, tp } = useLocale()
 const route = useRoute()
 
 // Bir bağlantıya tıklanınca paneli fare çıkana kadar gizle
@@ -40,25 +40,25 @@ watch(() => route.fullPath, () => {
           :aria-haspopup="item.groups.length ? 'true' : undefined"
           @click="suppressed = item.id"
         >
-          <span>{{ item.label }}</span>
+          <span>{{ tp(item.label) }}</span>
         </NuxtLink>
         <div v-if="item.groups.length" class="mega__panel">
           <div class="container mega__panel-inner">
             <div v-for="group in item.groups" :key="group.title" class="mega__group">
               <NuxtLink :to="group.to" class="mega__group-title" @click="suppressed = item.id">
-                {{ group.title }}
+                {{ tp(group.title) }}
               </NuxtLink>
               <ul>
                 <li v-for="link in group.links" :key="link.to">
                   <NuxtLink :to="link.to" class="mega__sublink" @click="suppressed = item.id">
-                    {{ link.label }}
+                    {{ tp(link.label) }}
                   </NuxtLink>
                 </li>
               </ul>
             </div>
             <NuxtLink v-if="item.image" :to="item.to" class="mega__promo" @click="suppressed = item.id">
               <img :src="item.image" alt="" width="640" height="200" loading="lazy">
-              <span>{{ item.label }} →</span>
+              <span>{{ tp(item.label) }} →</span>
             </NuxtLink>
           </div>
         </div>

@@ -4,7 +4,11 @@
  * Oturum ve sepet sayısı yalnızca istemcide bilindiği için <ClientOnly> içinde gösterilir
  * (SSR HTML'i her zaman "misafir" görünümüyle aynıdır → hidrasyon uyuşmazlığı olmaz).
  */
+import { hydrateOnInteraction } from 'vue'
+
 const { t } = useLocale()
+// Mega menü ilk etkileşimde hidrasyona girer (dil değişiminde de — bkz. useLocaleLazy)
+const MegaMenuLazy = defineLocaleLazy(() => import('./MegaMenu.vue'), hydrateOnInteraction(['pointerenter', 'click', 'focus']))
 const ui = useUiStore()
 const auth = useAuthStore()
 const cart = useCartStore()
@@ -65,7 +69,7 @@ async function onLogout() {
   <header class="site-header">
     <div class="site-header__main">
         <div class="container site-header__row">
-          <NuxtLink to="/" class="site-header__logo" aria-label="Tribün Store — Anasayfa">
+          <NuxtLink to="/" class="site-header__logo" :aria-label="t('a11y.homeLink')">
             <AppLogo />
           </NuxtLink>
 
@@ -143,7 +147,7 @@ async function onLogout() {
           </div>
         </div>
     </div>
-    <LazyMegaMenu hydrate-on-interaction class="site-header__nav" />
+    <MegaMenuLazy class="site-header__nav" />
   </header>
 </template>
 

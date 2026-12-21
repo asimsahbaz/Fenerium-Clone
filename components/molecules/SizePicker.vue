@@ -4,6 +4,7 @@ import type { SizeStock } from '~/types'
 
 const model = defineModel<string | null>({ default: null })
 withDefaults(defineProps<{ sizes: SizeStock[], label: string, invalid?: boolean, compact?: boolean }>(), { invalid: false, compact: false })
+const { size } = useLocale()
 </script>
 
 <template>
@@ -14,7 +15,7 @@ withDefaults(defineProps<{ sizes: SizeStock[], label: string, invalid?: boolean,
     <AppSizeOption
       v-for="s in sizes"
       :key="s.size"
-      :label="s.size"
+      :label="size(s.size)"
       :compact="compact"
       :selected="model === s.size"
       :disabled="s.stock <= 0"

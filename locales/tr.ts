@@ -34,6 +34,10 @@ export const tr = {
     copied: 'Kopyalandı',
   },
   a11y: {
+    homeLink: 'Tribün Store — Anasayfa',
+    zoomImage: '{alt} — büyüt',
+    playerJersey: '{name} forma görseli',
+    remove: 'Kaldır',
     skip: 'İçeriğe geç',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
@@ -253,6 +257,11 @@ export const tr = {
     cardNotStored: 'Kart bilgileriniz hiçbir yere kaydedilmez.',
   },
   order: {
+    shippingNames: {
+      'standard': 'Standart Teslimat',
+      'express': 'Hızlı Teslimat',
+      'store-pickup': 'Mağazadan Teslim Al',
+    },
     confirmed: 'Siparişiniz Alındı!',
     thanks: 'Teşekkür ederiz, {name}. Sipariş özetiniz aşağıdadır.',
     number: 'Sipariş No',
@@ -415,6 +424,8 @@ export const tr = {
     isDefault: 'Varsayılan adres olarak kaydet',
   },
   footer: {
+    paymentMethods: 'Ödeme yöntemleri',
+    infoPages: 'Bilgilendirme sayfaları',
     help: 'YARDIM',
     company: 'TRİBÜN STORE',
     legal: 'KİŞİSEL VERİLERİN KORUNMASI',
@@ -444,6 +455,7 @@ export const tr = {
     seoDescription: 'Forma, antrenman ürünleri, aksesuar ve hediyelik ürünler. Eğitim amaçlı fenerium.com ön yüz klonu.',
   },
   customizer: {
+    previewName: 'İSİM',
     title: 'Formanı Oluştur',
     subtitle: 'Branşını ve formanı seç, ismini ve numaranı ekle.',
     branch: 'Branş',
@@ -552,7 +564,7 @@ export const tr = {
     description: 'Geçen sezonun favorileri %60\'a varan indirimle.',
   },
   info: {
-    turkishOnly: 'Bu içerik yalnızca Türkçe olarak sunulmaktadır.',
+    faqDescription: 'Sipariş, kargo, iade, ödeme ve kişiye özel ürünler hakkında sık sorulan sorular.',
     lastUpdated: 'Son güncelleme: {date}',
     contactForm: 'Bize Yazın',
     subject: 'Konu',

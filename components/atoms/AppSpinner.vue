@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /** Atom: Yükleniyor göstergesi */
-withDefaults(defineProps<{ size?: number, label?: string }>(), { size: 28, label: 'Yükleniyor' })
+withDefaults(defineProps<{ size?: number, label?: string }>(), { size: 28, label: undefined })
+const { t } = useLocale()
 </script>
 
 <template>
   <span class="spinner" role="status" :style="{ width: `${size}px`, height: `${size}px` }">
-    <span class="sr-only">{{ label }}</span>
+    <span class="sr-only">{{ label ?? t('common.loading') }}</span>
   </span>
 </template>
 

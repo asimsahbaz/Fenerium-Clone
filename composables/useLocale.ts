@@ -1,4 +1,6 @@
 import { translate } from '~/locales'
+import { PHRASES_EN } from '~/locales/phrases'
+import { sizeLabel } from '~/utils/sizes'
 import type { MessageKey, MessageParams } from '~/locales'
 import type { Locale } from '~/types'
 
@@ -16,14 +18,20 @@ export function useLocale() {
 
   const t = (key: MessageKey, params?: MessageParams): string => translate(locale.value, key, params)
 
-  function setLocale(next: Locale) {
-    locale.value = next
+  async function setLocale(next: Locale) {
     cookie.value = next
+    // Henüz hidrasyonu yapılmamış tembel bileşenler (footer, mega menü) eski dilde hidrasyona girsin, sonra dil değişsin
+    await hydrateLocaleLazy()
+    locale.value = next
   }
 
   const price = (value: number) => formatPrice(value, locale.value)
   const date = (iso: string, withTime = false) => formatDate(iso, locale.value, withTime)
   const number = (value: number) => formatNumber(value, locale.value)
+  /** Statik iskelet etiketleri (menü, footer) — Türkçe kaynak metni seçili dile çevirir */
+  const tp = (phrase: string) => (locale.value === 'en' ? PHRASES_EN[phrase] ?? phrase : phrase)
+  /** Beden etiketi ("5-6 Yaş" → "5-6 yrs") */
+  const size = (value: string) => sizeLabel(value, locale.value)
 
-  return { locale, t, setLocale, price, date, number, cookieLocale: cookie }
+  return { locale, t, tp, size, setLocale, price, date, number, cookieLocale: cookie }
 }

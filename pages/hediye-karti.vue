@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Hediye Kartı — SSG. Kart tasarımcısı istemcide çalışır; kart oluşturma simülasyondur (ödeme/kayıt yok). */
-const { t, price } = useLocale()
+const { t, price, locale } = useLocale()
 const toast = useToast()
 
 const AMOUNTS = [250, 500, 1000, 2500] as const
@@ -66,7 +66,7 @@ usePageSeo({
         <div class="gift-card" :class="`gift-card--${design}`">
           <div class="gift-card__top">
             <AppLogo class="gift-card__logo" :light="design !== 'sari'" />
-            <span class="gift-card__label">{{ t('giftCard.title').toLocaleUpperCase('tr') }}</span>
+            <span class="gift-card__label">{{ t('giftCard.title').toLocaleUpperCase(locale) }}</span>
           </div>
           <p class="gift-card__amount">
             {{ price(amount) }}

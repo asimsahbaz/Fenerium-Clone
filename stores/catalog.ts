@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Brand, CategoryNode, ProductSummary } from '~/types'
+import type { Brand, CategoryNode, ProductListResult, ProductSummary } from '~/types'
 
 const MAX_RECENT = 12
 
@@ -39,5 +39,21 @@ export const useCatalogStore = defineStore('catalog', () => {
     writeStorage(STORAGE_KEYS.recent, recentlyViewed.value)
   }
 
-  return { brands, categoryTree, recentlyViewed, loadBrands, loadCategoryTree, ensureRecentRestored, trackView }
+  /** Dil değişince API'den gelen metinler yeniden alınsın */
+  function clearLocalized() {
+    brands.value = []
+    categoryTree.value = []
+  }
+
+  /** "Son gezdiklerin" listesindeki ürün kartlarını seçili dilde yeniler */
+  async function relocalizeRecent() {
+    ensureRecentRestored()
+    if (!recentlyViewed.value.length) return
+    const res = await useApi().get<ProductListResult>('/products', { ids: recentlyViewed.value.map(p => p.id).join(','), limit: MAX_RECENT })
+    const byId = new Map(res.items.map(p => [p.id, p]))
+    recentlyViewed.value = recentlyViewed.value.map(p => byId.get(p.id) ?? p)
+    writeStorage(STORAGE_KEYS.recent, recentlyViewed.value)
+  }
+
+  return { brands, categoryTree, recentlyViewed, loadBrands, loadCategoryTree, ensureRecentRestored, trackView, clearLocalized, relocalizeRecent }
 })

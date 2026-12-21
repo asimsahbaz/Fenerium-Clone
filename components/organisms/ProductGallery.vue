@@ -56,7 +56,7 @@ function step(dir: 1 | -1) {
     <div class="gallery__main">
       <ul ref="track" class="gallery__track no-scrollbar" @scroll.passive="onScroll">
         <li v-for="(img, i) in images" :key="img.src" class="gallery__slide">
-          <button type="button" class="gallery__zoom-btn" :aria-label="`${img.alt} — büyüt`" @click="active = i; zoomOpen = true">
+          <button type="button" class="gallery__zoom-btn" :aria-label="t('a11y.zoomImage', { alt: img.alt })" @click="active = i; zoomOpen = true">
             <AppImage :src="img.src" :alt="img.alt" :priority="i === 0" />
           </button>
         </li>

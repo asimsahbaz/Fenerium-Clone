@@ -8,7 +8,7 @@ import type { CartItem } from '~/types'
 const props = withDefaults(defineProps<{ item: CartItem, compact?: boolean }>(), { compact: false })
 const emit = defineEmits<{ remove: [id: string] }>()
 
-const { t } = useLocale()
+const { t, size } = useLocale()
 const lineTotal = computed(() => props.item.price * props.item.quantity)
 </script>
 
@@ -26,7 +26,7 @@ const lineTotal = computed(() => props.item.price * props.item.quantity)
       </NuxtLink>
       <ul class="cart-item__meta">
         <li v-if="item.size">
-          {{ t('cart.sizeLabel', { size: item.size }) }}
+          {{ t('cart.sizeLabel', { size: size(item.size) }) }}
         </li>
         <li>{{ t('cart.colorLabel', { color: item.colorName }) }}</li>
         <li v-if="item.customization" class="cart-item__custom">

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 /** Organism: Bilgilendirme sayfaları sol menüsü */
 const route = useRoute()
+const { t, tp } = useLocale()
 </script>
 
 <template>
-  <nav class="info-nav" aria-label="Bilgilendirme sayfaları">
+  <nav class="info-nav" :aria-label="t('footer.infoPages')">
     <ul>
       <li v-for="link in INFO_PAGES" :key="link.to">
         <NuxtLink :to="link.to" class="info-nav__link" :class="{ 'is-active': route.path === link.to }" :aria-current="route.path === link.to ? 'page' : undefined">
-          {{ link.label }}
+          {{ tp(link.label) }}
         </NuxtLink>
       </li>
     </ul>

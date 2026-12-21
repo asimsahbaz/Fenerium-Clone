@@ -22,7 +22,7 @@ const visible = computed(() => {
 
 usePageSeo({
   title: () => t('info.faqTitle'),
-  description: 'Sipariş, kargo, iade, ödeme ve kişiye özel ürünler hakkında sık sorulan sorular.',
+  description: () => t('info.faqDescription'),
   type: 'article',
 })
 

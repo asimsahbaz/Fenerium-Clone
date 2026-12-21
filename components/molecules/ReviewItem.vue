@@ -4,7 +4,7 @@ import type { Review } from '~/types'
 
 withDefaults(defineProps<{ review: Review, showProduct?: boolean, deletable?: boolean }>(), { showProduct: false, deletable: false })
 const emit = defineEmits<{ delete: [id: string] }>()
-const { t, date } = useLocale()
+const { t, date, size } = useLocale()
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const { t, date } = useLocale()
     </p>
     <footer class="review__foot">
       <span class="review__author">{{ review.userName }}</span>
-      <span v-if="review.size">· {{ t('reviews.sizeBought', { size: review.size }) }}</span>
+      <span v-if="review.size">· {{ t('reviews.sizeBought', { size: size(review.size) }) }}</span>
       <AppButton v-if="deletable" variant="ghost" size="sm" class="review__delete" @click="emit('delete', review.id)">
         <AppIcon name="trash" :size="14" />{{ t('common.delete') }}
       </AppButton>

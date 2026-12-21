@@ -2,7 +2,10 @@
   Template: Hesabım alanı — site iskeleti + sol yan menü (AccountSidebar) + içerik.
 -->
 <script setup lang="ts">
+import { hydrateOnVisible } from 'vue'
+
 const { t } = useLocale()
+const SiteFooterLazy = defineLocaleLazy(() => import('~/components/organisms/SiteFooter.vue'), hydrateOnVisible())
 </script>
 
 <template>
@@ -16,7 +19,7 @@ const { t } = useLocale()
         <slot />
       </main>
     </div>
-    <LazySiteFooter hydrate-on-visible />
+    <SiteFooterLazy />
   </div>
 </template>
 

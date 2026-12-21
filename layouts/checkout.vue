@@ -21,7 +21,7 @@ const current = computed(() => route.meta.checkoutStep ?? 'adres')
     <a href="#main-content" class="skip-link">{{ t('a11y.skip') }}</a>
     <header class="checkout-layout__header">
       <div class="container checkout-layout__bar">
-        <NuxtLink to="/" aria-label="Tribün Store — Anasayfa">
+        <NuxtLink to="/" :aria-label="t('a11y.homeLink')">
           <AppLogo />
         </NuxtLink>
         <StepIndicator :steps="steps" :current="current" class="checkout-layout__steps" />

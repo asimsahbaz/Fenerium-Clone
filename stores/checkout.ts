@@ -57,8 +57,8 @@ export const useCheckoutStore = defineStore('checkout', () => {
 
   watch([addressId, shippingMethod], saveDraft)
 
-  async function loadShippingOptions() {
-    if (shippingOptions.value.length) return shippingOptions.value
+  async function loadShippingOptions(force = false) {
+    if (shippingOptions.value.length && !force) return shippingOptions.value
     shippingOptions.value = await useApi().get<ShippingOption[]>('/shipping-options')
     return shippingOptions.value
   }

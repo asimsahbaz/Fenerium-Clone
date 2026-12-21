@@ -3,7 +3,10 @@
   Veri çekmez; yalnızca yerleşim ve slot sağlar.
 -->
 <script setup lang="ts">
+import { hydrateOnVisible } from 'vue'
+
 const { t } = useLocale()
+const SiteFooterLazy = defineLocaleLazy(() => import('~/components/organisms/SiteFooter.vue'), hydrateOnVisible())
 </script>
 
 <template>
@@ -14,7 +17,7 @@ const { t } = useLocale()
     <main id="main-content" class="layout__main" tabindex="-1">
       <slot />
     </main>
-    <LazySiteFooter hydrate-on-visible />
+    <SiteFooterLazy />
   </div>
 </template>
 

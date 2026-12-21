@@ -2,7 +2,7 @@
 /** Organism: Mobil menü çekmecesi — giriş/üye ol şeridi, görselli kategori kartları, hızlı bağlantılar */
 const ui = useUiStore()
 const auth = useAuthStore()
-const { t, locale, setLocale } = useLocale()
+const { t, locale, setLocale, tp } = useLocale()
 
 const open = computed({
   get: () => ui.activeDrawer === 'mobileMenu',
@@ -48,13 +48,13 @@ const plainLinks = computed(() => MAIN_NAV.filter(i => !i.image))
     <nav class="mobile-menu__nav" :aria-label="t('a11y.mainNav')">
       <ul class="mobile-menu__tiles">
         <li v-for="item in tiles" :key="item.id">
-          <CategoryTile :label="item.label" :to="item.to" :image="item.image" />
+          <CategoryTile :label="tp(item.label)" :to="item.to" :image="item.image" />
         </li>
       </ul>
       <ul class="mobile-menu__plain">
         <li v-for="item in plainLinks" :key="item.id">
           <NuxtLink :to="item.to" class="mobile-menu__plain-link" :class="{ 'is-highlight': item.highlight }">
-            {{ item.label }}<AppIcon name="chevron-right" :size="18" />
+            {{ tp(item.label) }}<AppIcon name="chevron-right" :size="18" />
           </NuxtLink>
         </li>
       </ul>
@@ -63,7 +63,7 @@ const plainLinks = computed(() => MAIN_NAV.filter(i => !i.image))
     <ul class="mobile-menu__quick no-scrollbar">
       <li v-for="link in QUICK_LINKS" :key="link.to">
         <NuxtLink :to="link.to">
-          {{ link.label }}
+          {{ tp(link.label) }}
         </NuxtLink>
       </li>
     </ul>

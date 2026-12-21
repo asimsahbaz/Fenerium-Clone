@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<{
 }>(), { hideGender: false, hideBrand: false })
 
 const emit = defineEmits<{ change: [patch: Partial<ProductQuery>], clear: [], retry: [] }>()
-const { t, price } = useLocale()
+const { t, price, size } = useLocale()
 const ui = useUiStore()
 
 const filtersOpen = computed({
@@ -39,7 +39,7 @@ const activeTags = computed<ActiveTag[]>(() => {
   const q = props.query
   const facets = props.result?.facets
   const tags: ActiveTag[] = []
-  q.size?.forEach(s => tags.push({ key: `size-${s}`, label: `${t('product.size')}: ${s}`, patch: { size: q.size?.filter(x => x !== s) } }))
+  q.size?.forEach(s => tags.push({ key: `size-${s}`, label: `${t('product.size')}: ${size(s)}`, patch: { size: q.size?.filter(x => x !== s) } }))
   q.color?.forEach(c => tags.push({ key: `color-${c}`, label: facets?.colors.find(f => f.value === c)?.label ?? c, patch: { color: q.color?.filter(x => x !== c) } }))
   q.brand?.forEach(b => tags.push({ key: `brand-${b}`, label: facets?.brands.find(f => f.value === b)?.label ?? b, patch: { brand: q.brand?.filter(x => x !== b) } }))
   q.gender?.forEach(g => tags.push({ key: `gender-${g}`, label: facets?.genders.find(f => f.value === g)?.label ?? g, patch: { gender: q.gender?.filter(x => x !== g) } }))

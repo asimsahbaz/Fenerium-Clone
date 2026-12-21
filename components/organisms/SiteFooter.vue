@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Organism: Site alt bilgisi — bağlantı sütunları, e-bülten, iletişim şeridi, ödeme logoları */
-const { t } = useLocale()
+const { t, tp } = useLocale()
 const toast = useToast()
 const year = new Date().getFullYear()
 
@@ -33,7 +33,7 @@ function onSubscribe() {
           <ul class="footer__links">
             <li v-for="link in col.links" :key="link.to">
               <NuxtLink :to="link.to">
-                {{ link.label }}
+                {{ tp(link.label) }}
               </NuxtLink>
             </li>
           </ul>
@@ -69,7 +69,7 @@ function onSubscribe() {
         <p class="footer__copy">
           {{ t('footer.rights', { year }) }}
         </p>
-        <ul class="footer__payments" aria-label="Ödeme yöntemleri">
+        <ul class="footer__payments" :aria-label="t('footer.paymentMethods')">
           <li class="pay pay--visa">
             VISA
           </li>

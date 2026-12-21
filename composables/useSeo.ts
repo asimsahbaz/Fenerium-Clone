@@ -12,6 +12,7 @@ interface PageSeo {
 export function usePageSeo(seo: PageSeo) {
   const config = useRuntimeConfig()
   const route = useRoute()
+  const { locale } = useLocale()
   const site = config.public.siteUrl.replace(/\/$/, '')
   const absolute = (path: string) => (path.startsWith('http') ? path : `${site}${path}`)
 
@@ -24,7 +25,7 @@ export function usePageSeo(seo: PageSeo) {
     ogUrl: () => absolute(route.path),
     ogImage: () => absolute(toValue(seo.image) || '/og-image.png'),
     ogSiteName: 'Tribün Store',
-    ogLocale: 'tr_TR',
+    ogLocale: () => (locale.value === 'en' ? 'en_GB' : 'tr_TR'),
     twitterCard: 'summary_large_image',
     twitterTitle: () => toValue(seo.title),
     twitterDescription: () => toValue(seo.description),

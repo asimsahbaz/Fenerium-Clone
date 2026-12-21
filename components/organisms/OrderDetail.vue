@@ -3,13 +3,15 @@
 import type { Order, OrderStatus } from '~/types'
 
 const props = withDefaults(defineProps<{ order: Order, showTimeline?: boolean }>(), { showTimeline: true })
-const { t, price, date } = useLocale()
+const { t, price, date, size } = useLocale()
+// Sipariş satırları kayıt anındaki metni tutar; ekranda seçili dildeki ürün adı/rengi gösterilir
+const localized = useLocalizedProducts(() => props.order.items.map(i => i.productId))
+const itemName = (item: Order['items'][number]) => localized.value.get(item.productId)?.name ?? item.name
 
 const FLOW: OrderStatus[] = ['received', 'preparing', 'shipped', 'delivered']
 const reached = computed(() => new Set(props.order.timeline.map(e => e.status)))
 const eventDate = (s: OrderStatus) => props.order.timeline.find(e => e.status === s)?.date
 
-const SHIPPING_NAMES = { 'standard': 'Standart Teslimat', 'express': 'Hızlı Teslimat', 'store-pickup': 'Mağazadan Teslim Al' } as const
 const paymentText = computed(() => (props.order.payment.method === 'card'
   ? `${t('order.card', { brand: (props.order.payment.cardBrand ?? 'other').toUpperCase() })} · ${props.order.payment.installments > 1 ? t('order.installments', { n: props.order.payment.installments }) : t('product.single')}`
   : t('order.transfer')))
@@ -30,14 +32,14 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
       <ul class="order-detail__items">
         <li v-for="item in order.items" :key="`${item.productId}-${item.size}-${item.customization?.number ?? ''}`" class="order-detail__item">
           <NuxtLink :to="`/urun/${item.slug}`" class="order-detail__thumb">
-            <AppImage :src="item.image" :alt="item.name" :width="60" :height="80" />
+            <AppImage :src="item.image" :alt="itemName(item)" :width="60" :height="80" />
           </NuxtLink>
           <div class="order-detail__item-body">
             <NuxtLink :to="`/urun/${item.slug}`" class="order-detail__name">
-              {{ item.name }}
+              {{ itemName(item) }}
             </NuxtLink>
             <p class="order-detail__meta">
-              <span v-if="item.size">{{ t('cart.sizeLabel', { size: item.size }) }} · </span>{{ t('common.piece', { n: item.quantity }) }}
+              <span v-if="item.size">{{ t('cart.sizeLabel', { size: size(item.size) }) }} · </span>{{ t('common.piece', { n: item.quantity }) }}
               <span v-if="item.customization"> · {{ t('cart.customizationLabel', { name: item.customization.name, number: item.customization.number }) }}</span>
             </p>
           </div>
@@ -62,7 +64,7 @@ const paymentText = computed(() => (props.order.payment.method === 'card'
           {{ paymentText }}
         </p>
         <p class="order-detail__text">
-          {{ SHIPPING_NAMES[order.shippingMethod] }}
+          {{ t(`order.shippingNames.${order.shippingMethod}`) }}
         </p>
         <p v-if="order.trackingNo" class="order-detail__text">
           {{ t('order.trackingNo') }}: <NuxtLink :to="`/kargo-takip?no=${order.trackingNo}`" class="order-detail__track">{{ order.trackingNo }}</NuxtLink>
