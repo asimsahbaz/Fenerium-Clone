@@ -150,7 +150,7 @@ async function submit() {
 
 <style scoped>
 .reviews { display: flex; flex-direction: column; gap: 20px; }
-.reviews__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.reviews__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
 .reviews__title { font-size: var(--fs-xl); font-weight: 500; color: var(--brand-text); }
 .reviews__title span { color: var(--text-subtle); font-size: var(--fs-lg); }
 .reviews__form { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); }

@@ -25,7 +25,7 @@ useHead({ title: () => t('account.nav.profile') })
     <ul class="profile-page__stats">
       <li>
         <NuxtLink to="/hesabim/siparislerim">
-          <strong>{{ account.orders.length }}</strong><span>{{ t('account.profile.stats.orders') }}</span>
+          <strong :aria-busy="account.loading.orders || undefined">{{ account.loading.orders ? '…' : account.orders.length }}</strong><span>{{ t('account.profile.stats.orders') }}</span>
         </NuxtLink>
       </li>
       <li>
@@ -35,7 +35,7 @@ useHead({ title: () => t('account.nav.profile') })
       </li>
       <li>
         <NuxtLink to="/hesabim/adreslerim">
-          <strong>{{ account.addresses.length }}</strong><span>{{ t('account.profile.stats.addresses') }}</span>
+          <strong :aria-busy="account.loading.addresses || undefined">{{ account.loading.addresses ? '…' : account.addresses.length }}</strong><span>{{ t('account.profile.stats.addresses') }}</span>
         </NuxtLink>
       </li>
     </ul>

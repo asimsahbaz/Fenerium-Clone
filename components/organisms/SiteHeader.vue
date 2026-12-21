@@ -8,7 +8,7 @@ import { hydrateOnInteraction } from 'vue'
 
 const { t } = useLocale()
 // Mega menü ilk etkileşimde hidrasyona girer (dil değişiminde de — bkz. useLocaleLazy)
-const MegaMenuLazy = defineLocaleLazy(() => import('./MegaMenu.vue'), hydrateOnInteraction(['pointerenter', 'click', 'focus']))
+const MegaMenuLazy = defineLocaleLazy('components/organisms/MegaMenu.vue', () => import('./MegaMenu.vue'), hydrateOnInteraction(['pointerenter', 'click', 'focus']))
 const ui = useUiStore()
 const auth = useAuthStore()
 const cart = useCartStore()

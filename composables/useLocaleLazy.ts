@@ -11,10 +11,22 @@ import { defineAsyncComponent, defineComponent, h, type Component, type Hydratio
  */
 const pending = new Set<() => Promise<void>>()
 
-export function defineLocaleLazy(loader: () => Promise<Component | { default: Component }>, strategy: HydrationStrategy) {
+/**
+ * @param id Bileşen dosyasının proje köküne göre yolu (ör. `components/organisms/SiteFooter.vue`).
+ *   Nuxt'ın kendi `Lazy*` bileşenleri gibi, bu modül sunucu HTML'inde `modulepreload` edilmez —
+ *   kodu ancak hidrasyon gerektiğinde indirilir (aksi hâlde ilk yüklemede fazladan JS çalışır).
+ */
+export function defineLocaleLazy(id: string, loader: () => Promise<Component | { default: Component }>, strategy: HydrationStrategy) {
   return defineComponent({
     inheritAttrs: false,
     setup(_, { attrs, slots }) {
+      if (import.meta.server) {
+        useNuxtApp().hook('app:rendered', ({ ssrContext }) => {
+          if (!ssrContext) return
+          ssrContext['~lazyHydratedModules'] ||= new Set()
+          ssrContext['~lazyHydratedModules'].add(id)
+        })
+      }
       // Örnek başına durum: Vue stratejiyi ancak bileşen kodu yüklendikten sonra çağırır,
       // bu yüzden "zorla" isteği o ana kadar bayrakta bekletilir.
       let forced = false

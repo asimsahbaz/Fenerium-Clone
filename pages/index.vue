@@ -6,11 +6,11 @@ import { hydrateOnVisible } from 'vue'
 
 const { t } = useLocale()
 // Görününce hidrasyona giren vitrin bölümleri (dil değişiminde önce hidrasyona zorlanır — bkz. useLocaleLazy)
-const ProductSliderLazy = defineLocaleLazy(() => import('~/components/organisms/ProductSlider.vue'), hydrateOnVisible())
-const JerseyCustomizerLazy = defineLocaleLazy(() => import('~/components/organisms/JerseyCustomizer.vue'), hydrateOnVisible())
-const PromoBannerLazy = defineLocaleLazy(() => import('~/components/organisms/PromoBanner.vue'), hydrateOnVisible())
-const CardSliderLazy = defineLocaleLazy(() => import('~/components/organisms/CardSlider.vue'), hydrateOnVisible())
-const LegendBannerLazy = defineLocaleLazy(() => import('~/components/organisms/LegendBanner.vue'), hydrateOnVisible())
+const ProductSliderLazy = defineLocaleLazy('components/organisms/ProductSlider.vue', () => import('~/components/organisms/ProductSlider.vue'), hydrateOnVisible())
+const JerseyCustomizerLazy = defineLocaleLazy('components/organisms/JerseyCustomizer.vue', () => import('~/components/organisms/JerseyCustomizer.vue'), hydrateOnVisible())
+const PromoBannerLazy = defineLocaleLazy('components/organisms/PromoBanner.vue', () => import('~/components/organisms/PromoBanner.vue'), hydrateOnVisible())
+const CardSliderLazy = defineLocaleLazy('components/organisms/CardSlider.vue', () => import('~/components/organisms/CardSlider.vue'), hydrateOnVisible())
+const LegendBannerLazy = defineLocaleLazy('components/organisms/LegendBanner.vue', () => import('~/components/organisms/LegendBanner.vue'), hydrateOnVisible())
 const { data, status, error, refresh } = useHomeData()
 
 usePageSeo({

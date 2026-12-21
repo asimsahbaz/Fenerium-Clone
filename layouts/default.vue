@@ -6,7 +6,7 @@
 import { hydrateOnVisible } from 'vue'
 
 const { t } = useLocale()
-const SiteFooterLazy = defineLocaleLazy(() => import('~/components/organisms/SiteFooter.vue'), hydrateOnVisible())
+const SiteFooterLazy = defineLocaleLazy('components/organisms/SiteFooter.vue', () => import('~/components/organisms/SiteFooter.vue'), hydrateOnVisible())
 </script>
 
 <template>
