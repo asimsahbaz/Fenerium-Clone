@@ -1,6 +1,7 @@
 import cors from 'cors'
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
+import { runWithLang } from './lib/data'
 import { errorHandler, notFoundHandler } from './lib/http'
 import { brandsRouter, campaignsRouter, categoriesRouter } from './routes/catalog'
 import { contentRouter } from './routes/content'
@@ -36,6 +37,11 @@ export function createApp(options: AppOptions) {
       setTimeout(next, delay)
     })
   }
+
+  // İçerik dili: ?lang=en → İngilizce veri (ürün adları, kategoriler, kampanyalar...). Varsayılan Türkçe.
+  app.use((req: Request, _res: Response, next: NextFunction) => {
+    runWithLang(req.query.lang === 'en' ? 'en' : 'tr', next)
+  })
 
   // Katalog verisi kısa süre önbelleğe alınabilir
   app.use((_req: Request, res: Response, next: NextFunction) => {

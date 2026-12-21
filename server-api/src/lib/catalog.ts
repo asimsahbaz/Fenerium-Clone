@@ -13,12 +13,17 @@ import type {
   ProductSortKey,
   ProductSummary,
 } from '../../../types'
+import { sizeLabel } from '../../../utils/sizes'
+import { currentLang } from './data'
 
 export const SORT_KEYS: readonly ProductSortKey[] = ['recommended', 'newest', 'price-asc', 'price-desc', 'bestseller', 'rating', 'discount']
 
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '5-6 Yaş', '7-8 Yaş', '9-10 Yaş', '11-12 Yaş', '13-14 Yaş', '6-9 Ay', '9-12 Ay', '12-18 Ay', '18-24 Ay', '36-37', '38-39', '40-41', '42-43', '44-45', 'Standart']
 
-const GENDER_LABELS: Record<string, string> = { erkek: 'Erkek', kadin: 'Kadın', cocuk: 'Çocuk', unisex: 'Unisex' }
+const GENDER_LABELS: Record<'tr' | 'en', Record<string, string>> = {
+  tr: { erkek: 'Erkek', kadin: 'Kadın', cocuk: 'Çocuk', unisex: 'Unisex' },
+  en: { erkek: 'Men', kadin: 'Women', cocuk: 'Kids', unisex: 'Unisex' },
+}
 
 /** Türkçe duyarlı küçük harf + aksan temizleme: "Çubuklu Atkı" -> "cubuklu atki" */
 export function normalize(text: string): string {
@@ -200,9 +205,9 @@ export function buildFacets(context: Product[], q: ProductQuery, categories: Cat
       .map(b => ({ value: b.slug, label: b.name, count: brandCounts.get(b.slug) ?? 0 })),
     sizes: [...sizeCounts.entries()]
       .sort((a, b) => SIZE_ORDER.indexOf(a[0]) - SIZE_ORDER.indexOf(b[0]))
-      .map(([size, count]) => ({ value: size, label: size, count })),
+      .map(([size, count]) => ({ value: size, label: sizeLabel(size, currentLang()), count })),
     colors: colorFacets.sort((a, b) => b.count - a.count),
-    genders: [...genderCounts.entries()].map(([g, count]) => ({ value: g, label: GENDER_LABELS[g] ?? g, count })),
+    genders: [...genderCounts.entries()].map(([g, count]) => ({ value: g, label: GENDER_LABELS[currentLang()][g] ?? g, count })),
     price: {
       min: prices.length ? Math.floor(Math.min(...prices)) : 0,
       max: prices.length ? Math.ceil(Math.max(...prices)) : 0,

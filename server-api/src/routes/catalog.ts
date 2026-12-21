@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import type { Brand, BreadcrumbItem, Campaign, Category, CategoryNode, ResolvedCategory } from '../../../types'
 import { isInCategory } from '../lib/catalog'
-import { getDb } from '../lib/data'
+import { currentLang, getDb } from '../lib/data'
 import { notFound, send } from '../lib/http'
 import { ParamReader } from '../lib/params'
 
@@ -47,7 +47,7 @@ categoriesRouter.get('/resolve', (req, res) => {
     cursor = parentSlug ? categories.find(c => c.slug === parentSlug) : undefined
   }
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: 'Anasayfa', to: '/' },
+    { label: currentLang() === 'en' ? 'Home' : 'Anasayfa', to: '/' },
     ...chain.map((c, i) => ({ label: c.name, to: i === chain.length - 1 ? null : `/kategori/${c.path}` })),
   ]
   send<ResolvedCategory>(res, {

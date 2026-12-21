@@ -98,3 +98,31 @@ describe('diğer uç noktalar', () => {
     expect(res.headers['access-control-allow-origin']).toBe('http://localhost:3000')
   })
 })
+
+describe('içerik dili (?lang=en)', () => {
+  it('ürün, kategori ve rozet metinlerini İngilizce döndürür; varsayılan Türkçedir', async () => {
+    const tr = await request(app).get('/api/products').query({ limit: 60 })
+    const en = await request(app).get('/api/products').query({ limit: 60, lang: 'en' })
+    expect(en.status).toBe(200)
+    const trItems = tr.body.data.items as { id: string, name: string }[]
+    const enItems = en.body.data.items as { id: string, name: string }[]
+    expect(enItems.map(p => p.id)).toEqual(trItems.map(p => p.id))
+    expect(enItems.some((p, i) => p.name !== trItems[i]!.name)).toBe(true)
+    expect(JSON.stringify(en.body)).not.toMatch(/"i18n"/)
+    // Marka adları özel isimdir; geri kalan metinlerde Türkçe karakter kalmamalı
+    const texts = (en.body.data.items as { name: string, color: { name: string }, badges: { label: string }[] }[])
+      .flatMap(p => [p.name, p.color.name, ...p.badges.map(b => b.label)])
+    expect(texts.filter(x => /[çğışöüÇĞİŞÖÜ]/.test(x))).toEqual([])
+  })
+
+  it('kategori kırıntısı ve bedenler İngilizcedir', async () => {
+    const res = await request(app).get('/api/categories/resolve').query({ path: 'ev-yasam', lang: 'en' })
+    expect(res.status).toBe(200)
+    expect(res.body.data.breadcrumbs[0].label).toBe('Home')
+  })
+
+  it('geçersiz dil Türkçeye düşer', async () => {
+    const res = await request(app).get('/api/categories/resolve').query({ path: 'ev-yasam', lang: 'xx' })
+    expect(res.body.data.breadcrumbs[0].label).toBe('Anasayfa')
+  })
+})

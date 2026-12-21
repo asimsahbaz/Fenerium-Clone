@@ -15,7 +15,7 @@ import type {
   StoreLocation,
 } from '../../../types'
 import { normalize, searchScore, sortProducts, toSummary } from '../lib/catalog'
-import { getDb } from '../lib/data'
+import { currentLang, getDb } from '../lib/data'
 import { notFound, send } from '../lib/http'
 import { ParamReader } from '../lib/params'
 import { readProductQuery, runProductQuery } from './products'
@@ -166,13 +166,21 @@ contentRouter.get('/shipments/:trackingNo', (req, res) => {
   }
   const digits = trackingNo.slice(2).split('').map(Number)
   const stage = (digits.reduce((sum, d) => sum + d, 0) % 4) + 1
-  const steps = [
-    { title: 'Sipariş alındı', description: 'Siparişiniz onaylandı.', location: 'Online Mağaza' },
-    { title: 'Hazırlanıyor', description: 'Ürünleriniz depoda paketleniyor.', location: 'İstanbul Depo' },
-    { title: 'Kargoya verildi', description: 'Paketiniz kargo firmasına teslim edildi.', location: 'İstanbul Aktarma' },
-    { title: 'Dağıtımda', description: 'Paketiniz dağıtım şubesinde.', location: 'Teslimat Şubesi' },
-    { title: 'Teslim edildi', description: 'Paketiniz alıcıya teslim edildi.', location: 'Teslimat Adresi' },
-  ]
+  const steps = currentLang() === 'en'
+    ? [
+        { title: 'Order received', description: 'Your order has been confirmed.', location: 'Online Store' },
+        { title: 'Preparing', description: 'Your items are being packed at the warehouse.', location: 'Istanbul Warehouse' },
+        { title: 'Shipped', description: 'Your parcel has been handed to the carrier.', location: 'Istanbul Hub' },
+        { title: 'Out for delivery', description: 'Your parcel is at the delivery branch.', location: 'Delivery Branch' },
+        { title: 'Delivered', description: 'Your parcel has been delivered.', location: 'Delivery Address' },
+      ]
+    : [
+        { title: 'Sipariş alındı', description: 'Siparişiniz onaylandı.', location: 'Online Mağaza' },
+        { title: 'Hazırlanıyor', description: 'Ürünleriniz depoda paketleniyor.', location: 'İstanbul Depo' },
+        { title: 'Kargoya verildi', description: 'Paketiniz kargo firmasına teslim edildi.', location: 'İstanbul Aktarma' },
+        { title: 'Dağıtımda', description: 'Paketiniz dağıtım şubesinde.', location: 'Teslimat Şubesi' },
+        { title: 'Teslim edildi', description: 'Paketiniz alıcıya teslim edildi.', location: 'Teslimat Adresi' },
+      ]
   const base = Date.now() - stage * 86400000
   const events: ShipmentEvent[] = steps.map((s, i) => ({
     ...s,
@@ -181,7 +189,7 @@ contentRouter.get('/shipments/:trackingNo', (req, res) => {
   }))
   send<ShipmentTracking>(res, {
     trackingNo,
-    carrier: 'Örnek Kargo (simülasyon)',
+    carrier: currentLang() === 'en' ? 'Sample Carrier (simulation)' : 'Örnek Kargo (simülasyon)',
     estimatedDelivery: new Date(base + 4 * 86400000).toISOString(),
     events,
   })
