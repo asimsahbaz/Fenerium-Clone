@@ -3,8 +3,8 @@
 Web Programlama dersi dönem projesi. [fenerium.com](https://fenerium.com/) e-ticaret sitesinin ön yüzü
 **Nuxt 3 + TypeScript + Pinia + Express + Firebase** ile, Atomic Design ilkelerine göre yeniden yazılmıştır.
 
-> **Etik not:** Bu bir eğitim projesidir. Arayüzde gerçek marka kullanılmaz; mağaza adı kurgusal
-> **"Fener Store"**dur. Hedef sitenin logosu, fotoğrafları ve metinleri kopyalanmamış, siteden veri
+> **Etik not:** Bu bir eğitim projesidir. Mağaza adı **"Fener Store"**dur; resmî bir kulüp mağazası değildir ve
+> hiçbir kulüp/şirketle bağlantısı yoktur (sitenin altbilgisinde de yazar). Arma kurgusaldır. Hedef sitenin logosu, fotoğrafları ve metinleri kopyalanmamış, siteden veri
 > kazınmamıştır (scraping yok). Ürün görselleri `scripts/generate-data.ts` ile üretilen SVG çizimlerdir;
 > ürün, marka, oyuncu ve mağaza adları uydurmadır. Site arama motorlarına kapalıdır (`noindex`, `robots.txt`).
 
@@ -81,7 +81,7 @@ Test kartı: `4111 1111 1111 1111`, ileri bir tarih, CVV `123` (ödeme **simüla
 | `npm run build` | Üretim derlemesi (`nuxt build`). SSG sayfaları için API'yi otomatik başlatır/kapatır |
 | `npm run start` | Derlenmiş SSR sunucusunu çalıştırır (`.output/server/index.mjs`) — API ayrıca çalışmalı |
 | `npm run generate` | Statik çıktı (`nuxt generate`) → `.output/public` |
-| `npm run test` | Vitest — 121 test (birim, API entegrasyon, Pinia store, bileşen) |
+| `npm run test` | Vitest — 132 test (birim, API entegrasyon, Pinia store, bileşen) |
 | `npm run lint` | ESLint (`no-explicit-any: error`) |
 | `npm run typecheck` | `nuxt typecheck` + Express ve Nitro için `tsc` |
 | `npm run data:generate` | Örnek katalog verisini ve SVG görselleri yeniden üretir |
@@ -154,7 +154,7 @@ Ek olarak 404 sayfası (`pages/[...slug].vue`) SSR'da gerçek **HTTP 404** döne
 | 19 | Hakkımızda, SSS, İletişim | `/hakkimizda`, `/sss`, `/iletisim` | SSG | SSS'de kategori + arama, iletişimde doğrulamalı form |
 | 20 | Gizlilik, İade, Kullanım koşulları | `/gizlilik-politikasi`, `/iade-ve-degisim`, `/kullanim-kosullari` | SSG | |
 | 21 | Bilgi sayfaları | `/bilgi/[slug]` (6 adet) | SSG | Dinamik rota, build'de üretilir |
-| 22 | Hediye kartı, Kargo takip | `/hediye-karti`, `/kargo-takip` | SSG | Simülasyon |
+| 22 | Hediye kartı, Kargo takip | `/hediye-karti`, `/kargo-takip` | SSG | Hediye kartı sepete eklenir, ödeme akışından geçer; kod ödemeden sonra üretilir. Kargo takibi simülasyon |
 | 23 | 404 | `/*` (eşleşmeyen) | SSR | HTTP 404 |
 | 24 | Genel hata | `error.vue` | — | API kapalıysa / beklenmeyen hata |
 
@@ -164,6 +164,17 @@ giriş/üye ol penceresi, hızlı ürün önizleme, beden tablosu, anlık arama 
 
 **Doğrulamalı formlar:** giriş, kayıt, adres, ödeme (Luhn, son kullanma, CVV), profil, şifre sıfırlama, iletişim,
 yorum, kupon, forma kişiselleştirme, kargo takip, hediye kartı.
+
+**Öne çıkan iş kuralları (simülasyon ama tutarlı):**
+- **Hediye kartı:** tasarlanan kart sepete eklenir ve normal ödeme akışından geçer (yalnızca hediye kartı varsa
+  kargo adımı atlanır, kargo ücreti alınmaz). Kart kodu (`FNR-XXXX-XXXX-XXXX`) **ancak ödeme tamamlanınca**
+  üretilir; sipariş onayında ve Siparişlerim'de görünür. Kod, ödeme adımındaki "Hediye kartı ile öde" alanına
+  girilerek kullanılır; bakiye düşer, kalan tutar kartla/havaleyle ödenir. Hediye kartına kupon ve kampanya
+  uygulanmaz, hediye kartıyla hediye kartı alınamaz.
+- **Kuponlar:** `FENER10` (500 TL üzeri %10), `HOSGELDIN150` (1.000 TL üzeri, **yalnızca ilk sipariş** — giriş
+  yapılmış hesapta siparişte tekrar denetlenir). Sepet alt sınırın altına düşerse indirim kalkar ve uyarı gösterilir.
+- **Sipariş:** "Siparişi Tamamla"ya art arda basmak ikinci sipariş oluşturmaz; giriş sonrası yönlendirme yalnızca
+  site içi adrese yapılır (açık yönlendirme engeli).
 
 ## 7. Express katalog API'si
 
@@ -214,12 +225,14 @@ Uygulama iki modda çalışır (aynı `AuthService` / `UserDataService` arayüz�
 
 Firebase SDK yalnızca `plugins/firebase.client.ts` içinde, **dinamik import** ile ve yalnızca Firebase modunda yüklenir.
 
-**Firestore koleksiyonları (6):** `users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`.
+**Firestore koleksiyonları (7):** `users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`, `giftCards`.
 
 **Güvenlik kuralları (`firestore.rules`):** her kullanıcı yalnızca kendi belgelerine erişir (`request.auth.uid`
 eşleşmesi), alan tipleri/uzunlukları doğrulanır, siparişler istemciden yalnızca `received` durumunda
 oluşturulabilir ve sonradan değiştirilemez, ödeme bilgisinde yalnızca `method/cardBrand/installments` kabul edilir
-(kart numarası/CVV reddedilir), ürün yorumları herkese açık okunur, tanımsız her yol kapalıdır.
+(kart numarası/CVV reddedilir), ürün yorumları herkese açık okunur, hediye kartı belgeleri yalnızca kodu bilen
+tarafından tek tek okunabilir (listeleme kapalı), yalnızca satın alan kişinin siparişine bağlı oluşturulabilir ve
+bakiyesi yalnızca azalabilir; tanımsız her yol kapalıdır.
 
 **Kurulum:**
 
@@ -257,7 +270,7 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 | SSR / SSG / CSR | 6 / 4 / 2 | 11 / 14 / 9 rota kuralı |
 | Express GET uç noktası | 12 (2'si filtre/sıralama/sayfalama) | 21 (`/products`, `/search`, `/stores`, `/faq`...) |
 | Veri | 100 ürün, 10 kategori, 8 marka | 123 ürün, 47 kategori, 9 marka |
-| Firestore koleksiyonu | 4 | 6 + güvenlik kuralları + seed betiği |
+| Firestore koleksiyonu | 4 | 7 + güvenlik kuralları + seed betiği |
 | Pinia store | auth, cart, favorites, catalog, ui | + checkout, account |
 | Doğrulamalı form | 4 (giriş, kayıt, adres, ödeme) | 12 |
 | Responsive kırılım | 3 | 1024 / 768 / 600 px (+ 1280 kapsayıcı) |
@@ -268,21 +281,23 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 
 ## 11. Bonuslar
 
-- **Vitest birim testleri:** 121 test, 12 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
+- **Vitest birim testleri:** 132 test, 13 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
   form doğrulama, URL filtre senkronu, i18n anahtar eşitliği, katalog veri bütünlüğü, filtre/facet mantığı,
   **supertest** ile API uç noktaları, Pinia sepet/favori store'ları ve **@nuxt/test-utils** ile bileşen testleri.
 - **Lighthouse (performans ≥ 80):** üretim derlemesinde (`npm run build && npm run start`) ölçüldü. Raporlar: `docs/lighthouse/`.
 
   | Sayfa | Masaüstü Perf. | Mobil Perf.* | Erişilebilirlik | En iyi uygulamalar |
   | --- | --- | --- | --- | --- |
-  | Ana sayfa | 97 | 74–84 | 100 | 100 |
-  | Kategori | 97–99 | 75–85 | 95–100 | 100 |
-  | Ürün detay | 98 | 78–88 | 100 | 100 |
-  | SSS (SSG) | 98 | 79–85 | 100 | 100 |
+  | Ana sayfa | 98 | 68–80 | 100 | 100 |
+  | Kategori | 97–99 | 67–88 | 100 | 100 |
+  | Ürün detay | 98 | 73–88 | 100 | 100 |
+  | SSS (SSG) | 98 | 79–87 | 100 | 100 |
   | Mağazalar | 98–99 | 79–80 | 96–100 | 100 |
 
-  \*Mobil ölçüm Lighthouse'un yavaş 4G + 4x CPU simülasyonudur ve çalıştırmalar arasında ±5 puan oynar;
-  yerel sunucu HTTP/1.1 olduğu için gerçek bir HTTP/2 barındırmada sonuç daha yüksektir. SEO puanı (66–69)
+  \*Mobil ölçüm Lighthouse'un yavaş 4G + 4x CPU simülasyonudur ve aynı sayfada bile çalıştırmalar arasında
+  ±10 puana kadar oynar (son ölçümler 21 Aralık 2026). Masaüstünde tüm sayfalar ≥ 97; mobilde ≥ 80 her
+  ölçümde tutmuyor — bu bonus maddesi için masaüstü sonucu ve aralık birlikte gösterilmelidir.
+  Yerel sunucu HTTP/1.1 olduğu için gerçek bir HTTP/2 barındırmada sonuç daha yüksektir. SEO puanı (66–69)
   **bilerek** düşüktür: klon site olduğu için `noindex` ve `robots.txt Disallow` uygulanır (`NUXT_PUBLIC_NOINDEX=false` ile kalkar).
 
   Yapılan optimizasyonlar: SSR HTML'i için brotli/gzip sıkıştırma, statik dosyaların önceden sıkıştırılması,
@@ -315,7 +330,10 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 
 ## 12. Bilinen eksikler ve sınırlamalar
 
-- Ödeme, kargo, stok düşümü ve hediye kartı **simülasyondur**; gerçek ödeme altyapısı yoktur.
+- Ödeme, kargo ve stok düşümü **simülasyondur**; gerçek ödeme altyapısı yoktur.
+- Hediye kartı akışı uçtan uca çalışır (sepete ekle → öde → kod siparişte görünür → başka siparişte kodla öde,
+  bakiye düşer), ancak kodu istemci üretir. Gerçek bir sistemde kod, ödeme onayından sonra sunucuda
+  (Cloud Functions) üretilmeli; hediye kartı ile hediye kartı satın alınamaz kuralı da sunucuda uygulanmalıdır.
 - Sipariş tutarı istemcide hesaplanır; gerçek bir sistemde sunucuda (ör. Cloud Functions) yeniden hesaplanmalıdır.
 - Özel isimler (marka adları, kurgusal oyuncu ve mağaza/semt adları) ile kullanıcının yazdığı içerik (yorumlar,
   adres başlıkları, forma üzerindeki isim) çevrilmez. Geliştiriciye yönelik API hata mesajları Türkçedir;

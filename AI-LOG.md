@@ -130,8 +130,26 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 - **Doğrulama:** üretim derlemesinde ~30 sayfa İngilizce açılıp aşağı kaydırıldı; sayfa metninde özel isimler dışında
   Türkçe karakterli satır kalmadı, konsol temiz. Sepete Türkçe eklenen ürünün adı dil değişince İngilizceye döndü.
 
-### 18. Test ve kalite
-- 121 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
+### 18. Hediye kartı hatası ve iş kuralı taraması (öğrenci geri bildirimi)
+- **Öğrencinin tespiti:** hediye kartı sayfası, ödeme yapılmadan kart kodu veriyordu. İlk sürümde ajan sayfayı
+  "önizleme simülasyonu" olarak yazmış, satın alma mantığını hiç kurmamıştı — "çalışıyor görünen" ama iş kuralı
+  yanlış bir özellik. Öğrenci ayrıca benzer hataların taranmasını istedi.
+- **Düzeltme:** hediye kartı sepet satırı oldu; kod yalnızca `placeOrder` içinde, sipariş kaydıyla birlikte
+  üretiliyor. Ödeme adımına kodla ödeme eklendi (Firestore'da transaction ile bakiye düşümü, `giftCards`
+  koleksiyonu ve kuralları). Saf hesap `utils/pricing.ts`'de: kupon/kampanya hediye kartına uygulanmaz,
+  yalnızca dijital ürün varsa kargo alınmaz.
+- **Taramada bulunan diğer hatalar:** (1) "Siparişi Tamamla"ya 3D Secure beklemesi sırasında tekrar basılırsa
+  iki sipariş oluşuyordu; (2) "yalnızca ilk siparişe" yazan HOSGELDIN150 herkese uygulanıyordu; (3) giriş
+  sonrası yönlendirme `//kotu.site` gibi adresleri kabul ediyordu (açık yönlendirme); (4) varsayılan adres
+  silinince hesapta varsayılan adres kalmıyordu; (5) ürün kartı "4.9 (170)" derken detayda "Henüz yorum yok"
+  yazıyordu, aynı kullanıcı aynı ürüne sınırsız yorum yazabiliyordu; (6) kupon uygulandıktan sonra sepet alt
+  sınırın altına düşünce indirim sessizce kalkıyordu; (7) mobilde ürün sayfası yorum başlığı yüzünden yatay
+  kayıyordu. Hepsi düzeltildi ve birim/uçtan uca testlerle doğrulandı.
+- **Marka adı:** öğrencinin isteğiyle site adı "Fener Store" yapıldı (kupon `FENER10`, demo hesap
+  `test@fenerstore.dev`). Resmî kulüp mağazası olmadığı notu altbilgi ve Hakkımızda sayfasında netleştirildi.
+
+### 19. Test ve kalite
+- 132 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
 

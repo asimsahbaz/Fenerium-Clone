@@ -8,8 +8,8 @@
 
 fenerium.com'un ön yüzü; Nuxt 3 (Composition API, TypeScript strict), Pinia, Express 5 ile yazılmış yerel bir katalog
 API'si ve Firebase (Authentication + Firestore) kullanılarak yeniden oluşturuldu. Arayüz Atomic Design'a göre
-19 atom, 38 molecule, 38 organism ve 5 şablondan oluşuyor; 24 sayfa türü ve 11 pencere var. Marka, görsel ve
-metinler kurgusaldır (Fener Store), hedef siteden içerik kopyalanmadı.
+19 atom, 38 molecule, 38 organism ve 5 şablondan oluşuyor; 24 sayfa türü ve 11 pencere var. Mağaza adı
+"Fener Store"; resmî bir kulüp mağazası değildir. Arma, görseller ve metinler özgündür, hedef siteden içerik kopyalanmadı.
 
 ## 2. Karşılaşılan zorluklar ve çözümler
 
@@ -51,6 +51,10 @@ dosyalarının yükleme sırasına bağlıydı. İkisi için de kalıcı kural (
 
 - Hataların bir kısmını **kendisi üretti** (karanlık tema, CSS sırası, boş commit, Vue Transition uyarısı) ve
   ancak test ve görsel kontrolle yakalandı. Yapay zekanın çıktısı doğrulanmadan kabul edilmemeli.
+- **"Çalışıyor görünen" ama iş kuralı yanlış özellikler:** hediye kartı sayfası ödeme yapılmadan kod veriyordu;
+  bunu yapay zeka değil ben fark ettim. Ardından yapılan taramada mükerrer sipariş, "ilk siparişe özel" kuponun
+  herkese uygulanması ve açık yönlendirme gibi hatalar da çıktı. Ders: yapay zeka arayüzü hızlı kuruyor, ama
+  iş kurallarını senaryo senaryo denemek geliştiricinin işi.
 - Bir optimizasyon denemesi (`cssCodeSplit: false`) Nuxt ile uyumsuz çıktı ve geri alındı.
 - Firebase modu, çalışma ortamı Google'a erişemediği için gerçek projede denenemedi; bu adımı benim yapmam gerekiyor.
 - Lighthouse mobil puanı ölçümden ölçüme değişiyor; yapay zeka tek bir iyi sonucu raporlamak yerine aralık vermeli.
