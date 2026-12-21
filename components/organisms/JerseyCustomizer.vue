@@ -34,6 +34,13 @@ const { data: list, status } = useAsyncData(
   { server: false, lazy: true, watch: [branch] },
 )
 
+// Liste yalnızca istemcide yüklenir; hidrasyon bitene kadar sunucuyla aynı yer tutucu gösterilsin (uyuşmazlık olmasın)
+const hydrated = ref(false)
+onMounted(() => {
+  hydrated.value = true
+})
+const jerseyPlaceholder = computed(() => (hydrated.value && status.value === 'pending' ? t('common.loading') : t('customizer.selectJersey')))
+
 const branchOptions = computed<SelectOption<string>[]>(() => (['futbol', 'basketbol', 'voleybol'] as const).map(b => ({ value: b, label: t(`auth.branches.${b}`) })))
 const jerseyOptions = computed<SelectOption<string>[]>(() => (list.value?.items ?? []).map(p => ({ value: p.slug, label: `${p.name} — ${price(p.price)}` })))
 const sizeOptions = computed<SelectOption<string>[]>(() => (product.value?.sizes ?? []).map(s => ({ value: s.size, label: s.size, disabled: s.stock <= 0 })))
@@ -117,7 +124,7 @@ function submit() {
       </div>
       <div class="customizer__row">
         <FormField id="cz-jersey" v-slot="{ id }" :label="t('customizer.jersey')">
-          <AppSelect :id="id" v-model="slug" :options="jerseyOptions" :placeholder="status === 'pending' ? t('common.loading') : t('customizer.selectJersey')" :disabled="!jerseyOptions.length" />
+          <AppSelect :id="id" v-model="slug" :options="jerseyOptions" :placeholder="jerseyPlaceholder" :disabled="!jerseyOptions.length" />
         </FormField>
       </div>
       <div class="customizer__row customizer__row--split">
