@@ -187,7 +187,8 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 
 ## Öğrencinin kendi değişiklikleri
 
-> Bu bölümü teslimden önce kendi yaptığınız değişikliklerle doldurun (ör. Firebase projesini bağlama,
-> metin düzenlemeleri, video için yapılan ayarlar). Her madde: ne değişti, neden, hangi commit.
-
-- …
+- Firebase projesini oluşturdum, güvenlik kurallarını yayınladım, `.env` ile bağlayıp denedim (kod değişikliği yok).
+- Hediye kartının ödeme yapılmadan kod verdiğini fark ettim ve düzelttirdim (kayıt 18).
+- İngilizce modda birçok metnin Türkçe kaldığını fark ettim ve düzelttirdim (kayıt 17).
+- Terminaldeki `#app-manifest` hatasını ve 3002 portundaki 503 sorununu bildirdim, düzelttirdim (kayıt 19 ve 21).
+- Mağaza adının "Fener Store" olmasına karar verdim (kayıt 18).

@@ -1,6 +1,6 @@
 # Proje Raporu — Fener Store (fenerium.com arayüz klonu)
 
-> **Taslak:** Bu rapor yapay zeka desteğiyle hazırlandı. Teslimden önce kendi deneyiminize göre gözden geçirip düzenleyin.
+> Bu rapor, projenin kendisi gibi yapay zeka (Claude) desteğiyle yazıldı; içeriği proje boyunca yaşadıklarıma dayanıyor.
 
 **Öğrenci:** Mustafa Asım Şahbaz · **Ders:** Web Programlama · **Tarih:** Aralık 2026
 
@@ -16,15 +16,16 @@ API'si ve Firebase (Authentication + Firestore) kullanılarak yeniden oluşturul
 **Render modunu sayfa bazında seçmek.** Vitrin sayfaları (ana sayfa, kategori, ürün) SEO ve güncel fiyat için SSR;
 bilgilendirme sayfaları nadiren değiştiği için SSG; sepet, ödeme ve hesap sayfaları kişisel veri içerdiği için CSR
 yapıldı. Zorluk, SSG sayfalarının build sırasında API'ye ihtiyaç duymasıydı; bunu API'yi build süresince otomatik
-başlatıp kapatan küçük bir betikle (`run-with-api.mjs`) çözdük. Filtreleri URL'de tutmak, filtrelenmiş listenin de
+başlatıp kapatan küçük bir betikle (`run-with-api.mjs`) çözüldü. Filtreleri URL'de tutmak, filtrelenmiş listenin de
 sunucuda render edilmesini ve paylaşılabilmesini sağladı.
 
 **Hidrasyon uyuşmazlıkları.** Sepet sayısı, tema ve dil gibi tarayıcıda saklanan bilgiler sunucuda bilinmiyor.
-Bunları `ClientOnly`, hidrasyon sonrası geri yükleme (`onNuxtReady`) ve `<head>`'de çalışan küçük bir tema betiğiyle
-ayırdık; tüm sayfalar konsol uyarısı olmadan açılıyor.
+Bunlar `ClientOnly`, hidrasyon sonrası geri yükleme (`onNuxtReady`) ve `<head>`'de çalışan küçük bir tema betiğiyle
+ayrıldı. Bir tanesi ancak ben siteyi gezerken ortaya çıktı: menüden hızlıca sayfa değiştirince konsolda uyuşmazlık
+hatası çıkıyordu. Menü ve altbilgi artık sayfa değişmeden önce etkinleştiriliyor.
 
 **Firebase olmadan da çalışabilmek.** Değerlendiren kişinin Firebase anahtarı olmayabilir. Aynı arayüzü uygulayan
-iki servis yazdık: Firebase servisi ve tarayıcıda çalışan yerel demo servisi. Anahtar varsa Firebase, yoksa demo
+iki servis var: Firebase servisi ve tarayıcıda çalışan yerel demo servisi. Anahtar varsa Firebase, yoksa demo
 modu otomatik seçiliyor; böylece proje tek komutla çalışıyor. Güvenlik kurallarıyla her kullanıcının yalnızca kendi
 verisine erişmesi ve siparişin istemciden değiştirilememesi sağlandı.
 
@@ -56,12 +57,21 @@ dosyalarının yükleme sırasına bağlıydı. İkisi için de kalıcı kural (
   herkese uygulanması ve açık yönlendirme gibi hatalar da çıktı. Ders: yapay zeka arayüzü hızlı kuruyor, ama
   iş kurallarını senaryo senaryo denemek geliştiricinin işi.
 - Bir optimizasyon denemesi (`cssCodeSplit: false`) Nuxt ile uyumsuz çıktı ve geri alındı.
-- Firebase modu, çalışma ortamı Google'a erişemediği için gerçek projede denenemedi; bu adımı benim yapmam gerekiyor.
+- Yapay zeka gerçek Firebase'e erişemedi. Projeyi ben oluşturdum, güvenlik kurallarını yayınladım, siteyi bağladım; giriş,
+  sipariş ve hediye kartıyla ödemeyi kendim denedim.
+- İngilizce seçeneği ilk hâlinde yalnızca arayüz yazılarını çeviriyor, ürün ve kategori adlarını Türkçe bırakıyordu.
+  Bunu da ben fark ettim; sonrasında sitenin tamamı çevrildi.
 - Lighthouse mobil puanı ölçümden ölçüme değişiyor; yapay zeka tek bir iyi sonucu raporlamak yerine aralık vermeli.
 
 ## 5. Sonuç ve öğrendiklerim
 
-Render stratejisinin sayfa türüne göre seçilmesi, hidrasyonun nasıl bozulabileceği, güvenlik kurallarının
-istemciye güvenmeden yazılması ve performans ölçümlerinin nasıl yorumlanacağı bu projenin en öğretici kısımları
-oldu. Yapay zeka verimli bir yardımcıydı ama her çıktının test, tarayıcı kontrolü ve kod incelemesiyle doğrulanması
-gerektiğini de gösterdi. Ayrıntılı kayıt `AI-LOG.md`'de, kurulum ve gereksinim eşleştirmesi `README.md`'dedir.
+Bu projede Firebase'i ilk kez kullandım. Proje oluşturmayı, güvenlik kurallarını yayınlamayı ve anahtarları koda yazmadan
+`.env` dosyasında tutmayı burada öğrendim. Siteyi kendi bilgisayarımda çalıştırırken de sorunlar yaşadım: arka planda açık
+kalan eski sunucu yüzünden site 3002 portunda açıldı ve sayfalar 503 hatası verdi. Sebebi, API'nin yalnızca 3000 portundan
+gelen isteklere izin vermesiydi (CORS). Port ve CORS'un ne işe yaradığını bu hatayla görmüş oldum.
+
+Yapay zeka projeyi çok hızlandırdı, kodun büyük kısmını o yazdı. Ama "çalışıyor" dediği yerlerde bile hata çıkabiliyor:
+hediye kartının ödeme yapmadan kod vermesini ve İngilizce çevirinin yarım kaldığını siteyi gerçek bir müşteri gibi gezerken
+buldum. Bu yüzden her özelliği baştan sona denemek gerekiyor.
+
+Ayrıntılı kayıt `AI-LOG.md`'de, kurulum ve gereksinim eşleştirmesi `README.md`'dedir.
