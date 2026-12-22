@@ -126,3 +126,19 @@ describe('içerik dili (?lang=en)', () => {
     expect(res.body.data.breadcrumbs[0].label).toBe('Anasayfa')
   })
 })
+
+describe('CORS — yerel geliştirme portları', () => {
+  const origin = 'http://localhost:3002'
+  it('allowLocalhost açıkken localhost\'un başka portu kabul edilir, dış site edilmez', async () => {
+    const dev = createApp({ corsOrigins: ['http://localhost:3000'], allowLocalhost: true })
+    const ok = await request(dev).get('/api/health').set('Origin', origin)
+    expect(ok.headers['access-control-allow-origin']).toBe(origin)
+    const other = await request(dev).get('/api/health').set('Origin', 'http://localhost.kotu.site:3002')
+    expect(other.headers['access-control-allow-origin']).toBeUndefined()
+  })
+
+  it('kapalıyken yalnızca listedeki origin kabul edilir', async () => {
+    const res = await request(app).get('/api/health').set('Origin', origin)
+    expect(res.headers['access-control-allow-origin']).toBeUndefined()
+  })
+})

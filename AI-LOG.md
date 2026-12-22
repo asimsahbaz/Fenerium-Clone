@@ -169,10 +169,12 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 - **Hidrasyon uyuşmazlığı:** menü tembel hidrasyona girdiği için, sayfa ondan önce değişirse `router-link-active` sınıfı
   sunucudakiyle uyuşmuyordu. Ajanın önceki "konsol temiz" denetimi bu geçişi kapsamıyordu. Rota değişmeden önce menü ve
   footer'ın hidrasyonu tamamlanıyor (`plugins/lazy-hydration.client.ts`); 7 farklı sayfa geçişinde doğrulandı.
+- **Port 3002 / 503:** eski sunucu açık kalınca Nuxt 3002'ye geçti ve API'nin CORS listesi yalnızca 3000'e izin verdiği için
+  sekmeler 503 verdi. Geliştirme modunda localhost'un her portu kabul ediliyor (üretimde yalnızca listedekiler).
 - **Kupon alanı:** hediye kartı kodu yazılınca yalnızca "geçersiz" deniyordu; artık ödeme adımındaki doğru alana yönlendiriyor.
 
 ### 22. Test ve kalite
-- 133 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
+- 135 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
 

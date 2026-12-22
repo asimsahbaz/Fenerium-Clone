@@ -27,7 +27,7 @@ Gereksinim belgesinin ekindeki listenin madde madde durumu (21 Aralık 2026). �
 
 | Bonus | Durum |
 | --- | --- |
-| Vitest birim testleri | ✅ 133 test, 13 dosya |
+| Vitest birim testleri | ✅ 135 test, 13 dosya |
 | Lighthouse ≥ 80 | ⚠️ Masaüstü tüm sayfalarda 97–99. Mobil (yavaş 4G + 4x CPU simülasyonu) ölçümden ölçüme 67–88 arası değişiyor; ≥ 80 her ölçümde tutmuyor. |
 | Erişilebilirlik | ✅ Lighthouse erişilebilirlik 100 (ana sayfa, kategori, ürün, SSS) |
 | Canlı yayın (deploy) | 👤 `render.yaml` hazır; yayına alma öğrencinin hesabıyla yapılır |

@@ -21,6 +21,7 @@ const corsOrigins = (process.env.API_CORS_ORIGINS ?? 'http://localhost:3000,http
 
 const app = createApp({
   corsOrigins,
+  allowLocalhost: process.env.NODE_ENV !== 'production',
   delayMs: Number(process.env.API_DELAY_MS ?? 0),
   logRequests: process.env.NODE_ENV !== 'test',
 })

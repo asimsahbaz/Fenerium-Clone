@@ -9,17 +9,22 @@ import { productsRouter } from './routes/products'
 
 export interface AppOptions {
   corsOrigins: string[]
+  /** localhost'un her portuna izin ver (üretimde kapalı) */
+  allowLocalhost?: boolean
   /** Yükleme durumlarını göstermek için yapay gecikme (ms) */
   delayMs?: number
   logRequests?: boolean
 }
+
+/** Geliştirmede 3000 doluysa Nuxt başka porta geçer (3002...); yerel adresler porttan bağımsız kabul edilir */
+const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 
 export function createApp(options: AppOptions) {
   const app = express()
   app.disable('x-powered-by')
 
   app.use(cors({
-    origin: options.corsOrigins.includes('*') ? true : options.corsOrigins,
+    origin: options.corsOrigins.includes('*') ? true : [...options.corsOrigins, ...(options.allowLocalhost ? [LOCAL_ORIGIN] : [])],
     methods: ['GET', 'OPTIONS'],
   }))
 
