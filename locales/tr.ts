@@ -209,6 +209,7 @@ export const tr = {
     coupon: 'Kupon Kodu',
     couponPlaceholder: 'Kupon kodunu girin',
     couponApplied: '{code} kuponu uygulandı',
+    couponIsGiftCard: 'Bu bir hediye kartı kodu. Ödeme adımındaki "Hediye kartı ile öde" alanına girin.',
     couponInvalid: 'Kupon kodu geçersiz.',
     couponMin: 'Bu kupon {amount} ve üzeri sepetlerde geçerlidir.',
     couponHint: 'Deneme kodları: FENER10, HOSGELDIN150',

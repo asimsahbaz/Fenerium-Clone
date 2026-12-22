@@ -8,8 +8,13 @@ import { defineAsyncComponent, defineComponent, h, type Component, type Hydratio
  * göremez; sonradan hidrasyonu yapılınca da Türkçe DOM ile İngilizce sanal DOM uyuşmaz.
  * Çözüm: dil değişmeden önce `hydrateLocaleLazy()` bu bileşenleri (hâlâ eski dildeyken) hemen
  * hidrasyona zorlar ve bitmelerini bekler; normal durumda verilen strateji aynen çalışır.
+ * Aynı sorun rota değişiminde de vardır: menü/footer bağlantılarının `router-link-active` sınıfı sunucudaki
+ * rotaya göredir. `plugins/lazy-hydration.client.ts` rota değişmeden önce `hydrateLayoutLazy()` çağırır.
  */
-const pending = new Set<() => Promise<void>>()
+const pending = new Map<() => Promise<void>, string>()
+
+/** Sayfa değişse de ekranda kalan (layout'a ait) tembel bileşenler */
+const LAYOUT_IDS = ['components/organisms/MegaMenu.vue', 'components/organisms/SiteFooter.vue']
 
 /**
  * @param id Bileşen dosyasının proje köküne göre yolu (ör. `components/organisms/SiteFooter.vue`).
@@ -39,7 +44,7 @@ export function defineLocaleLazy(id: string, loader: () => Promise<Component | {
         runHydrate?.()
         return mounted
       }
-      if (import.meta.client) pending.add(force)
+      if (import.meta.client) pending.set(force, id)
 
       const inner = defineAsyncComponent({
         loader: loader as () => Promise<Component>,
@@ -72,8 +77,16 @@ export function defineLocaleLazy(id: string, loader: () => Promise<Component | {
 }
 
 /** Bekleyen tüm dil-güvenli tembel bileşenleri hidrasyona zorlar ve bitmelerini bekler (en fazla 3 sn) */
-export async function hydrateLocaleLazy() {
-  const list = [...pending].map(fn => fn())
+export function hydrateLocaleLazy() {
+  return forceHydrate([...pending.keys()], 3000)
+}
+
+/** Yalnızca menü ve footer'ı hidrasyona zorlar (rota değişiminden önce; en fazla 1 sn bekler) */
+export function hydrateLayoutLazy() {
+  return forceHydrate([...pending].filter(([, id]) => LAYOUT_IDS.includes(id)).map(([fn]) => fn), 1000)
+}
+
+async function forceHydrate(list: (() => Promise<void>)[], timeout: number) {
   if (!list.length) return
-  await Promise.race([Promise.all(list), new Promise(r => setTimeout(r, 3000))])
+  await Promise.race([Promise.all(list.map(fn => fn())), new Promise(r => setTimeout(r, timeout))])
 }

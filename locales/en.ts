@@ -208,6 +208,7 @@ export const en: Messages = {
     coupon: 'Coupon Code',
     couponPlaceholder: 'Enter coupon code',
     couponApplied: 'Coupon {code} applied',
+    couponIsGiftCard: 'This is a gift card code. Enter it in "Pay with a gift card" at the payment step.',
     couponInvalid: 'Invalid coupon code.',
     couponMin: 'This coupon is valid for carts over {amount}.',
     couponHint: 'Try: FENER10, HOSGELDIN150',

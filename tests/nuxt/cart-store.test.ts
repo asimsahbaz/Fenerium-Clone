@@ -155,4 +155,11 @@ describe('hediye kartı sepette', () => {
     expect((await cart.applyCoupon('HOSGELDIN150')).status).toBe('applied')
     Object.assign(session, { loggedIn: false, orders: 0 })
   })
+
+  it('kupon alanına hediye kartı kodu yazılırsa API çağrılmaz, doğru alana yönlendirilir', async () => {
+    const cart = useCartStore()
+    cart.addItem({ product: product({ price: 2000 }), size: 'M' })
+    expect((await cart.applyCoupon('fnr abcd efgh jkmn')).status).toBe('gift-card')
+    expect(apiGet).not.toHaveBeenCalled()
+  })
 })

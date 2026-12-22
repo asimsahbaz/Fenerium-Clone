@@ -13,7 +13,8 @@ const props = withDefaults(defineProps<{ totals: CartTotals, couponEditable?: bo
 const { t, price } = useLocale()
 const cart = useCartStore()
 const couponCode = ref('')
-const couponState = ref<'idle' | 'loading' | 'invalid' | 'min-total' | 'first-order'>('idle')
+const couponState = ref<'idle' | 'loading' | 'invalid' | 'min-total' | 'first-order' | 'gift-card'>('idle')
+const couponError = computed(() => couponState.value !== 'idle' && couponState.value !== 'loading')
 // Kupon uygulanmış ama sepet sonradan alt sınırın altına düştüyse kullanıcıya söylenir
 const couponNotMet = computed(() => Boolean(cart.coupon) && props.totals.couponDiscount === 0)
 const couponMin = ref(0)
@@ -46,12 +47,12 @@ const progress = computed(() => Math.min(100, ((FREE_SHIPPING_THRESHOLD - props.
       </div>
       <form v-else class="summary__coupon-form" @submit.prevent="applyCoupon">
         <label for="coupon-code" class="sr-only">{{ t('cart.coupon') }}</label>
-        <AppInput id="coupon-code" v-model="couponCode" size="md" :placeholder="t('cart.couponPlaceholder')" :invalid="couponState === 'invalid' || couponState === 'min-total' || couponState === 'first-order'" aria-describedby="coupon-msg" />
+        <AppInput id="coupon-code" v-model="couponCode" size="md" :placeholder="t('cart.couponPlaceholder')" :invalid="couponError" aria-describedby="coupon-msg" />
         <AppButton type="submit" variant="outline" :loading="couponState === 'loading'">
           {{ t('common.apply') }}
         </AppButton>
       </form>
-      <p id="coupon-msg" class="summary__coupon-msg" :class="{ 'is-error': couponState === 'invalid' || couponState === 'min-total' || couponState === 'first-order' || couponNotMet }" role="status">
+      <p id="coupon-msg" class="summary__coupon-msg" :class="{ 'is-error': couponError || couponNotMet }" role="status">
         <template v-if="couponState === 'invalid'">
           {{ t('cart.couponInvalid') }}
         </template>
@@ -60,6 +61,9 @@ const progress = computed(() => Math.min(100, ((FREE_SHIPPING_THRESHOLD - props.
         </template>
         <template v-else-if="couponState === 'first-order'">
           {{ t('cart.couponFirstOrder') }}
+        </template>
+        <template v-else-if="couponState === 'gift-card'">
+          {{ t('cart.couponIsGiftCard') }}
         </template>
         <template v-else-if="cart.coupon && couponNotMet">
           {{ t('cart.couponNotMet', { code: cart.coupon.code, amount: price(cart.coupon.minTotal) }) }}

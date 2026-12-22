@@ -12,7 +12,7 @@ export type AddToCartResult =
   | { ok: true, item: CartItem }
   | { ok: false, reason: 'max-quantity' | 'out-of-stock' | 'size-required' }
 
-export type CouponResult = 'applied' | 'invalid' | 'min-total' | 'first-order'
+export type CouponResult = 'applied' | 'invalid' | 'min-total' | 'first-order' | 'gift-card'
 
 function isCartItemArray(value: unknown): value is CartItem[] {
   return Array.isArray(value) && value.every(v => typeof v === 'object' && v !== null && 'id' in v && 'quantity' in v && 'campaignSlugs' in v)
@@ -138,6 +138,8 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   async function applyCoupon(code: string): Promise<{ status: CouponResult, minTotal?: number }> {
+    // Hediye kartı kodu kupon değildir; ödeme adımındaki kendi alanında kullanılır
+    if (isGiftCode(code)) return { status: 'gift-card' }
     const api = useApi()
     try {
       const found = await api.get<Coupon>(`/coupons/${encodeURIComponent(code.trim())}`)
