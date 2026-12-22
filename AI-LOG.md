@@ -155,7 +155,7 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 
 ### 20. Teslim öncesi son denetim (gereksinim belgesi yeniden okundu)
 - **İstem (öğrenci):** hocanın gruptaki açıklamasını iletti (görseller satılan ürün türüne benzemeli) ve belgenin baştan kontrolünü istedi.
-- **Yapılan:** 123 ürün görseli tek sayfada adlarıyla karşılaştırıldı (tür uyuşmazlığı yok); üretim derlemesinde belgenin
+- **Yapılan:** 123 ürün görseli tek sayfada adlarıyla karşılaştırıldı (kategori uyuyor; tayt, pijama takımı ve mini forma seti çizimleri yaklaşık); üretim derlemesinde belgenin
   7. bölümündeki akışlar tarayıcıda koşuldu; `FirebaseAuthService` resmî Auth emülatörüne karşı denendi (kayıt, giriş,
   hatalı şifre, sıfırlama, çıkış). Firestore emülatörü bu ortama indirilemediği için kurallar **hâlâ denenmedi**.
 - **Bulunan hatalar:** (1) `seed:firebase` ikinci çalıştırmada başarısız olurdu — kurallar sipariş/yorum güncellemeyi
@@ -163,8 +163,16 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
   (3) Demo hesabın "Değerlendirmelerim" sayfası boştu. (4) `AppDivider` atomu hiçbir yerde kullanılmıyordu.
   (5) README'deki bazı sayılar (uç nokta, composable, tip) koda göre eskimişti.
 
-### 21. Test ve kalite
-- 132 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
+### 21. Gerçek Firebase denemesi (öğrencinin konsol çıktısı)
+- Öğrenci kendi Firebase projesini bağladı; örnek veri, giriş, sipariş ve hediye kartıyla ödeme çalıştı. Paylaştığı tarayıcı
+  konsolunda iki sorun görüldü:
+- **Hidrasyon uyuşmazlığı:** menü tembel hidrasyona girdiği için, sayfa ondan önce değişirse `router-link-active` sınıfı
+  sunucudakiyle uyuşmuyordu. Ajanın önceki "konsol temiz" denetimi bu geçişi kapsamıyordu. Rota değişmeden önce menü ve
+  footer'ın hidrasyonu tamamlanıyor (`plugins/lazy-hydration.client.ts`); 7 farklı sayfa geçişinde doğrulandı.
+- **Kupon alanı:** hediye kartı kodu yazılınca yalnızca "geçersiz" deniyordu; artık ödeme adımındaki doğru alana yönlendiriyor.
+
+### 22. Test ve kalite
+- 133 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
 
 ---
 
@@ -173,7 +181,7 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 - Ajan bazı hataları **kendisi üretti** ve ancak test/ekran görüntüsü ile yakaladı (karanlık tema, CSS sırası, boş commit).
   Bu yüzden her değişiklikten sonra tarayıcıda görsel kontrol ve otomatik test şarttır.
 - Lighthouse mobil puanı çalıştırmadan çalıştırmaya ±5 oynuyor; tek ölçüme güvenilmemeli.
-- Firebase gerçek projede denenmedi — öğrencinin teslimden önce kendi projesiyle denemesi gerekir.
+- Ajan gerçek Firebase'e erişemedi; bu denemeyi öğrenci kendi projesinde yaptı.
 
 ## Öğrencinin kendi değişiklikleri
 

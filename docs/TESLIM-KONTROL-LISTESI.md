@@ -14,7 +14,7 @@ Gereksinim belgesinin ekindeki listenin madde madde durumu (21 Aralık 2026). �
 | 8 | `nuxt build` ve `nuxt generate` hatasız; konsolda hidrasyon hatası yok | ✅ | İkisi de temiz klondan çalıştırıldı. 22 sayfa × 3 ekran genişliği aşağı kaydırılarak açıldı, Türkçe/İngilizce ve dil değiştirme senaryolarıyla birlikte konsol temiz. |
 | 9 | TypeScript strict, açık `any` yok | ✅ | `strict: true` (+ `noUncheckedIndexedAccess`); kodda `any` yok; `npm run typecheck` temiz. |
 | 10 | Express API ≥ 12 uç; filtre/sıralama/sayfalama | ✅ | 22 GET ucu; `/api/products` ve `/api/search` filtre + sıralama + sayfalama; `?lang=en` içerik dili. |
-| 11 | Firebase Auth + Firestore (≥ 4 koleksiyon) çalışıyor; güvenlik kuralları | ⚠️ 👤 | 7 koleksiyon ve `firestore.rules` hazır; yerel demo modu uçtan uca, Auth servisi resmî emülatörle test edildi. **Firestore ve kurallar gerçek projede denenmedi** (çalışma ortamı Google'a erişemiyor) — öğrencinin kendi projesiyle bir kez denemesi gerekir (README §8). |
+| 11 | Firebase Auth + Firestore (≥ 4 koleksiyon) çalışıyor; güvenlik kuralları | ✅ | 7 koleksiyon ve yayınlanmış `firestore.rules`. Gerçek Firebase projesinde denendi (22 Aralık 2026): örnek veri yükleme, giriş, sipariş, hediye kartıyla ödeme. |
 | 12 | Modal ve çekmeceler çalışıyor | ✅ | Mini sepet, hızlı önizleme, mobil filtre paneli, mobil menü, adres penceresi, giriş penceresi otomatik testte açıldı. |
 | 13 | Mobil, tablet, masaüstü kontrol edildi | ✅ | 390 / 820 / 1440 px'te 22 sayfa: yatay taşma yok (bulunan tek taşma — ürün sayfası yorum başlığı — düzeltildi). |
 | 14 | Gizli anahtar repoda yok; `.env.example` var | ✅ | `.env` gitignore'da; depo taramasında anahtar yok. |
@@ -27,7 +27,7 @@ Gereksinim belgesinin ekindeki listenin madde madde durumu (21 Aralık 2026). �
 
 | Bonus | Durum |
 | --- | --- |
-| Vitest birim testleri | ✅ 132 test, 13 dosya |
+| Vitest birim testleri | ✅ 133 test, 13 dosya |
 | Lighthouse ≥ 80 | ⚠️ Masaüstü tüm sayfalarda 97–99. Mobil (yavaş 4G + 4x CPU simülasyonu) ölçümden ölçüme 67–88 arası değişiyor; ≥ 80 her ölçümde tutmuyor. |
 | Erişilebilirlik | ✅ Lighthouse erişilebilirlik 100 (ana sayfa, kategori, ürün, SSS) |
 | Canlı yayın (deploy) | 👤 `render.yaml` hazır; yayına alma öğrencinin hesabıyla yapılır |

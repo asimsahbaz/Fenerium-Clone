@@ -81,7 +81,7 @@ Test kartı: `4111 1111 1111 1111`, ileri bir tarih, CVV `123` (ödeme **simüla
 | `npm run build` | Üretim derlemesi (`nuxt build`). SSG sayfaları için API'yi otomatik başlatır/kapatır |
 | `npm run start` | Derlenmiş SSR sunucusunu çalıştırır (`.output/server/index.mjs`) — API ayrıca çalışmalı |
 | `npm run generate` | Statik çıktı (`nuxt generate`) → `.output/public` |
-| `npm run test` | Vitest — 132 test (birim, API entegrasyon, Pinia store, bileşen) |
+| `npm run test` | Vitest — 133 test (birim, API entegrasyon, Pinia store, bileşen) |
 | `npm run lint` | ESLint (`no-explicit-any: error`) |
 | `npm run typecheck` | `nuxt typecheck` + Express ve Nitro için `tsc` |
 | `npm run data:generate` | Örnek katalog verisini ve SVG görselleri yeniden üretir |
@@ -281,7 +281,7 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 
 ## 11. Bonuslar
 
-- **Vitest birim testleri:** 132 test, 13 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
+- **Vitest birim testleri:** 133 test, 13 dosya — fiyat/kampanya/kupon hesabı, doğrulayıcılar, biçimlendirme,
   form doğrulama, URL filtre senkronu, i18n anahtar eşitliği, katalog veri bütünlüğü, filtre/facet mantığı,
   **supertest** ile API uç noktaları, Pinia sepet/favori store'ları ve **@nuxt/test-utils** ile bileşen testleri.
 - **Lighthouse (performans ≥ 80):** üretim derlemesinde (`npm run build && npm run start`) ölçüldü. Raporlar: `docs/lighthouse/`.
@@ -338,9 +338,8 @@ Bağımlılık yönü yalnızca yukarı doğrudur; kurallar `AGENTS.md`'de yazı
 - Özel isimler (marka adları, kurgusal oyuncu ve mağaza/semt adları) ile kullanıcının yazdığı içerik (yorumlar,
   adres başlıkları, forma üzerindeki isim) çevrilmez. Geliştiriciye yönelik API hata mesajları Türkçedir;
   arayüz bunları kullanıcıya kendi çeviri anahtarlarıyla gösterir.
-- Firebase Authentication servisi resmî Auth emülatörüyle test edildi. **Firestore sorguları ve güvenlik kuralları gerçek
-  bir projede henüz denenmedi** (geliştirme ortamı Google sunucularına erişemiyordu); teslimden önce kendi Firebase
-  projenizle bir kez denenmelidir (bkz. 8. bölüm). Yerel demo modu uçtan uca test edildi.
+- Firebase modu 22 Aralık 2026'da öğrencinin gerçek Firebase projesinde denendi: `seed:firebase`, giriş, sipariş ve hediye
+  kartıyla ödeme çalıştı. Güvenlik kuralları için otomatik test (emülatör) yazılmadı.
 - `nuxt generate` çıktısında yalnızca SSG sayfaları statik HTML'dir; SSR sayfaları `200.html` ile istemcide render
   edilir. Tam SSR için `npm run build && npm run start` kullanılmalıdır.
 - Mağaza haritası şematiktir (kaba Türkiye silueti); gerçek harita servisi kullanılmamıştır.
