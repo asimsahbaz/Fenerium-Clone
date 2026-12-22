@@ -18,7 +18,7 @@ Gereksinim belgesinin ekindeki listenin madde madde durumu (21 Aralık 2026). �
 | 12 | Modal ve çekmeceler çalışıyor | ✅ | Mini sepet, hızlı önizleme, mobil filtre paneli, mobil menü, adres penceresi, giriş penceresi otomatik testte açıldı. |
 | 13 | Mobil, tablet, masaüstü kontrol edildi | ✅ | 390 / 820 / 1440 px'te 22 sayfa: yatay taşma yok (bulunan tek taşma — ürün sayfası yorum başlığı — düzeltildi). |
 | 14 | Gizli anahtar repoda yok; `.env.example` var | ✅ | `.env` gitignore'da; depo taramasında anahtar yok. |
-| 15 | AGENTS.md ve AI-LOG.md dolduruldu | ✅ | AI-LOG'da 21 kayıt (≥ 10). Öğrencinin kendi notları için ayrı bölüm var — 👤 doldurulmalı. |
+| 15 | AGENTS.md ve AI-LOG.md dolduruldu | ✅ | AI-LOG'da 22 kayıt (≥ 10). Öğrencinin kendi notları için ayrı bölüm var — 👤 doldurulmalı. |
 | 16 | README, demo videosu, kısa rapor | ⚠️ 👤 | README ✅. `RAPOR.md` taslak (≤ 2 sayfa) — 👤 kendi cümlelerinizle gözden geçirin. Demo videosu (belgede 3–5 dk) 👤 henüz yok. |
 | 17 | ≥ 50 anlamlı commit | ✅ | 70+ commit, konu bazlı mesajlar. |
 | 18 | Projenin her bölümünü açıklayabiliyorum | 👤 | Savunma hazırlığı öğrenciye ait; AGENTS.md ve README mimari özetini verir. |
