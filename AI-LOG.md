@@ -175,6 +175,8 @@ Her kayıtta: istem/amaç → yapay zekanın ürettiği → nasıl doğrulandı 
 
 ### 22. Test ve kalite
 - 135 Vitest testi (birim, API, store, bileşen), ESLint temiz, `vue-tsc` + `tsc` temiz, `nuxt build` ve `nuxt generate` başarılı.
+- **Demo videosu çekilirken bulunan hata:** bildirimdeki "Sepete Git" bağlantısı sepet sayfasını açıyor ama mini sepet
+  açık kalıyordu. Sayfa değişince çekmece artık kapanıyor (`GlobalOverlays.vue`).
 
 ---
 

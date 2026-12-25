@@ -18,6 +18,10 @@ watchEffect(() => {
   if (ui.activeModal === 'quickView') loaded.quickView = true
   if (ui.activeModal === 'sizeGuide') loaded.sizeGuide = true
 })
+
+// Sayfa değişince açık çekmece kapanır (ör. bildirimdeki "Sepete Git" bağlantısı)
+const route = useRoute()
+watch(() => route.path, () => ui.closeDrawer())
 </script>
 
 <template>
